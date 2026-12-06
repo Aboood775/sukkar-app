@@ -5,277 +5,308 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Abd concept – UI mockups</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block" rel="stylesheet">
 <style>
   :root {
-    --burgundy: #7A1F2B;
-    --burgundy-dark: #4E1019;
-    --burgundy-soft: #F6E3E3;
-    --cream: #FFF8EE;
-    --cream-deep: #F3E6D3;
-    --cream-card: #FBF0E1;
-    --gold: #C9A227;
-    --gold-light: #F2E2B0;
-    --ink: #2B1A1C;
-    --muted: #7C6A66;
-    --line: #EADBC6;
-    --green: #2E7D4F;
-    --green-soft: #DDF1E4;
-    --amber: #B7791F;
-    --amber-soft: #FBEFD5;
+    --burgundy: #7A1F2B; --burgundy-dark: #4E1019; --burgundy-soft: #F7E6E6;
+    --cream: #FFFAF3; --cream-deep: #F4EADC; --card: #FFFFFF;
+    --gold: #C9A227; --gold-light: #F4E6BC;
+    --ink: #24171A; --muted: #7D6E6A; --line: #EEE3D5;
+    --green: #2E7D4F; --green-soft: #E0F2E7; --amber: #B7791F; --amber-soft: #FCF0D8;
+    --shadow: 0 2px 10px rgba(60, 25, 20, .07);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Cairo', system-ui, sans-serif;
-    background: #E9DED0;
-    color: var(--ink);
-    padding: 32px 16px 64px;
-  }
-  header.page {
-    max-width: 1200px; margin: 0 auto 28px; display: flex; flex-wrap: wrap;
-    align-items: end; justify-content: space-between; gap: 12px;
-  }
+  body { font-family: 'Cairo', system-ui, sans-serif; background: #E8DED2; color: var(--ink); padding: 32px 16px 64px; }
+  .ms { font-family: 'Material Symbols Rounded'; font-weight: 400; font-style: normal; font-size: 20px; line-height: 1; display: inline-block; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0, 'wght' 450, 'opsz' 24; }
+  .ms.f { font-variation-settings: 'FILL' 1, 'wght' 500, 'opsz' 24; }
+
+  header.page { max-width: 1240px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
   header.page h1 { font-size: 26px; font-weight: 800; color: var(--burgundy-dark); }
   header.page p { color: var(--muted); font-size: 14px; }
-  .note { background: var(--gold-light); color: var(--burgundy-dark); padding: 4px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; }
-
-  .grid { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 36px 28px; justify-content: center; }
-  .screen { width: 300px; }
-  .screen > h2 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .note { background: var(--gold-light); color: var(--burgundy-dark); padding: 4px 12px; border-radius: 99px; font-size: 13px; font-weight: 700; }
+  .grid { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 28px; justify-content: center; }
+  .screen { width: 310px; }
+  .screen > h2 { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
   .screen > .sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; min-height: 18px; }
 
-  .phone {
-    width: 300px; height: 620px; border-radius: 34px; background: var(--cream);
-    border: 8px solid #1d1416; position: relative; overflow: hidden;
-    box-shadow: 0 18px 40px rgba(60, 20, 25, .18);
-    display: flex; flex-direction: column;
-  }
-  .status { height: 22px; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; font-size: 10px; font-weight: 700; flex: none; }
-  .body { flex: 1; overflow: hidden; padding: 0 14px; position: relative; }
-  .appbar { display: flex; align-items: center; justify-content: space-between; height: 44px; flex: none; padding: 0 14px; }
-  .appbar h3 { font-size: 16px; font-weight: 800; }
-  .icon-btn { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--cream-card); font-size: 15px; position: relative; }
-  .badge { position: absolute; top: -3px; left: -3px; background: var(--burgundy); color: #fff; font-size: 9px; min-width: 16px; height: 16px; border-radius: 99px; display: grid; place-items: center; font-weight: 700; }
+  .phone { width: 310px; height: 650px; border-radius: 38px; background: var(--cream); border: 9px solid #17100F; position: relative; overflow: hidden; box-shadow: 0 20px 44px rgba(60, 20, 25, .2); display: flex; flex-direction: column; }
+  .status { height: 24px; display: flex; justify-content: space-between; align-items: center; padding: 0 18px; font-size: 11px; font-weight: 700; flex: none; position: relative; z-index: 5; }
+  .status .ms { font-size: 14px; }
+  .body { flex: 1; overflow: hidden; position: relative; }
+  .pad { padding: 0 14px; }
+  .appbar { display: flex; align-items: center; justify-content: space-between; height: 48px; flex: none; padding: 0 14px; gap: 8px; }
+  .appbar h3 { font-size: 17px; font-weight: 800; }
+  .icon-btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--card); box-shadow: var(--shadow); position: relative; color: var(--ink); flex: none; }
+  .badge { position: absolute; top: -2px; left: -2px; background: var(--burgundy); color: #fff; font-size: 9.5px; min-width: 17px; height: 17px; border-radius: 99px; display: grid; place-items: center; font-weight: 800; border: 2px solid var(--cream); }
 
-  .nav { height: 58px; background: var(--cream-deep); display: flex; flex: none; justify-content: space-around; align-items: center; padding-bottom: 4px; }
-  .nav div { display: flex; flex-direction: column; align-items: center; font-size: 9.5px; font-weight: 600; color: var(--muted); gap: 2px; }
-  .nav i { font-style: normal; font-size: 15px; width: 46px; height: 26px; border-radius: 99px; display: grid; place-items: center; position: relative; }
-  .nav .on { color: var(--ink); }
-  .nav .on i { background: var(--gold-light); }
-  .nav .ai i { background: var(--burgundy); color: #fff; }
-  .nav .ai.on i { box-shadow: 0 0 0 3px var(--gold-light); }
+  .nav { height: 64px; background: var(--card); border-top: 1px solid var(--line); display: flex; flex: none; justify-content: space-around; align-items: center; padding-bottom: 6px; }
+  .nav div { display: flex; flex-direction: column; align-items: center; font-size: 10px; font-weight: 600; color: var(--muted); gap: 3px; }
+  .nav .ic { width: 52px; height: 28px; border-radius: 99px; display: grid; place-items: center; }
+  .nav .on { color: var(--burgundy); font-weight: 800; }
+  .nav .on .ic { background: var(--burgundy-soft); }
+  .nav .on .ms { font-variation-settings: 'FILL' 1, 'wght' 500, 'opsz' 24; }
+  .nav .ai .ic { background: linear-gradient(135deg, var(--burgundy), #A23445); color: var(--gold-light); width: 44px; height: 44px; border-radius: 16px; margin-top: -18px; box-shadow: 0 6px 14px rgba(122, 31, 43, .35); }
+  .nav .ai .ms { font-variation-settings: 'FILL' 1, 'wght' 500, 'opsz' 24; }
 
-  .search { height: 38px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--muted); font-size: 12px; }
-  .section-title { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 8px; }
-  .section-title b { font-size: 14px; }
-  .section-title span { font-size: 11px; color: var(--burgundy); font-weight: 700; }
+  .photo { background-size: cover; background-position: center; background-color: var(--cream-deep); }
+  .search { height: 42px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--muted); font-size: 12.5px; }
+  .search .tune { margin-inline-start: auto; width: 30px; height: 30px; border-radius: 10px; background: var(--burgundy); color: #fff; display: grid; place-items: center; }
+  .search .tune .ms { font-size: 18px; }
+  .section-title { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 9px; }
+  .section-title b { font-size: 15px; font-weight: 800; }
+  .section-title span { font-size: 11.5px; color: var(--burgundy); font-weight: 700; }
 
-  .img { border-radius: 14px; display: grid; place-items: center; position: relative; overflow: hidden; }
-  .img::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35), transparent 55%); }
-  .ph-choc { background: linear-gradient(135deg, #6B3A2A, #3B1E16); }
-  .ph-cream { background: linear-gradient(135deg, #F6E7C8, #E2C38F); }
-  .ph-straw { background: linear-gradient(135deg, #F4B6B6, #D9666F); }
-  .ph-gold { background: linear-gradient(135deg, #E9C46A, #B7862B); }
-  .ph-mango { background: linear-gradient(135deg, #FFD27A, #F29E38); }
-  .ph-pist { background: linear-gradient(135deg, #CFE3B0, #8DB462); }
-  .ph-red { background: linear-gradient(135deg, #C0394B, #7A1F2B); }
-  .img .e { font-size: 34px; z-index: 1; filter: drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
+  .deliver { display: flex; flex-direction: column; }
+  .deliver small { font-size: 10.5px; color: var(--muted); }
+  .deliver b { font-size: 13px; display: flex; align-items: center; gap: 2px; }
+  .deliver b .ms { font-size: 18px; color: var(--burgundy); }
 
-  .offer { min-height: 128px; border-radius: 18px; background: linear-gradient(120deg, var(--burgundy) 0%, var(--burgundy-dark) 100%); color: #fff; padding: 16px; position: relative; overflow: hidden; }
-  .offer small { color: var(--gold-light); font-size: 11px; font-weight: 600; }
-  .offer h4 { font-size: 19px; font-weight: 800; margin: 0 0 2px; line-height: 1.4; }
-  .offer p { font-size: 11px; opacity: .85; max-width: 62%; margin-bottom: 8px; }
-  .offer .cta { display: inline-block; background: var(--gold); color: var(--burgundy-dark); font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 99px; }
-  .offer .art { position: absolute; left: -6px; bottom: -10px; font-size: 76px; transform: rotate(-12deg); }
-  .dots { display: flex; gap: 4px; justify-content: center; margin-top: 8px; }
-  .dots span { width: 6px; height: 6px; border-radius: 99px; background: var(--line); }
-  .dots span.on { width: 16px; background: var(--burgundy); }
+  .hero-offer { height: 150px; border-radius: 20px; position: relative; overflow: hidden; color: #fff; }
+  .hero-offer::before { content: ''; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(78, 16, 25, .92) 0%, rgba(78, 16, 25, .55) 55%, rgba(0, 0, 0, 0) 100%); }
+  .hero-offer .txt { position: relative; padding: 16px; max-width: 70%; }
+  .hero-offer small { color: var(--gold-light); font-size: 11px; font-weight: 700; }
+  .hero-offer h4 { font-size: 21px; font-weight: 800; line-height: 1.35; }
+  .hero-offer p { font-size: 11.5px; opacity: .9; margin-bottom: 9px; }
+  .cta { display: inline-flex; align-items: center; gap: 4px; background: var(--gold); color: var(--burgundy-dark); font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 99px; }
+  .dots { display: flex; gap: 4px; justify-content: center; margin-top: 9px; }
+  .dots span { width: 6px; height: 6px; border-radius: 99px; background: #DCCDB9; }
+  .dots span.on { width: 18px; background: var(--burgundy); }
 
   .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-  .cat { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; white-space: nowrap; }
-  .cat .img { width: 44px; height: 44px; border-radius: 50%; }
-  .cat .img .e { font-size: 22px; }
+  .cat { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+  .cat .photo { width: 48px; height: 48px; border-radius: 16px; box-shadow: var(--shadow); }
+  .cat.on .photo { outline: 2.5px solid var(--burgundy); outline-offset: 2px; }
+
+  .hscroll { display: flex; gap: 10px; overflow: hidden; margin: 0 -14px; padding: 2px 14px 6px; }
+  .pcard { flex: none; width: 138px; background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  .pcard .photo { height: 112px; position: relative; }
+  .pcard .meta { padding: 8px 10px 10px; }
+  .pcard .name { font-size: 12px; font-weight: 700; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pcard .row { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
+  .price { font-size: 13px; font-weight: 800; color: var(--burgundy); white-space: nowrap; }
+  .price small { font-size: 9.5px; color: var(--muted); font-weight: 600; }
+  .add { width: 28px; height: 28px; border-radius: 10px; background: var(--burgundy); color: #fff; display: grid; place-items: center; }
+  .add .ms { font-size: 18px; }
+  .fav { position: absolute; top: 7px; left: 7px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; color: var(--burgundy); }
+  .fav .ms { font-size: 16px; }
+  .tagpill { position: absolute; bottom: 7px; right: 7px; background: var(--gold); color: var(--burgundy-dark); font-size: 9.5px; font-weight: 800; padding: 1px 8px; border-radius: 99px; }
+  .rating { display: inline-flex; align-items: center; gap: 2px; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .rating .ms { font-size: 13px; color: var(--gold); font-variation-settings: 'FILL' 1; }
 
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .card { background: var(--cream-card); border-radius: 16px; overflow: hidden; }
-  .card .img { height: 86px; border-radius: 0; }
-  .card .meta { padding: 7px 9px 9px; }
-  .card .name { font-size: 11.5px; font-weight: 700; line-height: 1.4; }
-  .card .row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
-  .price { font-size: 12px; font-weight: 800; color: var(--burgundy); }
-  .price small { font-size: 9px; color: var(--muted); font-weight: 600; }
-  .add { width: 24px; height: 24px; border-radius: 8px; background: var(--burgundy); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
-  .fav { position: absolute; top: 6px; left: 6px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.85); display: grid; place-items: center; font-size: 11px; }
+  .cards .pcard { width: auto; }
+  .cards .pcard .photo { height: 104px; }
 
-  .chips { display: flex; gap: 6px; overflow: hidden; }
-  .chip { flex: none; height: 30px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
-  .chip.on { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .chips { display: flex; gap: 7px; overflow: hidden; }
+  .chip { flex: none; height: 32px; padding: 0 13px; border-radius: 99px; background: var(--card); box-shadow: var(--shadow); font-size: 11.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; color: var(--ink); }
+  .chip.on { background: var(--burgundy); color: #fff; }
+  .chip .ms { font-size: 16px; }
 
-  .reco { display: flex; gap: 10px; background: linear-gradient(120deg, var(--gold-light), #FBEFD0); border-radius: 16px; padding: 10px; align-items: center; }
-  .reco .img { width: 56px; height: 56px; flex: none; }
-  .reco .img .e { font-size: 26px; }
-  .reco b { font-size: 12px; display: block; }
-  .reco p { font-size: 10.5px; color: var(--muted); }
+  .reco { display: flex; gap: 10px; background: linear-gradient(120deg, #FFF3D6, #FBE7C2); border-radius: 18px; padding: 10px; align-items: center; border: 1px solid #F1DDB2; }
+  .reco .photo { width: 64px; height: 64px; border-radius: 14px; flex: none; }
+  .reco b { font-size: 12.5px; display: block; }
+  .reco p { font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+  .reco .spark { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; color: var(--burgundy); }
+  .reco .spark .ms { font-size: 14px; font-variation-settings: 'FILL' 1; }
 
-  /* product details */
-  .hero { height: 250px; border-radius: 0 0 28px 28px; margin: 0 -14px; }
-  .hero .e { font-size: 96px; }
-  .floating { position: absolute; top: 10px; display: flex; justify-content: space-between; width: calc(100% - 28px); z-index: 3; }
-  .floating .icon-btn { background: rgba(255,255,255,.9); }
-  .tagrow { display: flex; gap: 6px; margin-top: 12px; }
-  .tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--gold-light); color: var(--burgundy-dark); }
-  .pd-title { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; }
-  .pd-title h4 { font-size: 19px; font-weight: 800; }
-  .pd-title .price { font-size: 17px; }
-  .desc { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
-  .label { font-size: 12px; font-weight: 700; margin: 14px 0 7px; }
-  .seg-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .opt { border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 4px; text-align: center; background: #fff; }
-  .opt b { font-size: 11.5px; display: block; }
-  .opt span { font-size: 10px; color: var(--muted); }
+  .cartbar { position: absolute; bottom: 8px; left: 10px; right: 10px; height: 48px; border-radius: 16px; background: var(--burgundy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; box-shadow: 0 8px 18px rgba(122, 31, 43, .35); font-size: 13px; font-weight: 800; }
+  .cartbar .count { background: rgba(255, 255, 255, .18); border-radius: 9px; padding: 2px 9px; font-size: 12px; }
+
+  .hero { height: 300px; position: relative; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.25), transparent 30%); }
+  .floating { position: absolute; top: 34px; left: 14px; right: 14px; display: flex; justify-content: space-between; z-index: 3; }
+  .sheet-up { position: absolute; top: 270px; left: 0; right: 0; bottom: 0; background: var(--cream); border-radius: 26px 26px 0 0; padding: 16px 14px 0; }
+  .tagrow { display: flex; gap: 6px; }
+  .tag { font-size: 10.5px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: var(--gold-light); color: var(--burgundy-dark); }
+  .tag.red { background: var(--burgundy-soft); color: var(--burgundy); }
+  .pd-title { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; gap: 8px; }
+  .pd-title h4 { font-size: 20px; font-weight: 800; }
+  .pd-title .price { font-size: 18px; }
+  .desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.65; }
+  .label { font-size: 13px; font-weight: 800; margin: 14px 0 8px; display: flex; justify-content: space-between; }
+  .label span { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+  .seg-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .opt { border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 4px; text-align: center; background: var(--card); }
+  .opt b { font-size: 12px; display: block; }
+  .opt span { font-size: 10.5px; color: var(--muted); }
   .opt.on { border-color: var(--burgundy); background: var(--burgundy-soft); }
-  .opt.on span { color: var(--burgundy); font-weight: 700; }
-  .stepper { display: inline-flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px 6px; }
-  .stepper i { font-style: normal; width: 26px; height: 26px; border-radius: 8px; background: var(--cream-card); display: grid; place-items: center; font-weight: 800; }
+  .opt.on span { color: var(--burgundy); font-weight: 800; }
+  .stepper { display: inline-flex; align-items: center; gap: 12px; background: var(--card); border-radius: 14px; padding: 4px; box-shadow: var(--shadow); }
+  .stepper i { font-style: normal; width: 30px; height: 30px; border-radius: 10px; background: var(--cream-deep); display: grid; place-items: center; }
+  .stepper i.plus { background: var(--burgundy); color: #fff; }
+  .stepper .ms { font-size: 18px; }
   .stepper b { font-size: 14px; min-width: 14px; text-align: center; }
-  .stepper.sm { gap: 8px; padding: 2px 4px; border-radius: 10px; }
-  .stepper.sm i { width: 22px; height: 22px; font-size: 13px; }
+  .stepper.sm { gap: 7px; padding: 3px; border-radius: 11px; }
+  .stepper.sm i { width: 24px; height: 24px; border-radius: 8px; }
+  .stepper.sm .ms { font-size: 15px; }
   .stepper.sm b { font-size: 12px; }
-  .bottom-bar { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px 14px; background: linear-gradient(transparent, var(--cream) 30%); }
-  .btn { height: 46px; border-radius: 14px; background: var(--burgundy); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
-  .btn.center { justify-content: center; }
-  .btn .pill { background: rgba(255,255,255,.16); padding: 2px 10px; border-radius: 99px; font-size: 12px; }
-  .btn.ghost { background: transparent; color: var(--burgundy); border: 1.5px solid var(--burgundy); }
-  .btn.gold { background: var(--gold); color: var(--burgundy-dark); }
+  .bottom-bar { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px 14px; background: linear-gradient(transparent, var(--cream) 28%); display: flex; gap: 10px; align-items: center; }
+  .btn { height: 50px; border-radius: 16px; background: var(--burgundy); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; flex: 1; white-space: nowrap; gap: 8px; box-shadow: 0 8px 16px rgba(122, 31, 43, .25); }
+  .btn.center { justify-content: center; gap: 6px; }
+  .btn .pill { background: rgba(255, 255, 255, .16); padding: 2px 10px; border-radius: 99px; font-size: 12px; }
+  .btn.ghost { background: var(--card); color: var(--burgundy); border: 1.5px solid var(--burgundy); box-shadow: none; }
 
-  /* list rows */
-  .line-item { display: flex; gap: 10px; align-items: center; padding: 10px; background: var(--cream-card); border-radius: 16px; margin-bottom: 8px; }
-  .line-item .img { width: 54px; height: 54px; flex: none; }
-  .line-item .img .e { font-size: 24px; }
+  .line-item { display: flex; gap: 10px; align-items: center; padding: 9px; background: var(--card); border-radius: 18px; margin-bottom: 9px; box-shadow: var(--shadow); }
+  .line-item .photo { width: 64px; height: 64px; border-radius: 13px; flex: none; }
   .line-item .info { flex: 1; min-width: 0; }
-  .line-item b { font-size: 12px; display: block; }
-  .line-item small { font-size: 10px; color: var(--muted); display: block; }
-  .summary { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; font-size: 12px; }
+  .line-item b { font-size: 12.5px; display: block; }
+  .line-item small { font-size: 10.5px; color: var(--muted); display: block; margin-bottom: 2px; }
+  .summary { background: var(--card); border-radius: 18px; padding: 11px 13px; font-size: 12px; box-shadow: var(--shadow); }
   .summary div { display: flex; justify-content: space-between; padding: 3px 0; }
-  .summary .total { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 7px; font-weight: 800; font-size: 14px; }
+  .summary .muted { color: var(--muted); }
+  .summary .total { border-top: 1px dashed var(--line); margin-top: 5px; padding-top: 8px; font-weight: 800; font-size: 14.5px; }
   .summary .total span:last-child { color: var(--burgundy); }
+  .promo { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1.5px dashed #E2CFAE; border-radius: 14px; padding: 9px 12px; font-size: 12px; color: var(--muted); margin-bottom: 9px; }
+  .promo b { margin-inline-start: auto; color: var(--burgundy); font-size: 11.5px; }
 
-  .segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream-deep); border-radius: 14px; padding: 4px; }
-  .segmented div { text-align: center; padding: 8px 0; font-size: 12px; font-weight: 700; border-radius: 10px; color: var(--muted); }
-  .segmented .on { background: #fff; color: var(--burgundy); box-shadow: 0 2px 6px rgba(0,0,0,.06); }
-  .field { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; font-size: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
-  .field .k { font-size: 10px; color: var(--muted); display: block; }
+  .segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream-deep); border-radius: 15px; padding: 4px; }
+  .segmented div { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 0; font-size: 12.5px; font-weight: 700; border-radius: 11px; color: var(--muted); }
+  .segmented .ms { font-size: 18px; }
+  .segmented .on { background: var(--card); color: var(--burgundy); box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+  .field { background: var(--card); border-radius: 15px; padding: 9px 12px; font-size: 12px; margin-bottom: 9px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); border: 1.5px solid transparent; }
+  .field .k { font-size: 10.5px; color: var(--muted); display: block; }
   .field .v { font-weight: 700; }
-  .field .grow { flex: 1; }
-  .field.focus { border-color: var(--burgundy); box-shadow: 0 0 0 3px var(--burgundy-soft); }
-  .field .ic { font-size: 16px; }
+  .field .grow { flex: 1; min-width: 0; }
+  .field.focus { border-color: var(--burgundy); }
+  .field > .ms { color: var(--burgundy); }
+  .field .link-sm { color: var(--burgundy); font-weight: 800; font-size: 11px; }
 
-  /* status */
-  .status-chip { font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 99px; }
+  .status-chip { font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 3px; }
+  .status-chip .ms { font-size: 14px; }
   .st-prep { background: var(--amber-soft); color: var(--amber); }
   .st-way { background: var(--burgundy-soft); color: var(--burgundy); }
   .st-done { background: var(--green-soft); color: var(--green); }
-  .order-card { background: var(--cream-card); border-radius: 16px; padding: 11px 12px; margin-bottom: 9px; }
-  .order-card .top { display: flex; justify-content: space-between; align-items: center; }
-  .order-card .top b { font-size: 12.5px; }
-  .order-card p { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
-  .order-card .bot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 11px; }
-  .timeline { margin: 8px 0 4px; }
-  .step { display: flex; gap: 10px; position: relative; padding-bottom: 14px; }
-  .step:not(:last-child)::before { content: ''; position: absolute; right: 10px; top: 22px; bottom: 0; width: 2px; background: var(--line); }
-  .step.done:not(:last-child)::before { background: var(--burgundy); }
-  .step .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); background: #fff; flex: none; display: grid; place-items: center; font-size: 11px; color: #fff; }
-  .step.done .dot { background: var(--burgundy); border-color: var(--burgundy); }
-  .step.now .dot { border-color: var(--burgundy); box-shadow: 0 0 0 4px var(--burgundy-soft); }
-  .step.now .dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--burgundy); }
-  .step b { font-size: 12px; display: block; }
-  .step small { font-size: 10px; color: var(--muted); }
-  .live { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; color: var(--green); }
+  .order-card { background: var(--card); border-radius: 18px; padding: 11px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .order-card .top { display: flex; gap: 10px; align-items: center; }
+  .thumbs { display: flex; }
+  .thumbs .photo { width: 40px; height: 40px; border-radius: 12px; border: 2px solid #fff; }
+  .thumbs .photo + .photo { margin-inline-start: -12px; }
+  .order-card .top .grow { flex: 1; min-width: 0; }
+  .order-card .top b { font-size: 12.5px; display: block; }
+  .order-card p { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .order-card .bot { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 11.5px; }
+  .reorder { display: inline-flex; align-items: center; gap: 3px; color: var(--burgundy); font-weight: 800; }
+  .reorder .ms { font-size: 16px; }
+  .live { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--green); }
   .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
 
-  /* map */
+  .timeline { margin: 4px 0; }
+  .step { display: flex; gap: 11px; position: relative; padding-bottom: 15px; }
+  .step:not(:last-child)::before { content: ''; position: absolute; right: 13px; top: 28px; bottom: 2px; width: 2px; background: var(--line); }
+  .step.done:not(:last-child)::before { background: var(--burgundy); }
+  .step .dot { width: 28px; height: 28px; border-radius: 50%; background: var(--cream-deep); color: var(--muted); flex: none; display: grid; place-items: center; }
+  .step .dot .ms { font-size: 16px; }
+  .step.done .dot { background: var(--burgundy); color: #fff; }
+  .step.now .dot { background: var(--burgundy); color: #fff; box-shadow: 0 0 0 5px var(--burgundy-soft); }
+  .step b { font-size: 12.5px; display: block; }
+  .step small { font-size: 10.5px; color: var(--muted); }
+  .eta { background: linear-gradient(120deg, var(--burgundy), #9A2E3E); color: #fff; border-radius: 18px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; }
+  .eta small { color: var(--gold-light); font-size: 11px; display: block; }
+  .eta b { font-size: 21px; font-weight: 800; }
+  .eta .big { font-size: 42px; opacity: .9; color: var(--gold-light); }
+
   .map { position: absolute; inset: 0; background:
-      linear-gradient(90deg, rgba(255,255,255,.55) 2px, transparent 2px) 0 0 / 46px 46px,
-      linear-gradient(rgba(255,255,255,.55) 2px, transparent 2px) 0 0 / 46px 46px,
-      linear-gradient(160deg, #E7EFD9, #D8E6CF 40%, #E5E0D2); }
-  .map .river { position: absolute; top: -20px; bottom: -20px; left: 38%; width: 26px; background: #B9D7EA; transform: rotate(8deg); border-radius: 20px; }
-  .pin { position: absolute; width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--burgundy); display: grid; place-items: center; box-shadow: 0 4px 8px rgba(0,0,0,.2); }
-  .pin span { transform: rotate(45deg); color: #fff; font-size: 12px; }
-  .pin.near { background: var(--gold); width: 36px; height: 36px; }
-  .me { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #2F6FED; border: 3px solid #fff; box-shadow: 0 0 0 8px rgba(47,111,237,.2); }
-  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--cream); border-radius: 24px 24px 0 0; padding: 8px 14px 14px; box-shadow: 0 -8px 24px rgba(0,0,0,.1); }
-  .grabber { width: 36px; height: 4px; border-radius: 99px; background: var(--line); margin: 0 auto 10px; }
+      linear-gradient(90deg, rgba(255,255,255,.65) 3px, transparent 3px) -10px 0 / 54px 54px,
+      linear-gradient(rgba(255,255,255,.65) 3px, transparent 3px) 0 -20px / 54px 54px,
+      #E8EEDF; }
+  .map .river { position: absolute; top: -30px; bottom: -30px; left: 34%; width: 30px; background: #B8D6EA; transform: rotate(9deg); border-radius: 20px; }
+  .map .road { position: absolute; left: -20px; right: -20px; top: 240px; height: 12px; background: #F6E7B5; transform: rotate(-8deg); }
+  .map .park { position: absolute; width: 90px; height: 60px; border-radius: 22px; background: #CFE3C1; top: 90px; right: 30px; }
+  .pin { position: absolute; width: 36px; height: 36px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--burgundy); display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0,0,0,.25); border: 2px solid #fff; }
+  .pin .ms { transform: rotate(45deg); color: #fff; font-size: 17px; font-variation-settings: 'FILL' 1; }
+  .pin.near { background: var(--gold); width: 44px; height: 44px; }
+  .pin.near .ms { color: var(--burgundy-dark); font-size: 21px; }
+  .me-dot { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #2F6FED; border: 3px solid #fff; box-shadow: 0 0 0 10px rgba(47,111,237,.18); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--cream); border-radius: 26px 26px 0 0; padding: 8px 14px 16px; box-shadow: 0 -8px 24px rgba(0,0,0,.12); }
+  .grabber { width: 38px; height: 4px; border-radius: 99px; background: #DCCDB9; margin: 0 auto 12px; }
+  .branch-head { display: flex; gap: 10px; align-items: center; }
+  .branch-head .photo { width: 56px; height: 56px; border-radius: 14px; flex: none; }
   .near-tag { font-size: 10px; font-weight: 800; color: var(--burgundy-dark); background: var(--gold-light); padding: 2px 8px; border-radius: 99px; }
-  .two-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-  .two-btns .btn { height: 40px; font-size: 12.5px; justify-content: center; gap: 6px; }
+  .two-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .two-btns .btn { height: 42px; font-size: 13px; justify-content: center; gap: 6px; }
 
-  /* chat */
-  .chat { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
-  .bubble { max-width: 82%; padding: 8px 11px; border-radius: 16px; font-size: 11.5px; line-height: 1.6; }
-  .bubble.me { align-self: flex-start; background: var(--burgundy); color: #fff; border-bottom-right-radius: 4px; }
-  .bubble.bot { align-self: flex-end; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
-  .bot-row { display: flex; gap: 6px; align-items: flex-end; align-self: flex-end; flex-direction: row-reverse; }
-  .avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; font-size: 12px; flex: none; }
-  .pcard { align-self: flex-end; width: 82%; background: #fff; border: 1px solid var(--line); border-radius: 14px; display: flex; gap: 8px; padding: 7px; align-items: center; }
-  .pcard .img { width: 46px; height: 46px; border-radius: 10px; flex: none; }
-  .pcard .img .e { font-size: 22px; }
-  .pcard b { font-size: 11px; display: block; }
-  .pcard small { font-size: 9.5px; color: var(--muted); }
-  .action-chip { align-self: flex-end; display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft); color: var(--green); font-size: 10.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px; }
-  .action-chip u { color: var(--burgundy); text-decoration: none; border-inline-start: 1px solid rgba(0,0,0,.12); padding-inline-start: 6px; }
-  .typing { align-self: flex-end; display: flex; gap: 3px; padding: 9px 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+  .chat { display: flex; flex-direction: column; gap: 9px; padding: 6px 14px 0; }
+  .bubble { max-width: 84%; padding: 9px 12px; border-radius: 18px; font-size: 12px; line-height: 1.65; }
+  .bubble.me { align-self: flex-start; background: var(--burgundy); color: #fff; border-bottom-right-radius: 5px; }
+  .bubble.bot { background: var(--card); box-shadow: var(--shadow); border-bottom-left-radius: 5px; }
+  .bot-row { display: flex; gap: 6px; align-items: flex-end; align-self: flex-end; flex-direction: row-reverse; max-width: 92%; }
+  .avatar { width: 28px; height: 28px; border-radius: 10px; background: linear-gradient(135deg, var(--burgundy), #A23445); color: var(--gold-light); display: grid; place-items: center; flex: none; }
+  .avatar .ms { font-size: 16px; font-variation-settings: 'FILL' 1; }
+  .prod-row { align-self: flex-end; display: flex; gap: 8px; margin-inline-end: 34px; }
+  .mini { width: 112px; background: var(--card); border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); }
+  .mini .photo { height: 70px; }
+  .mini div.m { padding: 6px 8px 8px; }
+  .mini b { font-size: 10.5px; display: block; line-height: 1.35; }
+  .mini .row { display: flex; justify-content: space-between; align-items: center; margin-top: 3px; }
+  .mini .add { width: 22px; height: 22px; border-radius: 7px; }
+  .mini .add .ms { font-size: 15px; }
+  .action-chip { align-self: flex-end; display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; padding: 6px 11px; border-radius: 99px; margin-inline-end: 34px; }
+  .action-chip .ms { font-size: 15px; }
+  .action-chip u { color: var(--burgundy); text-decoration: none; border-inline-start: 1px solid rgba(0,0,0,.12); padding-inline-start: 7px; display: inline-flex; align-items: center; gap: 2px; }
+  .typing { align-self: flex-end; display: flex; gap: 4px; padding: 11px 13px; background: var(--card); box-shadow: var(--shadow); border-radius: 18px; margin-inline-end: 34px; }
   .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); opacity: .5; }
-  .composer { position: absolute; bottom: 0; left: 0; right: 0; padding: 8px 10px 10px; background: var(--cream); border-top: 1px solid var(--line); }
-  .starters { display: flex; gap: 6px; overflow: hidden; margin-bottom: 8px; }
-  .starters .chip { height: 26px; font-size: 10px; background: var(--cream-card); }
+  .typing span:nth-child(2) { opacity: .75; }
+  .composer { position: absolute; bottom: 0; left: 0; right: 0; padding: 9px 12px 12px; background: var(--cream); border-top: 1px solid var(--line); }
+  .starters { display: flex; gap: 6px; overflow: hidden; margin-bottom: 9px; }
+  .starters .chip { height: 28px; font-size: 10.5px; padding: 0 10px; }
   .input-row { display: flex; gap: 8px; align-items: center; }
-  .input-row .inp { flex: 1; height: 38px; border-radius: 99px; background: #fff; border: 1px solid var(--line); display: flex; align-items: center; padding: 0 14px; font-size: 11.5px; color: var(--muted); }
-  .mic { width: 40px; height: 40px; border-radius: 50%; background: var(--burgundy); color: #fff; display: grid; place-items: center; font-size: 17px; box-shadow: 0 0 0 5px var(--burgundy-soft); }
+  .input-row .inp { flex: 1; height: 44px; border-radius: 99px; background: var(--card); box-shadow: var(--shadow); display: flex; align-items: center; padding: 0 16px; font-size: 12px; color: var(--muted); }
+  .mic { width: 44px; height: 44px; border-radius: 50%; background: var(--burgundy); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 5px var(--burgundy-soft); }
+  .mic .ms { font-variation-settings: 'FILL' 1; }
 
-  /* profile */
-  .profile-head { display: flex; align-items: center; gap: 12px; padding: 10px 0 14px; }
-  .profile-head .av { width: 56px; height: 56px; border-radius: 50%; background: var(--burgundy); color: var(--gold-light); display: grid; place-items: center; font-size: 22px; font-weight: 800; }
-  .profile-head b { font-size: 15px; display: block; }
+  .profile-head { display: flex; align-items: center; gap: 12px; padding: 6px 0 16px; }
+  .profile-head .av { width: 60px; height: 60px; border-radius: 20px; background: var(--burgundy); color: var(--gold-light); display: grid; place-items: center; font-size: 24px; font-weight: 800; }
+  .profile-head b { font-size: 16px; display: block; }
   .profile-head small { font-size: 11px; color: var(--muted); }
-  .menu-list { background: var(--cream-card); border-radius: 16px; overflow: hidden; margin-bottom: 10px; }
-  .menu-list div { display: flex; align-items: center; gap: 10px; padding: 11px 12px; font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--line); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .stats div { background: var(--card); border-radius: 15px; padding: 9px 6px; text-align: center; box-shadow: var(--shadow); }
+  .stats b { font-size: 15px; color: var(--burgundy); display: block; }
+  .stats small { font-size: 10px; color: var(--muted); }
+  .menu-list { background: var(--card); border-radius: 18px; overflow: hidden; margin-bottom: 11px; box-shadow: var(--shadow); }
+  .menu-list div { display: flex; align-items: center; gap: 11px; padding: 11px 13px; font-size: 12.5px; font-weight: 600; border-bottom: 1px solid var(--line); }
   .menu-list div:last-child { border-bottom: 0; }
-  .menu-list div span:last-child { margin-inline-start: auto; color: var(--muted); font-size: 11px; }
-  .menu-list .danger { color: #B3261E; }
+  .menu-list .ms { color: var(--burgundy); font-size: 20px; }
+  .menu-list .end { margin-inline-start: auto; color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 2px; }
+  .menu-list .end .ms { color: var(--muted); font-size: 18px; }
+  .menu-list .danger, .menu-list .danger .ms { color: #B3261E; }
 
-  /* splash & auth */
-  .splash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, #8E2A37, var(--burgundy-dark) 70%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .logo { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--gold); display: grid; place-items: center; font-size: 34px; font-weight: 800; color: var(--gold-light); box-shadow: 0 0 0 10px rgba(201,162,39,.12); }
-  .splash h4 { margin-top: 18px; font-size: 15px; font-weight: 600; color: var(--gold-light); }
-  .splash .disclaimer { position: absolute; bottom: 26px; font-size: 10.5px; opacity: .75; border: 1px solid rgba(255,255,255,.3); padding: 3px 12px; border-radius: 99px; }
-  .loader { margin-top: 26px; width: 60px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; }
-  .loader::after { content: ''; display: block; width: 40%; height: 100%; background: var(--gold); border-radius: 99px; }
-  .auth-top { text-align: center; padding: 26px 0 18px; }
-  .auth-top .logo { width: 70px; height: 70px; font-size: 22px; margin: 0 auto 12px; color: var(--burgundy); border-color: var(--gold); box-shadow: none; background: var(--gold-light); }
-  .auth-top h4 { font-size: 18px; font-weight: 800; }
-  .auth-top p { font-size: 11.5px; color: var(--muted); }
-  .link { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 12px; }
+  .splash { position: absolute; inset: 0; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .splash::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(78,16,25,.55), rgba(78,16,25,.92) 70%); }
+  .splash > * { position: relative; }
+  .logo { width: 116px; height: 116px; border-radius: 50%; border: 3px solid var(--gold); display: grid; place-items: center; font-size: 36px; font-weight: 800; color: var(--gold-light); background: rgba(78,16,25,.6); box-shadow: 0 0 0 10px rgba(201,162,39,.15); }
+  .splash h4 { margin-top: 18px; font-size: 16px; font-weight: 700; color: var(--gold-light); }
+  .splash .disclaimer { position: absolute; bottom: 28px; font-size: 11px; opacity: .85; border: 1px solid rgba(255,255,255,.35); padding: 3px 12px; border-radius: 99px; }
+  .loader { margin-top: 26px; width: 64px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .loader::after { content: ''; display: block; width: 45%; height: 100%; background: var(--gold); border-radius: 99px; }
+  .auth-hero { height: 190px; position: relative; }
+  .auth-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, var(--cream)); }
+  .auth-top { text-align: center; margin-top: -42px; position: relative; padding-bottom: 14px; }
+  .auth-top .logo { width: 72px; height: 72px; font-size: 22px; margin: 0 auto 10px; color: var(--gold-light); background: var(--burgundy); border-width: 3px; box-shadow: 0 6px 16px rgba(122,31,43,.3); }
+  .auth-top h4 { font-size: 19px; font-weight: 800; }
+  .auth-top p { font-size: 12px; color: var(--muted); }
+  .link { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
   .link b { color: var(--burgundy); }
 
-  /* states */
-  .state { text-align: center; padding: 14px 10px; border-radius: 16px; background: var(--cream-card); margin-bottom: 10px; }
-  .state .circle { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center; font-size: 26px; background: var(--gold-light); }
-  .state b { font-size: 12.5px; display: block; }
-  .state p { font-size: 10.5px; color: var(--muted); margin: 2px 0 8px; }
-  .state .mini-btn { display: inline-block; font-size: 11px; font-weight: 700; padding: 5px 14px; border-radius: 99px; background: var(--burgundy); color: #fff; }
-  .skel { background: linear-gradient(90deg, var(--cream-deep), #F8EEDF, var(--cream-deep)); border-radius: 10px; }
-  .state-label { font-size: 10px; font-weight: 800; color: var(--muted); margin: 4px 0 6px; letter-spacing: .3px; }
+  .state { text-align: center; padding: 16px 12px; border-radius: 18px; background: var(--card); margin-bottom: 11px; box-shadow: var(--shadow); }
+  .state .circle { width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center; background: var(--gold-light); color: var(--burgundy); }
+  .state .circle .ms { font-size: 30px; }
+  .state b { font-size: 13px; display: block; }
+  .state p { font-size: 11px; color: var(--muted); margin: 2px 0 9px; }
+  .state .mini-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; padding: 6px 15px; border-radius: 99px; background: var(--burgundy); color: #fff; }
+  .skel { background: linear-gradient(90deg, var(--cream-deep), #FBF4EA, var(--cream-deep)); border-radius: 10px; }
+  .state-label { font-size: 10.5px; font-weight: 800; color: var(--muted); margin: 6px 0 7px; }
 
-  .en { direction: ltr; }
-  .en .nav { direction: ltr; }
+  .success-ic { width: 104px; height: 104px; border-radius: 50%; background: var(--green-soft); display: grid; place-items: center; color: var(--green); box-shadow: 0 0 0 14px rgba(46,125,79,.08); }
+  .success-ic .ms { font-size: 54px; font-variation-settings: 'FILL' 1, 'wght' 600; }
 </style>
 </head>
 <body>
 
 <header class="page">
   <div>
-    <h1>العبد — تصميم شاشات التطبيق</h1>
-    <p>15 شاشة · عربي RTL (الافتراضي) + إنجليزي · بيانات حقيقية من قاعدة البيانات · الصور placeholder لحد ما نعمل صور حقيقية</p>
+    <h1>العبد · تصميم شاشات التطبيق</h1>
+    <p>15 شاشة · صور حقيقية (Unsplash، ترخيص مجاني) · أيقونات Material Symbols · بيانات من قاعدة البيانات</p>
   </div>
   <span class="note">تطبيق تجريبي غير رسمي</span>
 </header>
@@ -284,9 +315,9 @@
 
   <!-- 1 Splash -->
   <section class="screen">
-    <h2>١. شاشة البداية</h2><div class="sub">Splash · Phase 8</div>
+    <h2>١. شاشة البداية</h2><div class="sub">Splash</div>
     <div class="phone">
-      <div class="splash">
+      <div class="splash photo" data-p="offer:general">
         <div class="logo">العبد</div>
         <h4>حلويات من زمان… لحد باب البيت</h4>
         <div class="loader"></div>
@@ -297,110 +328,109 @@
 
   <!-- 2 Home -->
   <section class="screen">
-    <h2>٢. الرئيسية</h2><div class="sub">عروض · أقسام · مقترح ليك · الأكثر طلباً</div>
+    <h2>٢. الرئيسية</h2><div class="sub">عنوان التوصيل · عروض · أقسام · مقترح ليك · الأكثر طلباً</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
       <div class="appbar">
-        <div><div style="font-size:11px;color:var(--muted)">مساء الفل 👋</div><h3>عايز تحلّي بإيه النهارده؟</h3></div>
-        <div class="icon-btn">🛒<span class="badge">3</span></div>
+        <div class="deliver"><small>التوصيل لـ</small><b><span class="ms f">location_on</span>مدينة نصر، القاهرة<span class="ms">expand_more</span></b></div>
+        <div style="display:flex;gap:8px"><div class="icon-btn"><span class="ms">notifications</span></div><div class="icon-btn"><span class="ms">shopping_bag</span><span class="badge">3</span></div></div>
       </div>
-      <div class="body">
-        <div class="search">🔍 دوّر على كنافة، تورتة، جاتوه…</div>
-        <div style="margin-top:12px" class="offer">
-          <small>عرض الشتا</small>
-          <h4>دفّي شتاك</h4>
-          <p>أحلى حلويات شرقية للسهرة</p>
-          <span class="cta">اطلب دلوقتي</span>
-          <span class="art">🍯</span>
+      <div class="body pad">
+        <div class="search"><span class="ms">search</span>دوّر على كنافة، تورتة، جاتوه…<span class="tune"><span class="ms">tune</span></span></div>
+        <div class="hero-offer photo" data-p="offer:general" style="margin-top:12px">
+          <div class="txt"><small>عرض الشتا</small><h4>دفّي شتاك</h4><p>أحلى حلويات شرقية للسهرة</p><span class="cta">اطلب دلوقتي <span class="ms" style="font-size:15px">arrow_back</span></span></div>
         </div>
         <div class="dots"><span class="on"></span><span></span><span></span></div>
         <div class="section-title"><b>الأقسام</b><span>الكل</span></div>
         <div class="cats">
-          <div class="cat"><div class="img ph-choc"><span class="e">🍰</span></div>جاتوه</div>
-          <div class="cat"><div class="img ph-gold"><span class="e">🥮</span></div>شرقي</div>
-          <div class="cat"><div class="img ph-straw"><span class="e">🎂</span></div>تورت</div>
-          <div class="cat"><div class="img ph-mango"><span class="e">🍨</span></div>آيس كريم</div>
-          <div class="cat"><div class="img ph-cream"><span class="e">🥐</span></div>مخبوزات</div>
+          <div class="cat"><div class="photo" data-p="cat:gateaux"></div>جاتوه</div>
+          <div class="cat"><div class="photo" data-p="cat:oriental"></div>شرقي</div>
+          <div class="cat"><div class="photo" data-p="cat:cakes"></div>تورت</div>
+          <div class="cat"><div class="photo" data-p="cat:ice_cream"></div>آيس كريم</div>
+          <div class="cat"><div class="photo" data-p="cat:bakery"></div>مخبوزات</div>
         </div>
-        <div class="section-title"><b>✨ مقترح ليك</b><span>بالذكاء الاصطناعي</span></div>
+        <div class="section-title"><b>مقترح ليك</b><span>شوف المزيد</span></div>
         <div class="reco">
-          <div class="img ph-gold"><span class="e">🥮</span></div>
-          <div><b>كنافة بالقشطة</b><p>بتحب الشرقي، والشتا داخل… جرّب نص كيلو</p><span class="price">110 <small>ج.م</small></span></div>
+          <div class="photo" data-p="konafa-ashta"></div>
+          <div style="flex:1"><span class="spark"><span class="ms">auto_awesome</span>اختيار المساعد</span><b>كنافة بالقشطة · نص كيلو</b><p>بتحب الشرقي، والجو برد… تنفع للسهرة</p></div>
+          <span class="add"><span class="ms">add</span></span>
         </div>
         <div class="section-title"><b>الأكثر طلباً</b><span>شوف الكل</span></div>
-        <div class="cards">
-          <div class="card"><div class="img ph-choc"><span class="fav">♡</span><span class="e">🎂</span></div><div class="meta"><div class="name">تورتة شوكولاتة</div><div class="row"><span class="price">650 <small>ج.م</small></span><span class="add">+</span></div></div></div>
-          <div class="card"><div class="img ph-pist"><span class="fav">♡</span><span class="e">🍨</span></div><div class="meta"><div class="name">جيلاتي فستق</div><div class="row"><span class="price">75 <small>ج.م</small></span><span class="add">+</span></div></div></div>
+        <div class="hscroll">
+          <div class="pcard"><div class="photo" data-p="chocolate-cake"><span class="fav"><span class="ms">favorite</span></span><span class="tagpill">الأكثر طلباً</span></div><div class="meta"><div class="name">تورتة شوكولاتة</div><div class="row"><span class="price">650 <small>ج.م</small></span><span class="add"><span class="ms">add</span></span></div></div></div>
+          <div class="pcard"><div class="photo" data-p="basbousa"><span class="fav"><span class="ms">favorite</span></span></div><div class="meta"><div class="name">بسبوسة</div><div class="row"><span class="price">90 <small>ج.م</small></span><span class="add"><span class="ms">add</span></span></div></div></div>
+          <div class="pcard"><div class="photo" data-p="pistachio-gelato"></div><div class="meta"><div class="name">جيلاتي فستق</div></div></div>
         </div>
       </div>
       <div class="nav">
-        <div class="on"><i>⌂</i>الرئيسية</div><div><i>☰</i>المنيو</div><div class="ai"><i>✦</i>المساعد</div><div><i>🧾</i>طلباتي</div><div><i>👤</i>حسابي</div>
+        <div class="on"><span class="ic"><span class="ms">home</span></span>الرئيسية</div><div><span class="ic"><span class="ms">menu_book</span></span>المنيو</div><div class="ai"><span class="ic"><span class="ms">auto_awesome</span></span>المساعد</div><div><span class="ic"><span class="ms">receipt_long</span></span>طلباتي</div><div><span class="ic"><span class="ms">person</span></span>حسابي</div>
       </div>
     </div>
   </section>
 
   <!-- 3 Menu -->
   <section class="screen">
-    <h2>٣. المنيو</h2><div class="sub">بحث · فلترة بالقسم · شبكة منتجات</div>
+    <h2>٣. المنيو</h2><div class="sub">بحث · أقسام · كروت بالصور · شريط السلة</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="appbar"><h3>المنيو</h3><div class="icon-btn">🛒<span class="badge">3</span></div></div>
-      <div class="body">
-        <div class="search">🔍 دوّر في المنيو</div>
-        <div class="chips" style="margin:10px 0 12px">
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div class="appbar"><h3>المنيو</h3><div class="icon-btn"><span class="ms">search</span></div></div>
+      <div class="body pad">
+        <div class="chips" style="margin:2px 0 12px">
           <span class="chip">الكل</span><span class="chip">جاتوه</span><span class="chip on">حلويات شرقية</span><span class="chip">تورت</span><span class="chip">آيس كريم</span>
         </div>
         <div class="cards">
-          <div class="card"><div class="img ph-gold"><span class="fav">♡</span><span class="e">🥮</span></div><div class="meta"><div class="name">بسبوسة</div><div class="row"><span class="price"><small>من</small> 90 <small>ج.م</small></span><span class="add">+</span></div></div></div>
-          <div class="card"><div class="img ph-gold"><span class="fav">♡</span><span class="e">🍯</span></div><div class="meta"><div class="name">كنافة بالقشطة</div><div class="row"><span class="price"><small>من</small> 110 <small>ج.م</small></span><span class="add">+</span></div></div></div>
-          <div class="card"><div class="img ph-pist"><span class="fav">♡</span><span class="e">🥧</span></div><div class="meta"><div class="name">بقلاوة</div><div class="row"><span class="price"><small>من</small> 150 <small>ج.م</small></span><span class="add">+</span></div></div></div>
-          <div class="card"><div class="img ph-cream"><span class="fav">♡</span><span class="e">🥟</span></div><div class="meta"><div class="name">قطايف</div><div class="row"><span class="price"><small>من</small> 95 <small>ج.م</small></span><span class="add">+</span></div></div></div>
-          <div class="card"><div class="img ph-mango"><span class="fav">♡</span><span class="e">🍩</span></div><div class="meta"><div class="name">بلح الشام</div><div class="row"><span class="price"><small>من</small> 80 <small>ج.م</small></span><span class="add">+</span></div></div></div>
-          <div class="card"><div class="img ph-cream"><span class="fav">♡</span><span class="e">🍪</span></div><div class="meta"><div class="name">كحك العيد</div><div class="row"><span class="price"><small>من</small> 140 <small>ج.م</small></span><span class="add">+</span></div></div></div>
+          <div class="pcard"><div class="photo" data-p="basbousa"><span class="fav"><span class="ms">favorite</span></span></div><div class="meta"><div class="name">بسبوسة</div><span class="rating"><span class="ms">star</span>4.8</span><div class="row"><span class="price"><small>من</small> 90 <small>ج.م</small></span><span class="add"><span class="ms">add</span></span></div></div></div>
+          <div class="pcard"><div class="photo" data-p="konafa-ashta"><span class="fav"><span class="ms f">favorite</span></span><span class="tagpill">رمضاني</span></div><div class="meta"><div class="name">كنافة بالقشطة</div><span class="rating"><span class="ms">star</span>4.9</span><div class="row"><span class="price"><small>من</small> 110 <small>ج.م</small></span><span class="add"><span class="ms">add</span></span></div></div></div>
+          <div class="pcard"><div class="photo" data-p="baklava"><span class="fav"><span class="ms">favorite</span></span></div><div class="meta"><div class="name">بقلاوة</div><span class="rating"><span class="ms">star</span>4.7</span><div class="row"><span class="price"><small>من</small> 150 <small>ج.م</small></span><span class="add"><span class="ms">add</span></span></div></div></div>
+          <div class="pcard"><div class="photo" data-p="qatayef"><span class="fav"><span class="ms">favorite</span></span></div><div class="meta"><div class="name">قطايف</div><span class="rating"><span class="ms">star</span>4.6</span><div class="row"><span class="price"><small>من</small> 95 <small>ج.م</small></span><span class="add"><span class="ms">add</span></span></div></div></div>
+          <div class="pcard"><div class="photo" data-p="harissa"></div><div class="meta"><div class="name">هريسة</div></div></div>
+          <div class="pcard"><div class="photo" data-p="kahk"></div><div class="meta"><div class="name">كحك العيد</div></div></div>
         </div>
+        <div class="cartbar"><span class="count">3</span><span>عرض السلة</span><span>1,365 ج.م</span></div>
       </div>
       <div class="nav">
-        <div><i>⌂</i>الرئيسية</div><div class="on"><i>☰</i>المنيو</div><div class="ai"><i>✦</i>المساعد</div><div><i>🧾</i>طلباتي</div><div><i>👤</i>حسابي</div>
+        <div><span class="ic"><span class="ms">home</span></span>الرئيسية</div><div class="on"><span class="ic"><span class="ms">menu_book</span></span>المنيو</div><div class="ai"><span class="ic"><span class="ms">auto_awesome</span></span>المساعد</div><div><span class="ic"><span class="ms">receipt_long</span></span>طلباتي</div><div><span class="ic"><span class="ms">person</span></span>حسابي</div>
       </div>
     </div>
   </section>
 
   <!-- 4 Product -->
   <section class="screen">
-    <h2>٤. تفاصيل المنتج</h2><div class="sub">صورة كبيرة · الوزن/الحجم · الكمية</div>
+    <h2>٤. تفاصيل المنتج</h2><div class="sub">صورة كبيرة · الوزن · الكمية · إضافة للسلة</div>
     <div class="phone">
-      <div class="body" style="padding-top:0">
-        <div class="img hero ph-gold"><span class="e">🍯</span></div>
-        <div class="floating" style="top:30px"><div class="icon-btn">→</div><div class="icon-btn">♡</div></div>
-        <div class="tagrow"><span class="tag">الأكثر طلباً</span><span class="tag">رمضاني</span></div>
-        <div class="pd-title"><h4>كنافة بالقشطة</h4><span class="price">110 <small>ج.م</small></span></div>
-        <div class="desc">كنافة مقرمشة محشية قشطة، بالسمن البلدي والشربات.</div>
-        <div class="label">اختار الوزن</div>
-        <div class="seg-opts">
-          <div class="opt"><b>ربع كيلو</b><span>110 ج.م</span></div>
-          <div class="opt on"><b>نص كيلو</b><span>220 ج.م</span></div>
-          <div class="opt"><b>كيلو</b><span>440 ج.م</span></div>
+      <div class="body">
+        <div class="hero photo" data-p="konafa-ashta"></div>
+        <div class="floating"><div class="icon-btn"><span class="ms">arrow_forward</span></div><div style="display:flex;gap:8px"><div class="icon-btn"><span class="ms">share</span></div><div class="icon-btn"><span class="ms f" style="color:var(--burgundy)">favorite</span></div></div></div>
+        <div class="sheet-up">
+          <div class="tagrow"><span class="tag">الأكثر طلباً</span><span class="tag red">رمضاني</span><span class="rating" style="margin-inline-start:auto"><span class="ms">star</span>4.9 (1.2k)</span></div>
+          <div class="pd-title"><h4>كنافة بالقشطة</h4><span class="price">110 <small>ج.م</small></span></div>
+          <div class="desc">كنافة مقرمشة محشية قشطة طازة، بالسمن البلدي والشربات.</div>
+          <div class="label">اختار الوزن <span>السعر بيتغير حسب الوزن</span></div>
+          <div class="seg-opts">
+            <div class="opt"><b>ربع كيلو</b><span>110 ج.م</span></div>
+            <div class="opt on"><b>نص كيلو</b><span>220 ج.م</span></div>
+            <div class="opt"><b>كيلو</b><span>440 ج.م</span></div>
+          </div>
         </div>
-        <div class="label">الكمية</div>
-        <div class="stepper"><i>−</i><b>1</b><i>+</i></div>
       </div>
-      <div class="bottom-bar"><div class="btn"><span>أضف للسلة</span><span class="pill">220 ج.م</span></div></div>
+      <div class="bottom-bar"><div class="stepper"><i class="plus"><span class="ms">add</span></i><b>1</b><i><span class="ms">remove</span></i></div><div class="btn"><span>أضف للسلة</span><span class="pill">220 ج.م</span></div></div>
     </div>
   </section>
 
   <!-- 5 Cart -->
   <section class="screen">
-    <h2>٥. السلة</h2><div class="sub">محفوظة على الموبايل · تعديل الكمية</div>
+    <h2>٥. السلة</h2><div class="sub">محفوظة على الموبايل · كود خصم · الملخص</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="appbar"><div class="icon-btn">→</div><h3>السلة</h3><div style="width:32px"></div></div>
-      <div class="body">
-        <div class="line-item"><div class="img ph-gold"><span class="e">🍯</span></div><div class="info"><b>كنافة بالقشطة</b><small>نص كيلو</small><span class="price">220 <small>ج.م</small></span></div><div class="stepper sm"><i>−</i><b>1</b><i>+</i></div></div>
-        <div class="line-item"><div class="img ph-choc"><span class="e">🎂</span></div><div class="info"><b>تورتة شوكولاتة</b><small>وسط (١٠ أفراد)</small><span class="price">1,040 <small>ج.م</small></span></div><div class="stepper sm"><i>−</i><b>1</b><i>+</i></div></div>
-        <div class="line-item"><div class="img ph-cream"><span class="e">🥐</span></div><div class="info"><b>كرواسون زبدة</b><small>قطعة</small><span class="price">105 <small>ج.م</small></span></div><div class="stepper sm"><i>−</i><b>3</b><i>+</i></div></div>
-        <div class="summary" style="margin-top:6px">
-          <div><span>المجموع</span><span>1,365 ج.م</span></div>
-          <div><span>التوصيل</span><span>بيتحدد في الخطوة الجاية</span></div>
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div class="appbar"><div class="icon-btn"><span class="ms">arrow_forward</span></div><h3>السلة</h3><div class="icon-btn"><span class="ms">delete</span></div></div>
+      <div class="body pad">
+        <div class="line-item"><div class="photo" data-p="konafa-ashta"></div><div class="info"><b>كنافة بالقشطة</b><small>نص كيلو</small><span class="price">220 <small>ج.م</small></span></div><div class="stepper sm"><i class="plus"><span class="ms">add</span></i><b>1</b><i><span class="ms">remove</span></i></div></div>
+        <div class="line-item"><div class="photo" data-p="chocolate-cake"></div><div class="info"><b>تورتة شوكولاتة</b><small>وسط (١٠ أفراد)</small><span class="price">1,040 <small>ج.م</small></span></div><div class="stepper sm"><i class="plus"><span class="ms">add</span></i><b>1</b><i><span class="ms">remove</span></i></div></div>
+        <div class="line-item"><div class="photo" data-p="butter-croissant"></div><div class="info"><b>كرواسون زبدة</b><small>قطعة</small><span class="price">105 <small>ج.م</small></span></div><div class="stepper sm"><i class="plus"><span class="ms">add</span></i><b>3</b><i><span class="ms">remove</span></i></div></div>
+        <div class="promo"><span class="ms" style="color:var(--burgundy)">sell</span>عندك كود خصم؟<b>إضافة</b></div>
+        <div class="summary">
+          <div><span class="muted">المجموع</span><span>1,365 ج.م</span></div>
+          <div><span class="muted">التوصيل</span><span>بيتحدد في الخطوة الجاية</span></div>
           <div class="total"><span>الإجمالي</span><span>1,365 ج.م</span></div>
         </div>
       </div>
@@ -410,37 +440,34 @@
 
   <!-- 6 Checkout -->
   <section class="screen">
-    <h2>٦. إتمام الطلب</h2><div class="sub">توصيل/استلام · الفرع · العنوان · الملخص</div>
+    <h2>٦. إتمام الطلب</h2><div class="sub">توصيل/استلام · الفرع · العنوان · الدفع</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="appbar"><div class="icon-btn">→</div><h3>إتمام الطلب</h3><div style="width:32px"></div></div>
-      <div class="body">
-        <div class="segmented"><div class="on">🛵 توصيل</div><div>🏪 استلام من الفرع</div></div>
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div class="appbar"><div class="icon-btn"><span class="ms">arrow_forward</span></div><h3>إتمام الطلب</h3><div style="width:36px"></div></div>
+      <div class="body pad">
+        <div class="segmented"><div class="on"><span class="ms">delivery_dining</span>توصيل</div><div><span class="ms">storefront</span>استلام من الفرع</div></div>
         <div class="label">الفرع</div>
-        <div class="field"><span class="ic">📍</span><div class="grow"><span class="k">أقرب فرع ليك</span><span class="v">فرع مدينة نصر · 2.3 كم</span></div><span style="color:var(--burgundy);font-weight:700;font-size:11px">تغيير</span></div>
+        <div class="field"><span class="ms">storefront</span><div class="grow"><span class="k">أقرب فرع ليك · 2.3 كم</span><span class="v">فرع مدينة نصر</span></div><span class="link-sm">تغيير</span></div>
         <div class="label">عنوان التوصيل</div>
-        <div class="field focus"><span class="ic">🏠</span><div class="grow"><span class="k">العنوان</span><span class="v">١٢ ش عباس العقاد، الدور ٣</span></div></div>
-        <div class="field"><span class="ic">📝</span><div class="grow"><span class="k">ملاحظات (اختياري)</span><span class="v" style="color:var(--muted);font-weight:400">اكتب اسم صاحب العيد على التورتة…</span></div></div>
-        <div class="field"><span class="ic">💵</span><div class="grow"><span class="v">الدفع كاش عند الاستلام</span></div><span>✓</span></div>
-        <div class="summary">
-          <div><span>3 منتجات</span><span>1,365 ج.م</span></div>
-          <div class="total"><span>الإجمالي</span><span>1,365 ج.م</span></div>
-        </div>
+        <div class="field focus"><span class="ms">home_pin</span><div class="grow"><span class="k">البيت</span><span class="v">١٢ ش عباس العقاد، الدور ٣</span></div><span class="ms" style="color:var(--muted)">edit</span></div>
+        <div class="field"><span class="ms">edit_note</span><div class="grow"><span class="k">ملاحظات (اختياري)</span><span class="v" style="color:var(--muted);font-weight:500">اكتب اسم صاحب العيد على التورتة…</span></div></div>
+        <div class="label">الدفع</div>
+        <div class="field"><span class="ms">payments</span><div class="grow"><span class="v">كاش عند الاستلام</span></div><span class="ms f" style="color:var(--green)">check_circle</span></div>
       </div>
-      <div class="bottom-bar"><div class="btn center">أكّد الطلب</div></div>
+      <div class="bottom-bar"><div class="btn"><span>أكّد الطلب</span><span class="pill">1,365 ج.م</span></div></div>
     </div>
   </section>
 
   <!-- 7 Login -->
   <section class="screen">
-    <h2>٧. تسجيل الدخول</h2><div class="sub">إيميل وباسورد · مطلوب قبل إتمام الطلب</div>
+    <h2>٧. تسجيل الدخول</h2><div class="sub">مطلوب قبل إتمام الطلب</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="body">
+      <div class="auth-hero photo" data-p="baklava"></div>
+      <div class="body pad">
         <div class="auth-top"><div class="logo">العبد</div><h4>أهلاً بيك تاني</h4><p>سجّل دخول عشان تكمّل طلبك وتتابعه</p></div>
-        <div class="field"><span class="ic">✉️</span><div class="grow"><span class="k">الإيميل</span><span class="v">ahmed@example.com</span></div></div>
-        <div class="field focus"><span class="ic">🔒</span><div class="grow"><span class="k">الباسورد</span><span class="v">••••••••</span></div><span>👁</span></div>
-        <div style="text-align:left;font-size:11px;color:var(--burgundy);font-weight:700;margin:-2px 0 14px">نسيت الباسورد؟</div>
+        <div class="field"><span class="ms">mail</span><div class="grow"><span class="k">الإيميل</span><span class="v">ahmed@example.com</span></div></div>
+        <div class="field focus"><span class="ms">lock</span><div class="grow"><span class="k">الباسورد</span><span class="v">••••••••</span></div><span class="ms" style="color:var(--muted)">visibility</span></div>
+        <div style="text-align:left;font-size:11.5px;color:var(--burgundy);font-weight:800;margin:0 0 14px">نسيت الباسورد؟</div>
         <div class="btn center">دخول</div>
         <div class="link">معندكش حساب؟ <b>اعمل حساب جديد</b></div>
       </div>
@@ -449,57 +476,50 @@
 
   <!-- 8 Orders -->
   <section class="screen">
-    <h2>٨. طلباتي</h2><div class="sub">الحالية والسابقة</div>
+    <h2>٨. طلباتي</h2><div class="sub">الحالية والسابقة · اطلبه تاني</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="appbar"><h3>طلباتي</h3><div style="width:32px"></div></div>
-      <div class="body">
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div class="appbar"><h3>طلباتي</h3><div class="icon-btn"><span class="ms">help</span></div></div>
+      <div class="body pad">
         <div class="segmented" style="margin-bottom:12px"><div class="on">الحالية</div><div>السابقة</div></div>
         <div class="order-card">
-          <div class="top"><b>طلب #A3F2</b><span class="status-chip st-way">في الطريق</span></div>
-          <p>تورتة شوكولاتة، كنافة بالقشطة، +1</p>
+          <div class="top"><div class="thumbs"><div class="photo" data-p="chocolate-cake"></div><div class="photo" data-p="konafa-ashta"></div><div class="photo" data-p="butter-croissant"></div></div><div class="grow"><b>طلب #A3F2</b><p>تورتة شوكولاتة، كنافة، +1</p></div><span class="status-chip st-way"><span class="ms">two_wheeler</span>في الطريق</span></div>
           <div class="bot"><span class="live">بيتحدث لايف</span><span class="price">1,365 ج.م</span></div>
         </div>
         <div class="order-card">
-          <div class="top"><b>طلب #9C41</b><span class="status-chip st-prep">بيتحضّر</span></div>
-          <p>بسبوسة كيلو · استلام من فرع مصر الجديدة</p>
+          <div class="top"><div class="thumbs"><div class="photo" data-p="basbousa"></div></div><div class="grow"><b>طلب #9C41</b><p>بسبوسة كيلو · استلام من مصر الجديدة</p></div><span class="status-chip st-prep"><span class="ms">skillet</span>بيتحضّر</span></div>
           <div class="bot"><span style="color:var(--muted)">النهارده 7:15 م</span><span class="price">360 ج.م</span></div>
         </div>
-        <div class="state-label" style="margin-top:14px">السابقة</div>
-        <div class="order-card" style="opacity:.85">
-          <div class="top"><b>طلب #71B0</b><span class="status-chip st-done">اتسلّم</span></div>
-          <p>بيتي فور نص كيلو، غريبة ربع كيلو</p>
-          <div class="bot"><span style="color:var(--muted)">2 ديسمبر</span><span style="color:var(--burgundy);font-weight:800">اطلبه تاني ↺</span></div>
+        <div class="state-label">السابقة</div>
+        <div class="order-card">
+          <div class="top"><div class="thumbs"><div class="photo" data-p="petit-four"></div><div class="photo" data-p="ghorayeba"></div></div><div class="grow"><b>طلب #71B0</b><p>بيتي فور نص كيلو، غريبة ربع</p></div><span class="status-chip st-done"><span class="ms">check</span>اتسلّم</span></div>
+          <div class="bot"><span style="color:var(--muted)">2 ديسمبر</span><span class="reorder"><span class="ms">replay</span>اطلبه تاني</span></div>
         </div>
       </div>
       <div class="nav">
-        <div><i>⌂</i>الرئيسية</div><div><i>☰</i>المنيو</div><div class="ai"><i>✦</i>المساعد</div><div class="on"><i>🧾</i>طلباتي</div><div><i>👤</i>حسابي</div>
+        <div><span class="ic"><span class="ms">home</span></span>الرئيسية</div><div><span class="ic"><span class="ms">menu_book</span></span>المنيو</div><div class="ai"><span class="ic"><span class="ms">auto_awesome</span></span>المساعد</div><div class="on"><span class="ic"><span class="ms">receipt_long</span></span>طلباتي</div><div><span class="ic"><span class="ms">person</span></span>حسابي</div>
       </div>
     </div>
   </section>
 
-  <!-- 9 Order tracking -->
+  <!-- 9 Tracking -->
   <section class="screen">
     <h2>٩. تتبّع الطلب</h2><div class="sub">الحالة بتتحدث لايف (Realtime)</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="appbar"><div class="icon-btn">→</div><h3>طلب #A3F2</h3><div style="width:32px"></div></div>
-      <div class="body">
-        <div style="background:var(--burgundy);color:#fff;border-radius:16px;padding:12px 14px">
-          <div style="font-size:11px;color:var(--gold-light)">الوقت المتوقع</div>
-          <div style="font-size:20px;font-weight:800">25 – 35 دقيقة</div>
-          <span class="live" style="color:#BFF0CF">بيتحدث لايف</span>
-        </div>
-        <div class="timeline" style="margin-top:14px">
-          <div class="step done"><div class="dot">✓</div><div><b>الطلب اتبعت</b><small>7:42 م</small></div></div>
-          <div class="step done"><div class="dot">✓</div><div><b>بيتحضّر في فرع مدينة نصر</b><small>7:45 م</small></div></div>
-          <div class="step now"><div class="dot"></div><div><b>في الطريق ليك</b><small>دلوقتي</small></div></div>
-          <div class="step"><div class="dot"></div><div><b>اتسلّم</b><small>—</small></div></div>
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div class="appbar"><div class="icon-btn"><span class="ms">arrow_forward</span></div><h3>طلب #A3F2</h3><div class="icon-btn"><span class="ms">call</span></div></div>
+      <div class="body pad">
+        <div class="eta"><div><small>هيوصلك خلال</small><b>25 – 35 دقيقة</b><div><span class="live" style="color:#C9F2D6">بيتحدث لايف</span></div></div><span class="ms big">delivery_dining</span></div>
+        <div class="timeline" style="margin-top:16px">
+          <div class="step done"><div class="dot"><span class="ms">receipt_long</span></div><div><b>الطلب اتبعت</b><small>7:42 م</small></div></div>
+          <div class="step done"><div class="dot"><span class="ms">skillet</span></div><div><b>بيتحضّر في فرع مدينة نصر</b><small>7:45 م</small></div></div>
+          <div class="step now"><div class="dot"><span class="ms">two_wheeler</span></div><div><b>في الطريق ليك</b><small>دلوقتي</small></div></div>
+          <div class="step"><div class="dot"><span class="ms">home</span></div><div><b>اتسلّم</b><small>—</small></div></div>
         </div>
         <div class="summary">
-          <div><span>تورتة شوكولاتة · وسط × 1</span><span>1,040</span></div>
-          <div><span>كنافة بالقشطة · نص كيلو × 1</span><span>220</span></div>
-          <div><span>كرواسون زبدة × 3</span><span>105</span></div>
+          <div><span class="muted">تورتة شوكولاتة · وسط × 1</span><span>1,040</span></div>
+          <div><span class="muted">كنافة بالقشطة · نص كيلو × 1</span><span>220</span></div>
+          <div><span class="muted">كرواسون زبدة × 3</span><span>105</span></div>
           <div class="total"><span>الإجمالي</span><span>1,365 ج.م</span></div>
         </div>
       </div>
@@ -511,72 +531,72 @@
     <h2>١٠. الفروع</h2><div class="sub">خريطة OpenStreetMap · أقرب فرع · اتصال واتجاهات</div>
     <div class="phone">
       <div class="map">
-        <div class="river"></div>
-        <div class="pin" style="top:120px;right:70px"><span>●</span></div>
-        <div class="pin" style="top:70px;right:180px"><span>●</span></div>
-        <div class="pin near" style="top:190px;right:150px"><span>★</span></div>
-        <div class="pin" style="top:270px;right:60px"><span>●</span></div>
-        <div class="me" style="top:232px;right:118px"></div>
+        <div class="park"></div><div class="river"></div><div class="road"></div>
+        <div class="pin" style="top:130px;right:60px"><span class="ms">storefront</span></div>
+        <div class="pin" style="top:80px;right:190px"><span class="ms">storefront</span></div>
+        <div class="pin near" style="top:205px;right:150px"><span class="ms">storefront</span></div>
+        <div class="pin" style="top:300px;right:70px"><span class="ms">storefront</span></div>
+        <div class="me-dot" style="top:262px;right:118px"></div>
       </div>
-      <div class="status" style="position:relative"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="appbar" style="position:relative"><div class="icon-btn">→</div><div class="search" style="flex:1;margin:0 8px;height:34px">🔍 دوّر على فرع</div><div class="icon-btn">◎</div></div>
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div class="appbar" style="position:relative"><div class="icon-btn"><span class="ms">arrow_forward</span></div><div class="search" style="flex:1;height:38px"><span class="ms">search</span>دوّر على فرع</div><div class="icon-btn"><span class="ms">my_location</span></div></div>
       <div class="sheet">
         <div class="grabber"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">فرع مدينة نصر</b><span class="near-tag">الأقرب · 2.3 كم</span></div>
-        <div class="desc" style="margin-top:2px">شارع عباس العقاد، مدينة نصر</div>
-        <div style="font-size:11px;margin-top:4px"><span class="live">مفتوح دلوقتي</span> <span style="color:var(--muted)">· لحد 2 بعد نص الليل</span></div>
-        <div class="two-btns"><div class="btn ghost">📞 اتصل</div><div class="btn">🧭 الاتجاهات</div></div>
+        <div class="branch-head"><div class="photo" data-p="cat:bakery"></div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">فرع مدينة نصر</b><span class="near-tag">الأقرب · 2.3 كم</span></div><div class="desc" style="margin:0">شارع عباس العقاد، مدينة نصر</div><div style="font-size:11px"><span class="live">مفتوح دلوقتي</span> <span style="color:var(--muted)">· لحد 2 بعد نص الليل</span></div></div></div>
+        <div class="two-btns"><div class="btn ghost"><span class="ms">call</span>اتصل</div><div class="btn"><span class="ms">directions</span>الاتجاهات</div></div>
       </div>
     </div>
   </section>
 
-  <!-- 11 AI assistant -->
+  <!-- 11 Assistant -->
   <section class="screen">
-    <h2>١١. المساعد الذكي ✦</h2><div class="sub">بيفهم مصري · بيضيف للسلة · تراجع بضغطة</div>
+    <h2>١١. المساعد الذكي</h2><div class="sub">بيفهم مصري · بيقترح من المنيو · بيضيف للسلة · تراجع</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="appbar"><div style="display:flex;align-items:center;gap:8px"><div class="avatar" style="width:32px;height:32px">✦</div><div><h3 style="font-size:14px">مساعد العبد</h3><div style="font-size:10px;color:var(--green);font-weight:700">متاح</div></div></div><div class="icon-btn">🛒<span class="badge">2</span></div></div>
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div class="appbar"><div style="display:flex;align-items:center;gap:9px"><div class="avatar" style="width:36px;height:36px;border-radius:12px"><span class="ms">auto_awesome</span></div><div><h3 style="font-size:14.5px">مساعد العبد</h3><div style="font-size:10.5px;color:var(--green);font-weight:800">متاح · بيرد في ثواني</div></div></div><div class="icon-btn"><span class="ms">shopping_bag</span><span class="badge">2</span></div></div>
       <div class="body">
         <div class="chat">
           <div class="bubble me">عايز تورتة عيد ميلاد لـ ١٠ أفراد، حاجة بالشوكولاتة وتحت ١٢٠٠ جنيه</div>
-          <div class="bot-row"><div class="avatar">✦</div><div class="bubble bot" style="max-width:100%">عندي ليك اختيارين حلوين 🎂 الأولى أشهر وبتتزين بالاسم:</div></div>
-          <div class="pcard"><div class="img ph-choc"><span class="e">🎂</span></div><div style="flex:1"><b>تورتة شوكولاتة · وسط</b><small>١٠ أفراد · جاناش</small></div><span class="price">1,040</span></div>
-          <div class="pcard"><div class="img ph-choc"><span class="e">🍒</span></div><div style="flex:1"><b>تورتة بلاك فورست · وسط</b><small>١٠ أفراد · كريمة وكرز</small></div><span class="price">1,120</span></div>
+          <div class="bot-row"><div class="avatar"><span class="ms">auto_awesome</span></div><div class="bubble bot">عندي ليك اختيارين حلوين، الاتنين مقاس وسط (١٠ أفراد):</div></div>
+          <div class="prod-row">
+            <div class="mini"><div class="photo" data-p="chocolate-cake"></div><div class="m"><b>تورتة شوكولاتة</b><div class="row"><span class="price" style="font-size:11.5px">1,040</span><span class="add"><span class="ms">add</span></span></div></div></div>
+            <div class="mini"><div class="photo" data-p="black-forest-cake"></div><div class="m"><b>بلاك فورست</b><div class="row"><span class="price" style="font-size:11.5px">1,120</span><span class="add"><span class="ms">add</span></span></div></div></div>
+          </div>
           <div class="bubble me">خلاص الشوكولاتة، وزوّد نص كيلو كنافة</div>
-          <div class="action-chip">✓ اتضاف للسلة: تورتة شوكولاتة، كنافة <u>تراجع</u></div>
+          <div class="action-chip"><span class="ms">check_circle</span>اتضاف للسلة: تورتة شوكولاتة، كنافة<u><span class="ms" style="font-size:14px">undo</span>تراجع</u></div>
           <div class="typing"><span></span><span></span><span></span></div>
         </div>
       </div>
       <div class="composer">
-        <div class="starters"><span class="chip">🎂 تورتة عيد ميلاد</span><span class="chip">🍯 حاجة شرقي للسهرة</span><span class="chip">📍 أقرب فرع</span></div>
-        <div class="input-row"><div class="inp">اكتب طلبك أو اضغط على المايك…</div><div class="mic">🎙</div></div>
+        <div class="starters"><span class="chip"><span class="ms">cake</span>تورتة عيد ميلاد</span><span class="chip"><span class="ms">nightlight</span>حاجة للسهرة</span><span class="chip"><span class="ms">location_on</span>أقرب فرع</span></div>
+        <div class="input-row"><div class="inp">اكتب طلبك أو دوس على المايك…</div><div class="mic"><span class="ms">mic</span></div></div>
       </div>
     </div>
   </section>
 
   <!-- 12 Profile -->
   <section class="screen">
-    <h2>١٢. حسابي</h2><div class="sub">البيانات · اللغة · عن التطبيق</div>
+    <h2>١٢. حسابي</h2><div class="sub">بيانات · عناوين · اللغة · عن التطبيق</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="appbar"><h3>حسابي</h3><div style="width:32px"></div></div>
-      <div class="body">
-        <div class="profile-head"><div class="av">أ</div><div><b>أحمد محمد</b><small>ahmed@example.com · 0100 000 0000</small></div></div>
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div class="appbar"><h3>حسابي</h3><div class="icon-btn"><span class="ms">settings</span></div></div>
+      <div class="body pad">
+        <div class="profile-head"><div class="av">أ</div><div><b>أحمد محمد</b><small>ahmed@example.com</small></div></div>
+        <div class="stats"><div><b>12</b><small>طلب</small></div><div><b>3</b><small>مفضّلة</small></div><div><b>2</b><small>عنوان</small></div></div>
         <div class="menu-list">
-          <div><span>👤</span><span>بياناتي</span><span>‹</span></div>
-          <div><span>🏠</span><span>عنواني الافتراضي</span><span>‹</span></div>
-          <div><span>🧾</span><span>طلباتي</span><span>‹</span></div>
+          <div><span class="ms">person</span>بياناتي<span class="end"><span class="ms">chevron_left</span></span></div>
+          <div><span class="ms">home_pin</span>عناويني<span class="end"><span class="ms">chevron_left</span></span></div>
+          <div><span class="ms">favorite</span>المفضّلة<span class="end"><span class="ms">chevron_left</span></span></div>
         </div>
         <div class="menu-list">
-          <div><span>🌐</span><span>اللغة</span><span>العربية</span></div>
-          <div><span>📍</span><span>الفروع</span><span>‹</span></div>
-          <div><span>ℹ️</span><span>عن التطبيق</span><span>‹</span></div>
+          <div><span class="ms">language</span>اللغة<span class="end">العربية<span class="ms">chevron_left</span></span></div>
+          <div><span class="ms">storefront</span>الفروع<span class="end"><span class="ms">chevron_left</span></span></div>
+          <div><span class="ms">info</span>عن التطبيق<span class="end"><span class="ms">chevron_left</span></span></div>
+          <div class="danger"><span class="ms">logout</span>تسجيل خروج</div>
         </div>
-        <div class="menu-list"><div class="danger"><span>⎋</span><span>تسجيل خروج</span></div></div>
-        <div style="text-align:center;font-size:10.5px;color:var(--muted)">تطبيق تجريبي غير رسمي · v0.1.0</div>
       </div>
       <div class="nav">
-        <div><i>⌂</i>الرئيسية</div><div><i>☰</i>المنيو</div><div class="ai"><i>✦</i>المساعد</div><div><i>🧾</i>طلباتي</div><div class="on"><i>👤</i>حسابي</div>
+        <div><span class="ic"><span class="ms">home</span></span>الرئيسية</div><div><span class="ic"><span class="ms">menu_book</span></span>المنيو</div><div class="ai"><span class="ic"><span class="ms">auto_awesome</span></span>المساعد</div><div><span class="ic"><span class="ms">receipt_long</span></span>طلباتي</div><div class="on"><span class="ic"><span class="ms">person</span></span>حسابي</div>
       </div>
     </div>
   </section>
@@ -585,35 +605,35 @@
   <section class="screen">
     <h2>١٣. حالات الشاشات</h2><div class="sub">تحميل · فاضي · خطأ (في كل شاشة)</div>
     <div class="phone">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
-      <div class="body" style="padding-top:8px">
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div class="body pad" style="padding-top:6px">
         <div class="state-label">تحميل</div>
         <div class="cards" style="margin-bottom:12px">
-          <div class="card"><div class="skel" style="height:70px;border-radius:0"></div><div class="meta"><div class="skel" style="height:10px;width:70%"></div><div class="skel" style="height:10px;width:40%;margin-top:6px"></div></div></div>
-          <div class="card"><div class="skel" style="height:70px;border-radius:0"></div><div class="meta"><div class="skel" style="height:10px;width:60%"></div><div class="skel" style="height:10px;width:35%;margin-top:6px"></div></div></div>
+          <div class="pcard"><div class="skel" style="height:84px;border-radius:0"></div><div class="meta"><div class="skel" style="height:10px;width:70%"></div><div class="skel" style="height:10px;width:40%;margin-top:7px"></div></div></div>
+          <div class="pcard"><div class="skel" style="height:84px;border-radius:0"></div><div class="meta"><div class="skel" style="height:10px;width:60%"></div><div class="skel" style="height:10px;width:35%;margin-top:7px"></div></div></div>
         </div>
         <div class="state-label">فاضي</div>
-        <div class="state"><div class="circle">🛒</div><b>السلة فاضية</b><p>ضيف حاجة حلوة من المنيو أو اسأل المساعد</p><span class="mini-btn">روح للمنيو</span></div>
+        <div class="state"><div class="circle"><span class="ms">shopping_bag</span></div><b>السلة فاضية</b><p>ضيف حاجة حلوة من المنيو أو اسأل المساعد</p><span class="mini-btn"><span class="ms" style="font-size:16px">menu_book</span>روح للمنيو</span></div>
         <div class="state-label">خطأ</div>
-        <div class="state" style="background:#FBE9E7"><div class="circle" style="background:#F6D2CC">📡</div><b>مفيش إنترنت</b><p>اتأكد من الاتصال وجرّب تاني</p><span class="mini-btn">جرّب تاني</span></div>
+        <div class="state"><div class="circle" style="background:#FBE3DF;color:#B3261E"><span class="ms">wifi_off</span></div><b>مفيش إنترنت</b><p>اتأكد من الاتصال وجرّب تاني</p><span class="mini-btn"><span class="ms" style="font-size:16px">refresh</span>جرّب تاني</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 14 Order success -->
+  <!-- 14 Success -->
   <section class="screen">
     <h2>١٤. الطلب اتأكد</h2><div class="sub">بعد «أكّد الطلب»</div>
     <div class="phone">
-      <div class="body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-        <div style="width:96px;height:96px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;font-size:44px;color:var(--green);box-shadow:0 0 0 12px rgba(46,125,79,.08)">✓</div>
-        <h4 style="font-size:20px;font-weight:800;margin-top:22px">طلبك وصل! 🎉</h4>
-        <p class="desc" style="max-width:220px">فرع مدينة نصر بدأ يحضّر طلبك، وهتقدر تتابعه لحظة بلحظة.</p>
+      <div class="body pad" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div class="success-ic"><span class="ms">check</span></div>
+        <h4 style="font-size:21px;font-weight:800;margin-top:24px">طلبك وصل!</h4>
+        <p class="desc" style="max-width:230px">فرع مدينة نصر بدأ يحضّر طلبك، وهتقدر تتابعه لحظة بلحظة.</p>
         <div class="summary" style="width:100%;margin-top:18px;text-align:right">
-          <div><span>رقم الطلب</span><span style="font-weight:800">#A3F2</span></div>
-          <div><span>التوصيل لـ</span><span>١٢ ش عباس العقاد</span></div>
+          <div><span class="muted">رقم الطلب</span><span style="font-weight:800">#A3F2</span></div>
+          <div><span class="muted">التوصيل لـ</span><span>١٢ ش عباس العقاد</span></div>
           <div class="total"><span>الإجمالي</span><span>1,365 ج.م</span></div>
         </div>
-        <div class="btn center" style="width:100%;margin-top:16px">تابع الطلب</div>
+        <div class="btn center" style="width:100%;flex:none;margin-top:16px"><span class="ms">location_searching</span>تابع الطلب</div>
         <div class="link"><b>رجوع للرئيسية</b></div>
       </div>
     </div>
@@ -621,43 +641,54 @@
 
   <!-- 15 English -->
   <section class="screen">
-    <h2>١٥. نفس الرئيسية بالإنجليزي</h2><div class="sub">LTR · كل النصوص من ملفات الترجمة</div>
-    <div class="phone en" dir="ltr">
-      <div class="status"><span>9:41</span><span>◔ ▮▮▮</span></div>
+    <h2>١٥. الرئيسية بالإنجليزي</h2><div class="sub">LTR · نفس التصميم</div>
+    <div class="phone" dir="ltr">
+      <div class="status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
       <div class="appbar">
-        <div><div style="font-size:11px;color:var(--muted)">Good evening 👋</div><h3>What are you craving today?</h3></div>
-        <div class="icon-btn">🛒<span class="badge" style="left:auto;right:-3px">3</span></div>
+        <div class="deliver"><small>Deliver to</small><b><span class="ms f">location_on</span>Nasr City, Cairo<span class="ms">expand_more</span></b></div>
+        <div style="display:flex;gap:8px"><div class="icon-btn"><span class="ms">notifications</span></div><div class="icon-btn"><span class="ms">shopping_bag</span><span class="badge" style="left:auto;right:-2px">3</span></div></div>
       </div>
-      <div class="body">
-        <div class="search">🔍 Search konafa, cakes, gateaux…</div>
-        <div style="margin-top:12px" class="offer">
-          <small>Winter offer</small>
-          <h4>Warm up your winter</h4>
-          <p>Oriental sweets for cosy nights</p>
-          <span class="cta">Order now</span>
-          <span class="art" style="left:auto;right:-6px">🍯</span>
+      <div class="body pad">
+        <div class="search"><span class="ms">search</span>Search konafa, cakes, gateaux…<span class="tune"><span class="ms">tune</span></span></div>
+        <div class="hero-offer photo ltr" data-p="offer:general" style="margin-top:12px">
+          <div class="txt"><small>Winter offer</small><h4>Warm up your winter</h4><p>Oriental sweets for cosy nights</p><span class="cta">Order now <span class="ms" style="font-size:15px">arrow_forward</span></span></div>
         </div>
         <div class="dots"><span class="on"></span><span></span><span></span></div>
         <div class="section-title"><b>Categories</b><span>All</span></div>
         <div class="cats">
-          <div class="cat"><div class="img ph-choc"><span class="e">🍰</span></div>Gateaux</div>
-          <div class="cat"><div class="img ph-gold"><span class="e">🥮</span></div>Oriental</div>
-          <div class="cat"><div class="img ph-straw"><span class="e">🎂</span></div>Cakes</div>
-          <div class="cat"><div class="img ph-mango"><span class="e">🍨</span></div>Ice cream</div>
-          <div class="cat"><div class="img ph-cream"><span class="e">🥐</span></div>Bakery</div>
+          <div class="cat"><div class="photo" data-p="cat:gateaux"></div>Gateaux</div>
+          <div class="cat"><div class="photo" data-p="cat:oriental"></div>Oriental</div>
+          <div class="cat"><div class="photo" data-p="cat:cakes"></div>Cakes</div>
+          <div class="cat"><div class="photo" data-p="cat:ice_cream"></div>Ice cream</div>
+          <div class="cat"><div class="photo" data-p="cat:bakery"></div>Bakery</div>
         </div>
         <div class="section-title"><b>Most ordered</b><span>See all</span></div>
-        <div class="cards">
-          <div class="card"><div class="img ph-choc"><span class="fav" style="left:auto;right:6px">♡</span><span class="e">🎂</span></div><div class="meta"><div class="name">Chocolate cake</div><div class="row"><span class="price"><small>EGP</small> 650</span><span class="add">+</span></div></div></div>
-          <div class="card"><div class="img ph-pist"><span class="fav" style="left:auto;right:6px">♡</span><span class="e">🍨</span></div><div class="meta"><div class="name">Pistachio gelato</div><div class="row"><span class="price"><small>EGP</small> 75</span><span class="add">+</span></div></div></div>
+        <div class="hscroll">
+          <div class="pcard"><div class="photo" data-p="chocolate-cake"><span class="fav" style="left:auto;right:7px"><span class="ms">favorite</span></span></div><div class="meta"><div class="name">Chocolate cake</div><div class="row"><span class="price"><small>EGP</small> 650</span><span class="add"><span class="ms">add</span></span></div></div></div>
+          <div class="pcard"><div class="photo" data-p="basbousa"></div><div class="meta"><div class="name">Basbousa</div><div class="row"><span class="price"><small>EGP</small> 90</span><span class="add"><span class="ms">add</span></span></div></div></div>
+          <div class="pcard"><div class="photo" data-p="pistachio-gelato"></div><div class="meta"><div class="name">Pistachio gelato</div></div></div>
         </div>
       </div>
       <div class="nav">
-        <div class="on"><i>⌂</i>Home</div><div><i>☰</i>Menu</div><div class="ai"><i>✦</i>Assistant</div><div><i>🧾</i>Orders</div><div><i>👤</i>Profile</div>
+        <div class="on"><span class="ic"><span class="ms">home</span></span>Home</div><div><span class="ic"><span class="ms">menu_book</span></span>Menu</div><div class="ai"><span class="ic"><span class="ms">auto_awesome</span></span>Assistant</div><div><span class="ic"><span class="ms">receipt_long</span></span>Orders</div><div><span class="ic"><span class="ms">person</span></span>Profile</div>
       </div>
     </div>
   </section>
 
 </div>
+
+<style>.hero-offer.ltr::before { background: linear-gradient(90deg, rgba(78, 16, 25, .92) 0%, rgba(78, 16, 25, .55) 55%, rgba(0, 0, 0, 0) 100%); }</style>
+<script>
+  // Same photo map as supabase/catalog_images.json (Unsplash, free licence).
+  fetch('catalog_images.json').then(r => r.json()).then(m => {
+    const map = { ...m.products };
+    for (const [k, v] of Object.entries(m.categories)) map['cat:' + k] = v;
+    for (const [k, v] of Object.entries(m.offers)) map['offer:' + k] = v;
+    document.querySelectorAll('[data-p]').forEach(el => {
+      const id = map[el.dataset.p];
+      if (id) el.style.backgroundImage = `url(https://images.unsplash.com/photo-${id}?w=700&q=75&auto=format&fit=crop)`;
+    });
+  });
+</script>
 </body>
 </html>

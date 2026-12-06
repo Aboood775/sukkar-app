@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appTitle": "El Abd",
+  "navHome": "Home",
+  "navMenu": "Menu",
+  "navAssistant": "Assistant",
+  "navOrders": "Orders",
+  "navProfile": "Profile",
+  "comingSoonTitle": "Coming soon",
+  "comingSoonBody": "We're working on this part. Check back in the next update.",
+  "language": "Language",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "conceptNote": "Concept app – unofficial",
+  "priceAmount": "EGP {amount}"
+}

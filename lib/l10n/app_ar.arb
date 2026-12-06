@@ -1,0 +1,32 @@
+{
+  "@@locale": "ar",
+  "appTitle": "العبد",
+  "@appTitle": { "description": "App name shown in the title bar and launcher" },
+  "navHome": "الرئيسية",
+  "@navHome": { "description": "Bottom nav label: home tab" },
+  "navMenu": "المنيو",
+  "@navMenu": { "description": "Bottom nav label: menu tab" },
+  "navAssistant": "المساعد",
+  "@navAssistant": { "description": "Bottom nav label: AI assistant tab" },
+  "navOrders": "طلباتي",
+  "@navOrders": { "description": "Bottom nav label: orders tab" },
+  "navProfile": "حسابي",
+  "@navProfile": { "description": "Bottom nav label: profile tab" },
+  "comingSoonTitle": "قريباً",
+  "@comingSoonTitle": { "description": "Placeholder screen title for features not built yet" },
+  "comingSoonBody": "بنجهز الجزء ده، استنى التحديث الجاي.",
+  "@comingSoonBody": { "description": "Placeholder screen body for features not built yet" },
+  "language": "اللغة",
+  "@language": { "description": "Settings label for app language" },
+  "languageArabic": "العربية",
+  "@languageArabic": { "description": "Arabic language option" },
+  "languageEnglish": "English",
+  "@languageEnglish": { "description": "English language option" },
+  "conceptNote": "تطبيق تجريبي غير رسمي",
+  "@conceptNote": { "description": "Disclaimer: unofficial concept app" },
+  "priceAmount": "{amount} ج.م",
+  "@priceAmount": {
+    "description": "Price in Egyptian pounds",
+    "placeholders": { "amount": { "type": "String" } }
+  }
+}

@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["tool/serve_web.js", "8080"],
       "port": 8080
+    },
+    {
+      "name": "design-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tool/serve_web.js", "8090", "docs/design"],
+      "port": 8090
     }
   ]
 }

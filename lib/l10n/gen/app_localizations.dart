@@ -175,6 +175,162 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{amount} ج.م'**
   String priceAmount(String amount);
+
+  /// Starting price for products with several sizes
+  ///
+  /// In ar, this message translates to:
+  /// **'من {price}'**
+  String priceFrom(String price);
+
+  /// Small greeting above the home headline
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بيك 👋'**
+  String get homeGreeting;
+
+  /// Home screen headline
+  ///
+  /// In ar, this message translates to:
+  /// **'عايز تحلّي بإيه النهارده؟'**
+  String get homeHeadline;
+
+  /// Search field hint
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّر على كنافة، تورتة، جاتوه…'**
+  String get searchHint;
+
+  /// Section title for categories
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقسام'**
+  String get categoriesTitle;
+
+  /// Link to see the full list
+  ///
+  /// In ar, this message translates to:
+  /// **'شوف الكل'**
+  String get seeAll;
+
+  /// Section title for featured products
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكثر طلباً'**
+  String get featuredTitle;
+
+  /// Chip that shows products from all categories
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allCategories;
+
+  /// Call to action on offer banners
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب دلوقتي'**
+  String get orderNow;
+
+  /// Title for the list of products in an offer
+  ///
+  /// In ar, this message translates to:
+  /// **'منتجات العرض'**
+  String get offerProductsTitle;
+
+  /// Label above product size/weight options
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار الحجم'**
+  String get chooseOption;
+
+  /// Hint next to the options label
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر بيتغير حسب الاختيار'**
+  String get priceChangesWithOption;
+
+  /// Quantity label
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية'**
+  String get quantity;
+
+  /// Add to cart button
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف للسلة'**
+  String get addToCart;
+
+  /// Temporary message until the cart is built
+  ///
+  /// In ar, this message translates to:
+  /// **'السلة جاية في التحديث الجاي'**
+  String get addedToCartSoon;
+
+  /// Product is not available
+  ///
+  /// In ar, this message translates to:
+  /// **'مش متاح دلوقتي'**
+  String get unavailable;
+
+  /// Generic error title
+  ///
+  /// In ar, this message translates to:
+  /// **'حصلت مشكلة'**
+  String get errorTitle;
+
+  /// Network error message
+  ///
+  /// In ar, this message translates to:
+  /// **'اتأكد من الإنترنت وجرّب تاني.'**
+  String get errorNetwork;
+
+  /// Generic error message
+  ///
+  /// In ar, this message translates to:
+  /// **'حاجة غلط حصلت، جرّب تاني بعد شوية.'**
+  String get errorGeneric;
+
+  /// Retry button
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب تاني'**
+  String get retry;
+
+  /// Empty state title for product lists
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش منتجات'**
+  String get emptyProductsTitle;
+
+  /// Empty state body for product lists
+  ///
+  /// In ar, this message translates to:
+  /// **'مالقيناش حاجة هنا، جرّب قسم تاني.'**
+  String get emptyProductsBody;
+
+  /// Empty state title for a search with no results
+  ///
+  /// In ar, this message translates to:
+  /// **'مالقيناش «{query}»'**
+  String emptySearchTitle(String query);
+
+  /// Empty state body for a search with no results
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب كلمة تانية، أو دوّر بالإنجليزي.'**
+  String get emptySearchBody;
+
+  /// Shown when a product id does not exist
+  ///
+  /// In ar, this message translates to:
+  /// **'المنتج ده مش موجود'**
+  String get productNotFound;
+
+  /// Button back to the menu
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع للمنيو'**
+  String get backToMenu;
 }
 
 class _AppLocalizationsDelegate

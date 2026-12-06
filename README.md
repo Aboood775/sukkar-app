@@ -8,7 +8,7 @@ Flutter ordering app for an Egyptian patisserie, with an AI ordering assistant (
 ## Status
 - [x] Phase 0 — project setup: theme, Arabic (RTL, default) + English, bottom navigation, Supabase client
 - [x] Phase 1 — database schema, RLS, seed data
-- [ ] Phase 2 — menu & product
+- [x] Phase 2 — menu & product (home offers + featured, category filter, search, product options)
 - [ ] Phase 3 — cart & checkout
 - [ ] Phase 4 — auth, profile, orders (realtime)
 - [ ] Phase 5 — branches map

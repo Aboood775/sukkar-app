@@ -50,4 +50,86 @@ class AppLocalizationsEn extends AppLocalizations {
   String priceAmount(String amount) {
     return 'EGP $amount';
   }
+
+  @override
+  String priceFrom(String price) {
+    return 'from $price';
+  }
+
+  @override
+  String get homeGreeting => 'Welcome 👋';
+
+  @override
+  String get homeHeadline => 'What are you craving today?';
+
+  @override
+  String get searchHint => 'Search konafa, cakes, gateaux…';
+
+  @override
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get featuredTitle => 'Most ordered';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get orderNow => 'Order now';
+
+  @override
+  String get offerProductsTitle => 'In this offer';
+
+  @override
+  String get chooseOption => 'Choose a size';
+
+  @override
+  String get priceChangesWithOption => 'Price depends on your choice';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get addToCart => 'Add to cart';
+
+  @override
+  String get addedToCartSoon => 'The cart is coming in the next update';
+
+  @override
+  String get unavailable => 'Not available right now';
+
+  @override
+  String get errorTitle => 'Something went wrong';
+
+  @override
+  String get errorNetwork => 'Check your internet connection and try again.';
+
+  @override
+  String get errorGeneric => 'Something went wrong. Please try again shortly.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get emptyProductsTitle => 'No products';
+
+  @override
+  String get emptyProductsBody => 'Nothing here yet. Try another category.';
+
+  @override
+  String emptySearchTitle(String query) {
+    return 'No results for “$query”';
+  }
+
+  @override
+  String get emptySearchBody => 'Try another word, or search in Arabic.';
+
+  @override
+  String get productNotFound => 'This product doesn\'t exist';
+
+  @override
+  String get backToMenu => 'Back to menu';
 }

@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/errors/error_message.dart';
-import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/form_fields.dart';
 import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/pill_button.dart';
@@ -107,10 +106,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                       )
                     : AutofillGroup(
                         child: ListView(
-                          padding: const EdgeInsets.fromLTRB(18, 24, 18, 24),
+                          padding: const EdgeInsets.fromLTRB(18, 48, 18, 24),
                           children: [
-                            const Center(child: AppLogo(size: 120)),
-                            const SizedBox(height: 22),
                             Text(l10n.authWelcome, style: theme.textTheme.displaySmall?.copyWith(fontSize: 30)),
                             const SizedBox(height: 6),
                             Text(l10n.authSubtitle, style: theme.textTheme.bodyLarge?.copyWith(color: t.t2)),

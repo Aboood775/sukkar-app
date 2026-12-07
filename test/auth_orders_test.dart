@@ -1,5 +1,6 @@
 import 'package:elabd_concept/core/widgets/pill_button.dart';
 import 'package:elabd_concept/features/orders/domain/order.dart';
+import 'package:elabd_concept/features/splash/presentation/splash_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,19 @@ import 'fakes.dart';
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+
+  testWidgets('launch shows the animated logo, then sign in', (tester) async {
+    usePhoneSize(tester);
+    await tester.pumpWidget(await testApp(auth: FakeAuthRepository()));
+    await tester.pump();
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(find.text('أهلاً بيك في سكّر'), findsNothing);
+
+    await tester.pump(SplashScreen.duration);
+    await tester.pumpAndSettle();
+    expect(find.byType(SplashScreen), findsNothing);
+    expect(find.text('أهلاً بيك في سكّر'), findsOneWidget);
+  });
 
   testWidgets('signed out: the app opens on sign in, then lands on Home', (tester) async {
     usePhoneSize(tester);

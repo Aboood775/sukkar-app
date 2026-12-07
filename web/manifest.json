@@ -3,7 +3,7 @@
     "short_name": "سكّر",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#3A1C12",
+    "background_color": "#F6ECDD",
     "theme_color": "#3A1C12",
     "description": "A new Flutter project.",
     "orientation": "portrait-primary",

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#3A1C12</color>
+    <color name="ic_launcher_background">#F6ECDD</color>
+    <!-- Cream of the Sukkar logo: native launch background before Flutter draws. -->
+    <color name="splash_cream">#F6ECDD</color>
 </resources>

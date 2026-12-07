@@ -15,6 +15,7 @@ import '../features/orders/presentation/order_details_screen.dart';
 import '../features/orders/presentation/orders_screen.dart';
 import '../features/product/presentation/product_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
+import '../features/splash/presentation/splash_screen.dart';
 import 'shell_scaffold.dart';
 
 part 'router.g.dart';
@@ -37,6 +38,9 @@ abstract final class AppRoutes {
 
   /// Sign in / sign up: the first screen until there is an account.
   static const auth = '/auth';
+
+  /// Animated logo shown on launch.
+  static const splash = '/splash';
 }
 
 @Riverpod(keepAlive: true)
@@ -48,12 +52,15 @@ GoRouter router(Ref ref) {
   ref.onDispose(signedIn.dispose);
 
   return GoRouter(
-    initialLocation: AppRoutes.home,
+    initialLocation: AppRoutes.splash,
     refreshListenable: signedIn,
     redirect: (context, state) {
       // Read the provider itself: it is always current, the notifier may lag.
       final isSignedIn = ref.read(isSignedInProvider);
-      final atAuth = state.matchedLocation == AppRoutes.auth;
+      final location = state.matchedLocation;
+      // The splash moves on by itself once its animation ends.
+      if (location == AppRoutes.splash) return null;
+      final atAuth = location == AppRoutes.auth;
       if (!isSignedIn) return atAuth ? null : AppRoutes.auth;
       if (atAuth) return AppRoutes.home;
       return null;
@@ -83,9 +90,16 @@ GoRouter router(Ref ref) {
       ),
       GoRoute(path: AppRoutes.cart, builder: (context, state) => const CartScreen()),
       GoRoute(path: AppRoutes.checkout, builder: (context, state) => const CheckoutScreen()),
+      GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashScreen()),
       GoRoute(
-        path: '/auth',
-        builder: (context, state) => const AuthScreen(),
+        path: AppRoutes.auth,
+        // Fade in from the splash rather than sliding.
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          transitionDuration: const Duration(milliseconds: 450),
+          child: const AuthScreen(),
+          transitionsBuilder: (context, animation, _, child) => FadeTransition(opacity: animation, child: child),
+        ),
       ),
       GoRoute(
         path: '/order/:id',

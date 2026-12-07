@@ -7,21 +7,22 @@ import 'product_card.dart';
 
 /// Two-column product grid as a sliver.
 class ProductSliverGrid extends StatelessWidget {
-  const ProductSliverGrid({super.key, required this.products});
+  const ProductSliverGrid({super.key, required this.products, this.bottomPadding = 24});
 
   final List<Product> products;
+  final double bottomPadding;
 
   @override
   Widget build(BuildContext context) {
     return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+      padding: EdgeInsets.fromLTRB(18, 4, 18, bottomPadding),
       sliver: SliverGrid.builder(
         itemCount: products.length,
         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 240,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: .74,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: .76,
         ),
         itemBuilder: (context, index) {
           final product = products[index];

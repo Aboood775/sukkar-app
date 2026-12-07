@@ -38,5 +38,20 @@
   "emptySearchTitle": "No results for “{query}”",
   "emptySearchBody": "Try another word, or search in Arabic.",
   "productNotFound": "This product doesn't exist",
-  "backToMenu": "Back to menu"
+  "backToMenu": "Back to menu",
+  "greetingMorning": "Good morning",
+  "greetingEvening": "Good evening",
+  "deliveryChipTitle": "Choose a delivery address",
+  "deliveryAvailable": "Delivery available",
+  "notifications": "Notifications",
+  "todayOffers": "Today's offers",
+  "offerUntil": "until {date}",
+  "later": "Later",
+  "orderItNow": "Order it now",
+  "offerTag": "Offer",
+  "back": "Back",
+  "appearance": "Appearance",
+  "themeSystem": "Like my phone",
+  "themeLight": "Light",
+  "themeDark": "Dark"
 }

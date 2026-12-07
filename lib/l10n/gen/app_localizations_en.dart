@@ -132,4 +132,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToMenu => 'Back to menu';
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String get greetingEvening => 'Good evening';
+
+  @override
+  String get deliveryChipTitle => 'Choose a delivery address';
+
+  @override
+  String get deliveryAvailable => 'Delivery available';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get todayOffers => 'Today\'s offers';
+
+  @override
+  String offerUntil(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get orderItNow => 'Order it now';
+
+  @override
+  String get offerTag => 'Offer';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'Like my phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
 }

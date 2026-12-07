@@ -131,4 +131,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToMenu => 'رجوع للمنيو';
+
+  @override
+  String get greetingMorning => 'صباح الفل';
+
+  @override
+  String get greetingEvening => 'مساء الفل';
+
+  @override
+  String get deliveryChipTitle => 'اختار عنوان التوصيل';
+
+  @override
+  String get deliveryAvailable => 'التوصيل متاح';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get todayOffers => 'عروض النهارده';
+
+  @override
+  String offerUntil(String date) {
+    return 'لحد $date';
+  }
+
+  @override
+  String get later => 'بعدين';
+
+  @override
+  String get orderItNow => 'اطلبها دلوقتي';
+
+  @override
+  String get offerTag => 'عرض';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get themeSystem => 'زي الموبايل';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'غامق';
 }

@@ -7,10 +7,6 @@ class OrdersScreen extends StatelessWidget {
   const OrdersScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context).navOrders)),
-      body: const ComingSoonView(icon: Icons.receipt_long_outlined),
-    );
-  }
+  Widget build(BuildContext context) =>
+      ComingSoonView(icon: Icons.receipt_long_rounded, title: AppLocalizations.of(context).navOrders);
 }

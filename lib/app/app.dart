@@ -19,6 +19,7 @@ class ElAbdApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
+      themeMode: ref.watch(appThemeModeProvider),
       locale: ref.watch(appLocaleProvider),
       supportedLocales: supportedAppLocales,
       // material_ui / cupertino_ui ship their own localization delegates; the

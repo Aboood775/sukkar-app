@@ -1,4 +1,5 @@
 import 'package:elabd_concept/core/utils/price_format.dart';
+import 'package:elabd_concept/core/widgets/pill_button.dart';
 import 'package:elabd_concept/features/menu/data/supabase_menu_repository.dart';
 import 'package:elabd_concept/features/menu/presentation/menu_providers.dart';
 import 'package:elabd_concept/l10n/gen/app_localizations_ar.dart';
@@ -32,35 +33,37 @@ void main() {
     });
   });
 
-  testWidgets('home shows featured products and opens product details', (tester) async {
+  testWidgets('home shows the offer card and featured products', (tester) async {
     usePhoneSize(tester);
-    await tester.pumpWidget(testApp());
+    await tester.pumpWidget(await testApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('الأكثر طلباً'), findsOneWidget);
+    expect(find.text('عروض النهارده'), findsOneWidget);
     expect(find.text('دفّي شتاك'), findsOneWidget);
 
-    await tapVisible(tester, find.text('تورتة شوكولاتة'));
+    // "Later" hides the offer for this session.
+    await tapVisible(tester, find.text('بعدين'));
+    expect(find.text('دفّي شتاك'), findsNothing);
 
+    await tapVisible(tester, find.text('تورتة شوكولاتة'));
     expect(find.text('أضف للسلة'), findsOneWidget);
     expect(find.text('650 ج.م'), findsWidgets);
   });
 
   testWidgets('menu filters by category and shows an empty search state', (tester) async {
     usePhoneSize(tester);
-    await tester.pumpWidget(testApp());
+    await tester.pumpWidget(await testApp());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('المنيو'));
-    await tester.pumpAndSettle();
+    await openTab(tester, 'المنيو');
 
     expect(find.text('بسبوسة'), findsOneWidget);
     expect(find.text('تورتة شوكولاتة'), findsOneWidget);
 
-    await tapVisible(tester, find.widgetWithText(ChoiceChip, 'تورت'));
+    await tapVisible(tester, find.widgetWithText(PillChip, 'تورت'));
     expect(find.text('بسبوسة'), findsNothing);
     expect(find.text('تورتة شوكولاتة'), findsOneWidget);
 
-    await tapVisible(tester, find.widgetWithText(ChoiceChip, 'الكل'));
+    await tapVisible(tester, find.widgetWithText(PillChip, 'الكل'));
     await tester.enterText(find.byType(TextField), 'مانجو');
     await tester.pump(searchDebounce);
     await tester.pumpAndSettle();
@@ -69,7 +72,7 @@ void main() {
 
   testWidgets('product option and quantity update the total', (tester) async {
     usePhoneSize(tester);
-    await tester.pumpWidget(testApp());
+    await tester.pumpWidget(await testApp());
     await tester.pumpAndSettle();
     await tapVisible(tester, find.text('بسبوسة').first);
 
@@ -77,9 +80,9 @@ void main() {
     expect(find.text('ربع كيلو'), findsOneWidget);
 
     await tapVisible(tester, find.text('كيلو'));
-    expect(find.text('360 ج.م'), findsWidgets); // unit price and total
+    expect(find.text('360 ج.م'), findsWidgets); // option tile and total
 
-    await tester.tap(find.byIcon(Icons.add).last);
+    await tester.tap(find.byIcon(Icons.add_rounded));
     await tester.pumpAndSettle();
     expect(find.text('720 ج.م'), findsOneWidget); // 2 × 360
   });

@@ -1,4 +1,6 @@
 import 'package:elabd_concept/app/app.dart';
+import 'package:elabd_concept/core/storage/preferences.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:elabd_concept/features/menu/data/supabase_menu_repository.dart';
 import 'package:elabd_concept/features/menu/domain/entities.dart';
 import 'package:elabd_concept/features/menu/domain/menu_repository.dart';
@@ -103,12 +105,23 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-/// The real app wired to in-memory repositories.
-Widget testApp() => ProviderScope(
-      overrides: [
-        menuRepositoryProvider.overrideWithValue(FakeMenuRepository()),
-        productRepositoryProvider.overrideWithValue(FakeProductRepository()),
-        offersRepositoryProvider.overrideWithValue(FakeOffersRepository()),
-      ],
-      child: const ElAbdApp(),
-    );
+/// The real app wired to in-memory repositories and empty preferences.
+Future<Widget> testApp() async {
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
+  return ProviderScope(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      menuRepositoryProvider.overrideWithValue(FakeMenuRepository()),
+      productRepositoryProvider.overrideWithValue(FakeProductRepository()),
+      offersRepositoryProvider.overrideWithValue(FakeOffersRepository()),
+    ],
+    child: const ElAbdApp(),
+  );
+}
+
+/// Bottom navigation tabs are icon buttons labelled by tooltip.
+Future<void> openTab(WidgetTester tester, String label) async {
+  await tester.tap(find.byTooltip(label));
+  await tester.pumpAndSettle();
+}

@@ -1,73 +1,66 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Warm patisserie palette: burgundy + cream + gold.
-abstract final class AppColors {
-  static const burgundy = Color(0xFF7A1F2B);
-  static const burgundyDark = Color(0xFF4E1019);
-  static const cream = Color(0xFFFFF8EE);
-  static const creamDeep = Color(0xFFF3E6D3);
-  static const creamCard = Color(0xFFFBF0E1);
-  static const gold = Color(0xFFC9A227);
-  static const goldLight = Color(0xFFF2E2B0);
-}
+import 'theme/app_tokens.dart';
+
+export 'theme/app_tokens.dart';
 
 abstract final class AppTheme {
-  static ThemeData light() => _build(
-        ColorScheme.fromSeed(
-          seedColor: AppColors.burgundy,
-          primary: AppColors.burgundy,
-          secondary: AppColors.gold,
-          secondaryContainer: AppColors.goldLight,
-          onSecondaryContainer: AppColors.burgundyDark,
-          surface: AppColors.cream,
-          surfaceContainer: AppColors.creamDeep,
-          surfaceContainerLow: AppColors.creamCard,
-        ),
-      );
+  static ThemeData light() => _build(AppTokens.light, Brightness.light);
 
-  static ThemeData dark() => _build(
-        ColorScheme.fromSeed(
-          seedColor: AppColors.burgundy,
-          brightness: Brightness.dark,
-          secondary: AppColors.gold,
-        ),
-      );
+  static ThemeData dark() => _build(AppTokens.dark, Brightness.dark);
 
-  static ThemeData _build(ColorScheme scheme) {
-    final base = ThemeData(colorScheme: scheme, useMaterial3: true);
+  static ThemeData _build(AppTokens t, Brightness brightness) {
+    final scheme = ColorScheme.fromSeed(
+      seedColor: t.brand,
+      brightness: brightness,
+      primary: t.brand,
+      onPrimary: Colors.white,
+      secondary: t.warm,
+      error: t.error,
+      surface: t.bg,
+      onSurface: t.tx,
+      onSurfaceVariant: t.t2,
+      outline: t.bd2,
+      outlineVariant: t.bd,
+      surfaceContainerLowest: t.pop,
+    );
+
+    final base = ThemeData(colorScheme: scheme, useMaterial3: true, brightness: brightness);
+    // IBM Plex Sans Arabic stands in for Wakel's Graphik Arabic (same neutral
+    // grotesk feel, free on Google Fonts). Tight tracking like the reference.
+    final text = GoogleFonts.ibmPlexSansArabicTextTheme(base.textTheme)
+        .apply(bodyColor: t.tx, displayColor: t.tx)
+        .copyWith(
+          displaySmall: GoogleFonts.ibmPlexSansArabic(
+              fontSize: 32, fontWeight: FontWeight.w500, letterSpacing: -1.28, height: 1.15, color: t.tx),
+          headlineSmall: GoogleFonts.ibmPlexSansArabic(
+              fontSize: 26, fontWeight: FontWeight.w600, letterSpacing: -.9, height: 1.25, color: t.tx),
+          titleMedium: GoogleFonts.ibmPlexSansArabic(fontSize: 16, fontWeight: FontWeight.w600, color: t.tx),
+          bodyLarge: GoogleFonts.ibmPlexSansArabic(fontSize: 16, fontWeight: FontWeight.w500, height: 1.5, color: t.tx),
+          bodyMedium: GoogleFonts.ibmPlexSansArabic(fontSize: 14.5, height: 1.6, color: t.tx),
+          bodySmall: GoogleFonts.ibmPlexSansArabic(fontSize: 12.5, color: t.t3),
+        );
+
     return base.copyWith(
-      textTheme: GoogleFonts.cairoTextTheme(base.textTheme),
-      scaffoldBackgroundColor: scheme.surface,
+      extensions: [t],
+      textTheme: text,
+      scaffoldBackgroundColor: t.bg,
+      splashFactory: InkSparkle.splashFactory,
       appBarTheme: AppBarTheme(
-        centerTitle: true,
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
-        titleTextStyle: GoogleFonts.cairo(
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-          color: scheme.onSurface,
-        ),
-      ),
-      cardTheme: CardThemeData(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        clipBehavior: Clip.antiAlias,
-        color: scheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        foregroundColor: t.tx,
+        titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w600),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surfaceContainer,
-        indicatorColor: scheme.secondaryContainer,
-        labelTextStyle: WidgetStatePropertyAll(
-          GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.w600),
-        ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: t.tx,
+        contentTextStyle: text.bodyMedium?.copyWith(color: t.bg),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        ),
-      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: t.brand),
     );
   }
 }

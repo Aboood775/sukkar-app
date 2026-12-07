@@ -1,9 +1,15 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/widgets/glass.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'theme.dart';
 
-/// Root scaffold holding the bottom navigation bar for the 5 main tabs.
+/// Space screens leave at the bottom so content clears the floating nav.
+const floatingNavClearance = 104.0;
+
+/// Root scaffold: tab content over the app background, with Wakel's
+/// floating pill navigation. The assistant tab is the warm "orb".
 class ShellScaffold extends StatelessWidget {
   const ShellScaffold({super.key, required this.shell});
 
@@ -12,41 +18,119 @@ class ShellScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final items = [
+      (Icons.home_outlined, Icons.home_rounded, l10n.navHome),
+      (Icons.menu_book_outlined, Icons.menu_book_rounded, l10n.navMenu),
+      (Icons.auto_awesome_outlined, Icons.auto_awesome, l10n.navAssistant),
+      (Icons.receipt_long_outlined, Icons.receipt_long_rounded, l10n.navOrders),
+      (Icons.person_outline_rounded, Icons.person_rounded, l10n.navProfile),
+    ];
+
     return Scaffold(
-      body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (index) => shell.goBranch(
-          index,
-          initialLocation: index == shell.currentIndex,
+      extendBody: true,
+      body: AppBackground(child: shell),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Center(
+            heightFactor: 1,
+            child: _FloatingNav(
+              currentIndex: shell.currentIndex,
+              items: items,
+              onSelect: (index) => shell.goBranch(index, initialLocation: index == shell.currentIndex),
+            ),
+          ),
         ),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home),
-            label: l10n.navHome,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.restaurant_menu_outlined),
-            selectedIcon: const Icon(Icons.restaurant_menu),
-            label: l10n.navMenu,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.auto_awesome_outlined),
-            selectedIcon: const Icon(Icons.auto_awesome),
-            label: l10n.navAssistant,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.receipt_long_outlined),
-            selectedIcon: const Icon(Icons.receipt_long),
-            label: l10n.navOrders,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: const Icon(Icons.person),
-            label: l10n.navProfile,
-          ),
+      ),
+    );
+  }
+}
+
+class _FloatingNav extends StatelessWidget {
+  const _FloatingNav({required this.currentIndex, required this.items, required this.onSelect});
+
+  final int currentIndex;
+  final List<(IconData, IconData, String)> items;
+  final ValueChanged<int> onSelect;
+
+  static const _orbIndex = 2;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      padding: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        color: t.nav,
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: t.bd),
+        boxShadow: t.cardShadow.skip(1).toList(),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) const SizedBox(width: 6),
+            _NavButton(
+              icon: i == currentIndex ? items[i].$2 : items[i].$1,
+              label: items[i].$3,
+              selected: i == currentIndex,
+              orb: i == _orbIndex,
+              onTap: () => onSelect(i),
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+class _NavButton extends StatelessWidget {
+  const _NavButton({required this.icon, required this.label, required this.selected, required this.orb, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final bool orb;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final Decoration? decoration = switch ((orb, selected)) {
+      (true, _) => BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(center: const Alignment(-.3, -.4), colors: [const Color(0xFFF6C88A), t.warmGrad2]),
+          boxShadow: selected
+              ? [BoxShadow(color: t.warmGrad2.withValues(alpha: .6), blurRadius: 16, offset: const Offset(0, 6), spreadRadius: -4)]
+              : null,
+        ),
+      (false, true) => BoxDecoration(
+          shape: BoxShape.circle,
+          color: t.brand,
+          boxShadow: [BoxShadow(color: t.brand.withValues(alpha: .55), blurRadius: 18, offset: const Offset(0, 8), spreadRadius: -6)],
+        ),
+      _ => null,
+    };
+    final color = orb || selected ? Colors.white : t.t2;
+
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: label,
+      child: Tooltip(
+        message: label,
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: 46,
+            height: 46,
+            decoration: decoration,
+            child: Icon(icon, size: 22, color: color),
+          ),
+        ),
       ),
     );
   }

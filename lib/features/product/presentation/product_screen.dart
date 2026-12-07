@@ -3,9 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
+import '../../../app/theme.dart';
 import '../../../core/utils/localized.dart';
 import '../../../core/utils/price_format.dart';
 import '../../../core/widgets/app_network_image.dart';
+import '../../../core/widgets/glass.dart';
+import '../../../core/widgets/pill_button.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../menu/domain/entities.dart';
@@ -27,7 +30,7 @@ class ProductScreen extends ConsumerWidget {
         AsyncData(value: final ProductDetails data) => _ProductBody(details: data),
         AsyncData() => _CenteredWithBack(
             child: MessageView(
-              icon: Icons.search_off,
+              icon: Icons.search_off_rounded,
               title: l10n.productNotFound,
               actionLabel: l10n.backToMenu,
               actionIcon: Icons.menu_book_outlined,
@@ -35,10 +38,7 @@ class ProductScreen extends ConsumerWidget {
             ),
           ),
         AsyncError(:final error) => _CenteredWithBack(
-            child: ErrorView(
-              error: error,
-              onRetry: () => ref.invalidate(productDetailsProvider(productId)),
-            ),
+            child: ErrorView(error: error, onRetry: () => ref.invalidate(productDetailsProvider(productId))),
           ),
         _ => const _CenteredWithBack(child: LoadingView()),
       },
@@ -53,12 +53,22 @@ class _CenteredWithBack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Stack(
-        children: [
-          Positioned.fill(child: child),
-          const PositionedDirectional(top: 8, start: 8, child: BackButton()),
-        ],
+    return AppBackground(
+      child: SafeArea(
+        child: Stack(
+          children: [
+            Positioned.fill(child: child),
+            PositionedDirectional(
+              top: 8,
+              start: 14,
+              child: RoundIconButton(
+                icon: Icons.arrow_back_rounded,
+                tooltip: AppLocalizations.of(context).back,
+                onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.home),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -69,123 +79,94 @@ class _ProductBody extends ConsumerWidget {
 
   final ProductDetails details;
 
+  static const _heroHeight = 360.0;
+  static const _sheetOverlap = 36.0;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final product = details.product;
     final selection = ref.watch(productSelectionProvider(product.id));
     final selectionNotifier = ref.read(productSelectionProvider(product.id).notifier);
     final description = context.pickOrNull(product.descriptionAr, product.descriptionEn);
 
-    return Column(
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        Expanded(
-          child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                expandedHeight: 300,
-                pinned: true,
-                stretch: true,
-                backgroundColor: colors.surface,
-                leading: const Padding(padding: EdgeInsets.all(6), child: _CircleBackButton()),
-                flexibleSpace: FlexibleSpaceBar(
-                  background: AppNetworkImage(path: product.imageUrl),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        Positioned.fill(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 120),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: _heroHeight,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              context.pick(product.nameAr, product.nameEn),
-                              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
-                            ),
+                      AppNetworkImage(path: product.imageUrl),
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color(0x55000000), Color(0x00000000)],
+                            stops: [0, .35],
                           ),
-                          const SizedBox(width: 12),
-                          Text(
-                            formatPrice(l10n, selection.unitPrice(product)),
-                            style: theme.textTheme.titleLarge?.copyWith(
-                              color: colors.primary,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                      if (description != null) ...[
-                        const SizedBox(height: 6),
-                        Text(
-                          description,
-                          style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
-                        ),
-                      ],
-                      if (!product.isAvailable) ...[
-                        const SizedBox(height: 10),
-                        Chip(
-                          avatar: Icon(Icons.block, size: 16, color: colors.error),
-                          label: Text(l10n.unavailable),
-                        ),
-                      ],
-                      if (details.options.isNotEmpty) ...[
-                        const SizedBox(height: 18),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                l10n.chooseOption,
-                                style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
-                              ),
-                            ),
-                            Text(
-                              l10n.priceChangesWithOption,
-                              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        _OptionPicker(
-                          product: product,
-                          options: details.options,
-                          selected: selection.option,
-                          onSelect: selectionNotifier.selectOption,
-                        ),
-                      ],
                     ],
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-            child: Row(
-              children: [
-                _QuantityStepper(
-                  quantity: selection.quantity,
-                  onIncrement: selectionNotifier.increment,
-                  onDecrement: selectionNotifier.decrement,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: product.isAvailable
-                        ? () => ScaffoldMessenger.of(context)
-                            .showSnackBar(SnackBar(content: Text(l10n.addedToCartSoon)))
-                        : null,
-                    child: Row(
+                Transform.translate(
+                  offset: const Offset(0, -_sheetOverlap),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: t.bg,
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+                    ),
+                    padding: const EdgeInsets.fromLTRB(18, 22, 18, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(child: Text(l10n.addToCart)),
-                        Text(formatPrice(l10n, selection.total(product))),
+                        if (product.isFeatured)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: TagRow(
+                              icon: Icons.local_fire_department_rounded,
+                              label: l10n.featuredTitle,
+                              tone: TagTone.warm,
+                            ),
+                          ),
+                        Text(context.pick(product.nameAr, product.nameEn), style: theme.textTheme.headlineSmall),
+                        if (description != null) ...[
+                          const SizedBox(height: 4),
+                          Text(description, style: theme.textTheme.bodyMedium?.copyWith(color: t.t2)),
+                        ],
+                        if (!product.isAvailable) ...[
+                          const SizedBox(height: 12),
+                          TagRow(icon: Icons.block_rounded, label: l10n.unavailable, tone: TagTone.brand),
+                        ],
+                        if (details.options.isNotEmpty) ...[
+                          const SizedBox(height: 18),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              Expanded(child: Text(l10n.chooseOption, style: theme.textTheme.titleMedium?.copyWith(fontSize: 15))),
+                              Text(l10n.priceChangesWithOption, style: theme.textTheme.bodySmall?.copyWith(fontSize: 12)),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          _OptionGrid(
+                            product: product,
+                            options: details.options,
+                            selected: selection.option,
+                            onSelect: selectionNotifier.selectOption,
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -194,31 +175,65 @@ class _ProductBody extends ConsumerWidget {
             ),
           ),
         ),
+
+        // Floating round buttons over the photo
+        PositionedDirectional(
+          top: 0,
+          start: 0,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+              child: RoundIconButton(
+                icon: Icons.arrow_back_rounded,
+                solid: true,
+                tooltip: l10n.back,
+                onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.home),
+              ),
+            ),
+          ),
+        ),
+
+        // Bottom bar: glass quantity + gradient add button
+        PositionedDirectional(
+          start: 18,
+          end: 18,
+          bottom: 0,
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Row(
+                children: [
+                  _QuantityPill(
+                    quantity: selection.quantity,
+                    onIncrement: selectionNotifier.increment,
+                    onDecrement: selectionNotifier.decrement,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: PillButton(
+                      big: true,
+                      expand: true,
+                      label: l10n.addToCart,
+                      trailing: formatPrice(l10n, selection.total(product)),
+                      onPressed: product.isAvailable
+                          ? () => ScaffoldMessenger.of(context)
+                              .showSnackBar(SnackBar(content: Text(l10n.addedToCartSoon)))
+                          : null,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }
 }
 
-class _CircleBackButton extends StatelessWidget {
-  const _CircleBackButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Theme.of(context).colorScheme.surface.withValues(alpha: .92),
-      shape: const CircleBorder(),
-      child: const BackButton(),
-    );
-  }
-}
-
-class _OptionPicker extends StatelessWidget {
-  const _OptionPicker({
-    required this.product,
-    required this.options,
-    required this.selected,
-    required this.onSelect,
-  });
+class _OptionGrid extends StatelessWidget {
+  const _OptionGrid({required this.product, required this.options, required this.selected, required this.onSelect});
 
   final Product product;
   final List<ProductOption> options;
@@ -228,86 +243,65 @@ class _OptionPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final t = context.tokens;
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
 
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+    return GridView.count(
+      crossAxisCount: 3,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: 8,
+      crossAxisSpacing: 8,
+      childAspectRatio: 1.7,
       children: [
         for (final option in options)
-          _OptionTile(
-            label: context.pick(option.nameAr, option.nameEn),
-            price: formatPrice(l10n, product.price + option.priceDelta),
-            selected: option.id == selected?.id,
-            onTap: () => onSelect(option),
-            colors: colors,
-            theme: theme,
-          ),
+          Builder(builder: (context) {
+            final isSelected = option.id == selected?.id;
+            return Semantics(
+              selected: isSelected,
+              button: true,
+              child: Material(
+                color: isSelected ? t.brandSoft : t.s1,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                  side: BorderSide(color: isSelected ? t.brand : t.bd, width: isSelected ? 1.5 : 1),
+                ),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(18),
+                  onTap: () => onSelect(option),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          context.pick(option.nameAr, option.nameEn),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, fontSize: 13.5),
+                        ),
+                        Text(
+                          formatPrice(l10n, product.price + option.priceDelta),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: isSelected ? t.brand : t.t3,
+                            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
       ],
     );
   }
 }
 
-class _OptionTile extends StatelessWidget {
-  const _OptionTile({
-    required this.label,
-    required this.price,
-    required this.selected,
-    required this.onTap,
-    required this.colors,
-    required this.theme,
-  });
-
-  final String label;
-  final String price;
-  final bool selected;
-  final VoidCallback onTap;
-  final ColorScheme colors;
-  final ThemeData theme;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      selected: selected,
-      button: true,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          constraints: const BoxConstraints(minWidth: 100),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-          decoration: BoxDecoration(
-            color: selected ? colors.primaryContainer.withValues(alpha: .35) : colors.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: selected ? colors.primary : colors.outlineVariant, width: 1.5),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(label, style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
-              Text(
-                price,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: selected ? colors.primary : colors.onSurfaceVariant,
-                  fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _QuantityStepper extends StatelessWidget {
-  const _QuantityStepper({
-    required this.quantity,
-    required this.onIncrement,
-    required this.onDecrement,
-  });
+class _QuantityPill extends StatelessWidget {
+  const _QuantityPill({required this.quantity, required this.onIncrement, required this.onDecrement});
 
   final int quantity;
   final VoidCallback onIncrement;
@@ -315,12 +309,15 @@ class _QuantityStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return DecoratedBox(
+    final t = context.tokens;
+    return Container(
+      height: 54,
+      padding: const EdgeInsets.symmetric(horizontal: 2),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.outlineVariant),
+        color: t.pop,
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: t.bd),
+        boxShadow: t.cardShadow.skip(1).toList(),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -328,13 +325,20 @@ class _QuantityStepper extends StatelessWidget {
           IconButton(
             tooltip: '+',
             onPressed: quantity < maxQuantity ? onIncrement : null,
-            icon: const Icon(Icons.add),
+            icon: const Icon(Icons.add_rounded),
           ),
-          Text('$quantity', style: Theme.of(context).textTheme.titleMedium),
+          SizedBox(
+            width: 20,
+            child: Text(
+              '$quantity',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 17),
+            ),
+          ),
           IconButton(
             tooltip: '−',
             onPressed: quantity > 1 ? onDecrement : null,
-            icon: const Icon(Icons.remove),
+            icon: const Icon(Icons.remove_rounded),
           ),
         ],
       ),

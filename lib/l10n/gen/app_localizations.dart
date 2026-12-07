@@ -331,6 +331,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رجوع للمنيو'**
   String get backToMenu;
+
+  /// Home greeting before noon
+  ///
+  /// In ar, this message translates to:
+  /// **'صباح الفل'**
+  String get greetingMorning;
+
+  /// Home greeting after noon
+  ///
+  /// In ar, this message translates to:
+  /// **'مساء الفل'**
+  String get greetingEvening;
+
+  /// Header chip title until the user sets an address
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار عنوان التوصيل'**
+  String get deliveryChipTitle;
+
+  /// Status under the delivery chip
+  ///
+  /// In ar, this message translates to:
+  /// **'التوصيل متاح'**
+  String get deliveryAvailable;
+
+  /// Notifications button tooltip
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notifications;
+
+  /// Home section title for active offers
+  ///
+  /// In ar, this message translates to:
+  /// **'عروض النهارده'**
+  String get todayOffers;
+
+  /// Offer end date
+  ///
+  /// In ar, this message translates to:
+  /// **'لحد {date}'**
+  String offerUntil(String date);
+
+  /// Dismiss an offer card for now
+  ///
+  /// In ar, this message translates to:
+  /// **'بعدين'**
+  String get later;
+
+  /// Open an offer from its card
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلبها دلوقتي'**
+  String get orderItNow;
+
+  /// Tag label on offer cards
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض'**
+  String get offerTag;
+
+  /// Back button tooltip
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get back;
+
+  /// Settings label for light/dark theme
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر'**
+  String get appearance;
+
+  /// Follow the phone's light/dark setting
+  ///
+  /// In ar, this message translates to:
+  /// **'زي الموبايل'**
+  String get themeSystem;
+
+  /// Light theme option
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتح'**
+  String get themeLight;
+
+  /// Dark theme option
+  ///
+  /// In ar, this message translates to:
+  /// **'غامق'**
+  String get themeDark;
 }
 
 class _AppLocalizationsDelegate

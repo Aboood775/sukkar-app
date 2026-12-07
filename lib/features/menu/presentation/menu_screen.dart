@@ -1,7 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/shell_scaffold.dart';
+import '../../../app/theme.dart';
 import '../../../core/utils/localized.dart';
+import '../../../core/widgets/glass.dart';
+import '../../../core/widgets/pill_button.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import 'menu_providers.dart';
@@ -51,38 +55,53 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
     final categories = ref.watch(categoriesProvider);
     final products = ref.watch(menuProductsProvider);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.navMenu)),
-      body: Column(
+    final t = context.tokens;
+
+    return SafeArea(
+      bottom: false,
+      child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-            child: TextField(
-              controller: _searchController,
-              focusNode: _searchFocus,
-              textInputAction: TextInputAction.search,
-              onChanged: filterNotifier.setQuery,
-              decoration: InputDecoration(
-                hintText: l10n.searchHint,
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: filter.query.isEmpty
-                    ? null
-                    : IconButton(
-                        icon: const Icon(Icons.close),
-                        onPressed: () {
-                          _searchController.clear();
-                          filterNotifier.setQuery('');
-                        },
-                      ),
+            padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(l10n.navMenu, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 30)),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+            child: GlassCard(
+              radius: 99,
+              padding: const EdgeInsetsDirectional.only(start: 14, end: 4),
+              child: TextField(
+                controller: _searchController,
+                focusNode: _searchFocus,
+                textInputAction: TextInputAction.search,
+                onChanged: filterNotifier.setQuery,
+                decoration: InputDecoration(
+                  hintText: l10n.searchHint,
+                  hintStyle: TextStyle(color: t.t3),
+                  border: InputBorder.none,
+                  icon: Icon(Icons.search_rounded, color: t.t3),
+                  suffixIcon: filter.query.isEmpty
+                      ? null
+                      : IconButton(
+                          icon: const Icon(Icons.close_rounded),
+                          onPressed: () {
+                            _searchController.clear();
+                            filterNotifier.setQuery('');
+                          },
+                        ),
+                ),
               ),
             ),
           ),
           SizedBox(
-            height: 40,
+            height: 38,
             child: switch (categories) {
               AsyncData(:final value) => ListView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
                   children: [
                     _CategoryChip(
                       label: l10n.allCategories,
@@ -100,7 +119,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
               _ => const SizedBox.shrink(),
             },
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Expanded(
             child: RefreshIndicator(
               onRefresh: () => ref.refresh(menuProductsProvider.future),
@@ -121,7 +140,8 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                                 body: l10n.emptySearchBody,
                               ),
                       ),
-                    AsyncData(:final value) => ProductSliverGrid(products: value),
+                    AsyncData(:final value) =>
+                      ProductSliverGrid(products: value, bottomPadding: floatingNavClearance),
                     AsyncError(:final error) => SliverFillRemaining(
                         hasScrollBody: false,
                         child: ErrorView(
@@ -151,13 +171,8 @@ class _CategoryChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: selected,
-        showCheckmark: false,
-        onSelected: (_) => onTap(),
-      ),
+      padding: const EdgeInsetsDirectional.only(end: 6),
+      child: PillChip(label: label, selected: selected, onTap: onTap),
     );
   }
 }

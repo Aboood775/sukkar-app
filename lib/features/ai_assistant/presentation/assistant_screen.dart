@@ -7,10 +7,6 @@ class AssistantScreen extends StatelessWidget {
   const AssistantScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context).navAssistant)),
-      body: const ComingSoonView(icon: Icons.auto_awesome),
-    );
-  }
+  Widget build(BuildContext context) =>
+      ComingSoonView(icon: Icons.auto_awesome, title: AppLocalizations.of(context).navAssistant);
 }

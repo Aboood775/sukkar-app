@@ -28,29 +28,34 @@ class ShellScaffold extends StatelessWidget {
       (Icons.person_outline_rounded, Icons.person_rounded, l10n.navProfile),
     ];
 
+    // While typing, the keyboard owns the bottom of the screen: hide the nav.
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+
     return Scaffold(
       extendBody: true,
       body: AppBackground(child: shell),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 14),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Cart shortcut while browsing (home + menu tabs).
-              if (shell.currentIndex <= 1) const CartBar(),
-              Center(
-                heightFactor: 1,
-                child: _FloatingNav(
-                  currentIndex: shell.currentIndex,
-                  items: items,
-                  onSelect: (index) => shell.goBranch(index, initialLocation: index == shell.currentIndex),
+      bottomNavigationBar: keyboardOpen
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Cart shortcut while browsing (home + menu tabs).
+                    if (shell.currentIndex <= 1) const CartBar(),
+                    Center(
+                      heightFactor: 1,
+                      child: _FloatingNav(
+                        currentIndex: shell.currentIndex,
+                        items: items,
+                        onSelect: (index) => shell.goBranch(index, initialLocation: index == shell.currentIndex),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
+            ),
     );
   }
 }
@@ -95,7 +100,13 @@ class _FloatingNav extends StatelessWidget {
 }
 
 class _NavButton extends StatelessWidget {
-  const _NavButton({required this.icon, required this.label, required this.selected, required this.orb, required this.onTap});
+  const _NavButton({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.orb,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String label;
@@ -108,20 +119,38 @@ class _NavButton extends StatelessWidget {
     final t = context.tokens;
     final Decoration? decoration = switch ((orb, selected)) {
       (true, _) => BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(center: const Alignment(-.3, -.4), colors: [t.accent1, t.accent2]),
-          boxShadow: selected
-              ? [BoxShadow(color: t.warmGrad2.withValues(alpha: .6), blurRadius: 16, offset: const Offset(0, 6), spreadRadius: -4)]
-              : null,
-        ),
+        shape: BoxShape.circle,
+        gradient: RadialGradient(center: const Alignment(-.3, -.4), colors: [t.accent1, t.accent2]),
+        boxShadow: selected
+            ? [
+                BoxShadow(
+                  color: t.warmGrad2.withValues(alpha: .6),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
+                  spreadRadius: -4,
+                ),
+              ]
+            : null,
+      ),
       (false, true) => BoxDecoration(
-          shape: BoxShape.circle,
-          color: t.brand,
-          boxShadow: [BoxShadow(color: t.brand.withValues(alpha: .55), blurRadius: 18, offset: const Offset(0, 8), spreadRadius: -6)],
-        ),
+        shape: BoxShape.circle,
+        color: t.brand,
+        boxShadow: [
+          BoxShadow(
+            color: t.brand.withValues(alpha: .55),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+            spreadRadius: -6,
+          ),
+        ],
+      ),
       _ => null,
     };
-    final color = orb ? t.onAccent : selected ? t.onBrand : t.t2;
+    final color = orb
+        ? t.onAccent
+        : selected
+        ? t.onBrand
+        : t.t2;
 
     return Semantics(
       selected: selected,

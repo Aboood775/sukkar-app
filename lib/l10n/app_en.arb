@@ -200,5 +200,19 @@
   "voiceNothingHeard": "I didn't catch that, try again.",
   "freshDaily": "Fresh every day",
   "deliveryOrPickup": "Delivery or pickup",
-  "cashPayment": "Pay in cash"
+  "cashPayment": "Pay in cash",
+  "aboutApp": "About Sukkar",
+  "aboutTagline": "Egyptian sweets with an old-school taste, ordered from your phone in seconds.",
+  "appVersion": "Version {version}",
+  "aboutFeatures": "With Sukkar you can",
+  "featureMenu": "Browse the whole menu with photos and prices",
+  "featureAssistant": "Order from the Sukkar assistant in Egyptian Arabic, typed or spoken",
+  "featureTracking": "Track your order live",
+  "featureBranches": "Find your nearest branch on the map",
+  "featureRecommendations": "Get picks that match your taste and the occasion",
+  "credits": "Credits",
+  "creditPhotos": "Photos from Unsplash",
+  "creditMaps": "Maps © OpenStreetMap and CARTO",
+  "creditAi": "Assistant powered by Google Gemini",
+  "madeInEgypt": "Made with love in Egypt"
 }

@@ -10,11 +10,14 @@ import '../../domain/entities.dart';
 
 /// Glass product card: inset photo, name, price and a round add button.
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key, required this.product, required this.onTap, this.width});
+  const ProductCard({super.key, required this.product, required this.onTap, this.width, this.heroTag});
 
   final Product product;
   final VoidCallback onTap;
   final double? width;
+
+  /// When set, the photo flies into the product page.
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,13 @@ class ProductCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  AppNetworkImage(path: product.imageUrl, borderRadius: BorderRadius.circular(17)),
+                  if (heroTag != null)
+                    Hero(
+                      tag: heroTag!,
+                      child: AppNetworkImage(path: product.imageUrl, borderRadius: BorderRadius.circular(17)),
+                    )
+                  else
+                    AppNetworkImage(path: product.imageUrl, borderRadius: BorderRadius.circular(17)),
                   if (product.isFeatured && product.isAvailable)
                     PositionedDirectional(top: 8, start: 8, child: _PhotoBadge(label: l10n.featuredTitle)),
                   if (!product.isAvailable)

@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../features/about/presentation/about_screen.dart';
 import '../features/ai_assistant/presentation/assistant_screen.dart';
 import '../features/auth/presentation/auth_providers.dart';
 import '../features/auth/presentation/auth_screen.dart';
@@ -14,6 +15,7 @@ import '../features/menu/presentation/menu_screen.dart';
 import '../features/offers/presentation/offer_screen.dart';
 import '../features/orders/presentation/order_details_screen.dart';
 import '../features/orders/presentation/orders_screen.dart';
+import '../features/product/presentation/product_hero.dart';
 import '../features/product/presentation/product_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/splash/presentation/splash_screen.dart';
@@ -31,6 +33,7 @@ abstract final class AppRoutes {
 
   static const cart = '/cart';
   static const branches = '/branches';
+  static const about = '/about';
 
   /// The map in pick mode: returns the chosen branch (used by checkout).
   static const branchesPick = '/branches?pick=1';
@@ -87,12 +90,16 @@ GoRouter router(Ref ref) {
       // Full-screen routes pushed above the bottom navigation.
       GoRoute(
         path: '/product/:id',
-        builder: (context, state) => ProductScreen(productId: state.pathParameters['id']!),
+        builder: (context, state) => ProductScreen(
+          productId: state.pathParameters['id']!,
+          hero: state.extra is ProductHero ? state.extra! as ProductHero : null,
+        ),
       ),
       GoRoute(
         path: '/offer/:id',
         builder: (context, state) => OfferScreen(offerId: state.pathParameters['id']!),
       ),
+      GoRoute(path: AppRoutes.about, builder: (context, state) => const AboutScreen()),
       GoRoute(
         path: AppRoutes.branches,
         builder: (context, state) => BranchesScreen(pickMode: state.uri.queryParameters['pick'] == '1'),

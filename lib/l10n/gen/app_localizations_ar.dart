@@ -658,4 +658,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cashPayment => 'الدفع كاش';
+
+  @override
+  String get aboutApp => 'عن سكّر';
+
+  @override
+  String get aboutTagline =>
+      'حلويات مصرية بطعم زمان، تطلبها من الموبايل في ثواني.';
+
+  @override
+  String appVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get aboutFeatures => 'في سكّر تقدر';
+
+  @override
+  String get featureMenu => 'تتصفح المنيو كله بالصور والأسعار';
+
+  @override
+  String get featureAssistant => 'تطلب من مساعد سكّر بالمصري، كتابة أو بصوتك';
+
+  @override
+  String get featureTracking => 'تتابع طلبك لحظة بلحظة';
+
+  @override
+  String get featureBranches => 'تلاقي أقرب فرع ليك على الخريطة';
+
+  @override
+  String get featureRecommendations =>
+      'تشوف اقتراحات على ذوقك وعلى حسب المناسبة';
+
+  @override
+  String get credits => 'شكر وتقدير';
+
+  @override
+  String get creditPhotos => 'الصور من Unsplash';
+
+  @override
+  String get creditMaps => 'الخرائط © OpenStreetMap و CARTO';
+
+  @override
+  String get creditAi => 'المساعد شغال بـ Google Gemini';
+
+  @override
+  String get madeInEgypt => 'معمول بحب في مصر';
 }

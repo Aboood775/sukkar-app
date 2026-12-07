@@ -125,7 +125,7 @@ class HomeScreen extends ConsumerWidget {
               AsyncData(:final value) when value.isEmpty => SliverToBoxAdapter(
                   child: MessageView(icon: Icons.cake_outlined, title: l10n.emptyProductsTitle),
                 ),
-              AsyncData(:final value) => ProductSliverGrid(products: value, bottomPadding: floatingNavClearance),
+              AsyncData(:final value) => ProductSliverGrid(products: value, bottomPadding: floatingNavClearance, heroScope: 'home'),
               AsyncError(:final error) => SliverToBoxAdapter(
                   child: ErrorView(error: error, onRetry: () => ref.invalidate(featuredProductsProvider)),
                 ),

@@ -38,4 +38,14 @@ void main() {
     await tapVisible(tester, find.text('فاتح'));
     expect(Theme.of(ctx()).brightness, Brightness.light);
   });
+
+  testWidgets('profile → about Sukkar', (tester) async {
+    usePhoneSize(tester);
+    await tester.pumpWidget(await testApp());
+    await tester.pumpAndSettle();
+    await openTab(tester, 'حسابي');
+    await tapVisible(tester, find.text('عن سكّر'));
+    expect(find.text('في سكّر تقدر'), findsOneWidget);
+    expect(find.text('الصور من Unsplash'), findsOneWidget);
+  });
 }

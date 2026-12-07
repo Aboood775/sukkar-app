@@ -70,7 +70,7 @@ class OfferScreen extends ConsumerWidget {
                             child: MessageView(icon: Icons.cake_outlined, title: l10n.emptyProductsTitle),
                           )
                         else
-                          ProductSliverGrid(products: value.products, bottomPadding: 32),
+                          ProductSliverGrid(products: value.products, bottomPadding: 32, heroScope: 'offer'),
                       ],
                     );
                   },

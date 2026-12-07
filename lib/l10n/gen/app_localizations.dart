@@ -1303,6 +1303,90 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الدفع كاش'**
   String get cashPayment;
+
+  /// About entry/title
+  ///
+  /// In ar, this message translates to:
+  /// **'عن سكّر'**
+  String get aboutApp;
+
+  /// About tagline
+  ///
+  /// In ar, this message translates to:
+  /// **'حلويات مصرية بطعم زمان، تطلبها من الموبايل في ثواني.'**
+  String get aboutTagline;
+
+  /// Version label
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار {version}'**
+  String appVersion(String version);
+
+  /// About features header
+  ///
+  /// In ar, this message translates to:
+  /// **'في سكّر تقدر'**
+  String get aboutFeatures;
+
+  /// Feature
+  ///
+  /// In ar, this message translates to:
+  /// **'تتصفح المنيو كله بالصور والأسعار'**
+  String get featureMenu;
+
+  /// Feature
+  ///
+  /// In ar, this message translates to:
+  /// **'تطلب من مساعد سكّر بالمصري، كتابة أو بصوتك'**
+  String get featureAssistant;
+
+  /// Feature
+  ///
+  /// In ar, this message translates to:
+  /// **'تتابع طلبك لحظة بلحظة'**
+  String get featureTracking;
+
+  /// Feature
+  ///
+  /// In ar, this message translates to:
+  /// **'تلاقي أقرب فرع ليك على الخريطة'**
+  String get featureBranches;
+
+  /// Feature
+  ///
+  /// In ar, this message translates to:
+  /// **'تشوف اقتراحات على ذوقك وعلى حسب المناسبة'**
+  String get featureRecommendations;
+
+  /// Credits header
+  ///
+  /// In ar, this message translates to:
+  /// **'شكر وتقدير'**
+  String get credits;
+
+  /// Credit
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور من Unsplash'**
+  String get creditPhotos;
+
+  /// Credit
+  ///
+  /// In ar, this message translates to:
+  /// **'الخرائط © OpenStreetMap و CARTO'**
+  String get creditMaps;
+
+  /// Credit
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد شغال بـ Google Gemini'**
+  String get creditAi;
+
+  /// Footer
+  ///
+  /// In ar, this message translates to:
+  /// **'معمول بحب في مصر'**
+  String get madeInEgypt;
 }
 
 class _AppLocalizationsDelegate

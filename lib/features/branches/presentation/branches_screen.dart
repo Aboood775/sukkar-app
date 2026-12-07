@@ -352,7 +352,7 @@ class _BranchCard extends StatelessWidget {
                   ),
                 ),
               const SizedBox(width: 8),
-              Icon(Icons.chevron_left_rounded, color: t.t3),
+              Icon(Icons.chevron_right_rounded, color: t.t3),
             ],
           ),
         ],

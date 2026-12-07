@@ -889,5 +889,66 @@
   "cashPayment": "الدفع كاش",
   "@cashPayment": {
     "description": "Product info tile"
+  },
+  "aboutApp": "عن سكّر",
+  "@aboutApp": {
+    "description": "About entry/title"
+  },
+  "aboutTagline": "حلويات مصرية بطعم زمان، تطلبها من الموبايل في ثواني.",
+  "@aboutTagline": {
+    "description": "About tagline"
+  },
+  "appVersion": "الإصدار {version}",
+  "@appVersion": {
+    "description": "Version label",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutFeatures": "في سكّر تقدر",
+  "@aboutFeatures": {
+    "description": "About features header"
+  },
+  "featureMenu": "تتصفح المنيو كله بالصور والأسعار",
+  "@featureMenu": {
+    "description": "Feature"
+  },
+  "featureAssistant": "تطلب من مساعد سكّر بالمصري، كتابة أو بصوتك",
+  "@featureAssistant": {
+    "description": "Feature"
+  },
+  "featureTracking": "تتابع طلبك لحظة بلحظة",
+  "@featureTracking": {
+    "description": "Feature"
+  },
+  "featureBranches": "تلاقي أقرب فرع ليك على الخريطة",
+  "@featureBranches": {
+    "description": "Feature"
+  },
+  "featureRecommendations": "تشوف اقتراحات على ذوقك وعلى حسب المناسبة",
+  "@featureRecommendations": {
+    "description": "Feature"
+  },
+  "credits": "شكر وتقدير",
+  "@credits": {
+    "description": "Credits header"
+  },
+  "creditPhotos": "الصور من Unsplash",
+  "@creditPhotos": {
+    "description": "Credit"
+  },
+  "creditMaps": "الخرائط © OpenStreetMap و CARTO",
+  "@creditMaps": {
+    "description": "Credit"
+  },
+  "creditAi": "المساعد شغال بـ Google Gemini",
+  "@creditAi": {
+    "description": "Credit"
+  },
+  "madeInEgypt": "معمول بحب في مصر",
+  "@madeInEgypt": {
+    "description": "Footer"
   }
 }

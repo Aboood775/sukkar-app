@@ -668,4 +668,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cashPayment => 'Pay in cash';
+
+  @override
+  String get aboutApp => 'About Sukkar';
+
+  @override
+  String get aboutTagline =>
+      'Egyptian sweets with an old-school taste, ordered from your phone in seconds.';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutFeatures => 'With Sukkar you can';
+
+  @override
+  String get featureMenu => 'Browse the whole menu with photos and prices';
+
+  @override
+  String get featureAssistant =>
+      'Order from the Sukkar assistant in Egyptian Arabic, typed or spoken';
+
+  @override
+  String get featureTracking => 'Track your order live';
+
+  @override
+  String get featureBranches => 'Find your nearest branch on the map';
+
+  @override
+  String get featureRecommendations =>
+      'Get picks that match your taste and the occasion';
+
+  @override
+  String get credits => 'Credits';
+
+  @override
+  String get creditPhotos => 'Photos from Unsplash';
+
+  @override
+  String get creditMaps => 'Maps © OpenStreetMap and CARTO';
+
+  @override
+  String get creditAi => 'Assistant powered by Google Gemini';
+
+  @override
+  String get madeInEgypt => 'Made with love in Egypt';
 }

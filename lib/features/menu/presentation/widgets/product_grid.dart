@@ -2,15 +2,19 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/router.dart';
+import '../../../product/presentation/product_hero.dart';
 import '../../domain/entities.dart';
 import 'product_card.dart';
 
 /// Two-column product grid as a sliver.
 class ProductSliverGrid extends StatelessWidget {
-  const ProductSliverGrid({super.key, required this.products, this.bottomPadding = 24});
+  const ProductSliverGrid({super.key, required this.products, this.bottomPadding = 24, required this.heroScope});
 
   final List<Product> products;
   final double bottomPadding;
+
+  /// Makes hero tags unique per screen (the same product can be on several).
+  final String heroScope;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +30,11 @@ class ProductSliverGrid extends StatelessWidget {
         ),
         itemBuilder: (context, index) {
           final product = products[index];
+          final hero = ProductHero(tag: '$heroScope-${product.id}', imageUrl: product.imageUrl);
           return ProductCard(
             product: product,
-            onTap: () => context.push(AppRoutes.product(product.id)),
+            heroTag: hero.tag,
+            onTap: () => context.push(AppRoutes.product(product.id), extra: hero),
           );
         },
       ),

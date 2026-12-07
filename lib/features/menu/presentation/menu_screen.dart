@@ -146,7 +146,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                               ),
                       ),
                     AsyncData(:final value) =>
-                      ProductSliverGrid(products: value, bottomPadding: floatingNavClearance),
+                      ProductSliverGrid(products: value, bottomPadding: floatingNavClearance, heroScope: 'menu'),
                     AsyncError(:final error) => SliverFillRemaining(
                         hasScrollBody: false,
                         child: ErrorView(

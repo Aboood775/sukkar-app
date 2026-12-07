@@ -17,12 +17,16 @@ import '../../cart/presentation/cart_providers.dart';
 import '../../cart/presentation/widgets/cart_widgets.dart';
 import '../../menu/domain/entities.dart';
 import '../domain/product_details.dart';
+import 'product_hero.dart';
 import 'product_providers.dart';
 
 class ProductScreen extends ConsumerWidget {
-  const ProductScreen({super.key, required this.productId});
+  const ProductScreen({super.key, required this.productId, this.hero});
 
   final String productId;
+
+  /// Set when opened from a product card: its photo flies in.
+  final ProductHero? hero;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -31,7 +35,7 @@ class ProductScreen extends ConsumerWidget {
 
     return Scaffold(
       body: switch (details) {
-        AsyncData(value: final ProductDetails data) => _ProductBody(details: data),
+        AsyncData(value: final ProductDetails data) => _ProductBody(details: data, heroTag: hero?.tag),
         AsyncData() => _CenteredWithBack(
             child: MessageView(
               icon: Icons.search_off_rounded,
@@ -44,6 +48,7 @@ class ProductScreen extends ConsumerWidget {
         AsyncError(:final error) => _CenteredWithBack(
             child: ErrorView(error: error, onRetry: () => ref.invalidate(productDetailsProvider(productId))),
           ),
+        _ when hero != null => _LoadingWithPhoto(hero: hero!),
         _ => const _CenteredWithBack(child: LoadingView()),
       },
     );
@@ -79,9 +84,10 @@ class _CenteredWithBack extends StatelessWidget {
 }
 
 class _ProductBody extends ConsumerWidget {
-  const _ProductBody({required this.details});
+  const _ProductBody({required this.details, this.heroTag});
 
   final ProductDetails details;
+  final String? heroTag;
 
   static const _heroHeight = 360.0;
   static const _sheetOverlap = 36.0;
@@ -110,7 +116,10 @@ class _ProductBody extends ConsumerWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      AppNetworkImage(path: product.imageUrl),
+                      if (heroTag != null)
+                        Hero(tag: heroTag!, child: AppNetworkImage(path: product.imageUrl))
+                      else
+                        AppNetworkImage(path: product.imageUrl),
                       const DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -447,6 +456,28 @@ class _RelatedRow extends ConsumerWidget {
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// While details load: the card's photo (landing from the hero flight) with a
+/// spinner under it, so the page never flashes empty.
+class _LoadingWithPhoto extends StatelessWidget {
+  const _LoadingWithPhoto({required this.hero});
+
+  final ProductHero hero;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: _ProductBody._heroHeight,
+          child: Hero(tag: hero.tag, child: AppNetworkImage(path: hero.imageUrl)),
+        ),
+        const Expanded(child: LoadingView()),
       ],
     );
   }

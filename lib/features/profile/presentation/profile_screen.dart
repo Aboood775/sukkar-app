@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/locale_provider.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/pill_button.dart';
+import '../../../app/router.dart';
 import '../../../app/shell_scaffold.dart';
 import '../../../core/errors/error_message.dart';
 import '../../../core/widgets/form_fields.dart';
@@ -66,6 +68,18 @@ class ProfileScreen extends ConsumerWidget {
                     selected: locale.languageCode == code,
                     onTap: () => ref.read(appLocaleProvider.notifier).change(Locale(code)),
                   ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          GlassCard(
+            onTap: () => context.push(AppRoutes.about),
+            child: Row(
+              children: [
+                const IconSquare(icon: Icons.info_outline_rounded, size: 30),
+                const SizedBox(width: 10),
+                Expanded(child: Text(l10n.aboutApp, style: theme.textTheme.titleMedium?.copyWith(fontSize: 15))),
+                Icon(Icons.chevron_right_rounded, color: context.tokens.t3),
               ],
             ),
           ),

@@ -323,9 +323,197 @@ class AppLocalizationsEn extends AppLocalizations {
       'An item in your cart is no longer available. Review your cart and try again.';
 
   @override
-  String get errorSignInDisabled =>
-      'We couldn\'t start a session to place the order. Try again shortly.';
+  String get errorSignInDisabled => 'Please sign in before placing the order.';
 
   @override
   String get errorPlaceOrder => 'We couldn\'t place the order. Try again.';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signUp => 'New account';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get authWelcome => 'Welcome to El Abd';
+
+  @override
+  String get authSubtitle => 'Sign in to order and follow your orders live.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get fullName => 'Your name';
+
+  @override
+  String get phoneOptional => 'Mobile number (optional)';
+
+  @override
+  String get phone => 'Mobile number';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get errorEmailInvalid => 'Enter a valid email';
+
+  @override
+  String get errorPasswordShort => 'Password must be at least 6 characters';
+
+  @override
+  String get errorNameRequired => 'Enter your name';
+
+  @override
+  String get authErrorInvalidCredentials => 'Wrong email or password.';
+
+  @override
+  String get authErrorEmailNotConfirmed =>
+      'Your email isn\'t confirmed yet. Open the link we sent you.';
+
+  @override
+  String get authErrorEmailTaken =>
+      'This email already has an account. Sign in instead.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'That password is too weak, try a longer one.';
+
+  @override
+  String get authErrorInvalidEmail => 'This email address isn\'t accepted.';
+
+  @override
+  String get authErrorRateLimited =>
+      'Too many attempts. Wait a bit and try again.';
+
+  @override
+  String get confirmEmailTitle => 'Confirm your email';
+
+  @override
+  String confirmEmailBody(String email) {
+    return 'We sent a link to $email. Open it on this phone and you\'ll land back in the app, signed in.';
+  }
+
+  @override
+  String get resendLink => 'Resend link';
+
+  @override
+  String get linkResent => 'Link sent again';
+
+  @override
+  String get haveAccountSignIn => 'Confirmed? Sign in';
+
+  @override
+  String get signInToContinue => 'Sign in first';
+
+  @override
+  String get signInToSeeOrders =>
+      'Sign in to see your orders and track them live.';
+
+  @override
+  String get signInForProfile =>
+      'Sign in to save your details and address and track your orders.';
+
+  @override
+  String get myInfo => 'My details';
+
+  @override
+  String get defaultAddress => 'Default delivery address';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get signOutConfirm => 'Sign out of your account?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get noOrdersTitle => 'No orders yet';
+
+  @override
+  String get noOrdersBody =>
+      'Your first order will show up here, with live tracking.';
+
+  @override
+  String orderTitle(String code) {
+    return 'Order #$code';
+  }
+
+  @override
+  String get trackOrder => 'Track your order';
+
+  @override
+  String get liveTracking => 'Live';
+
+  @override
+  String get statusPending => 'Order received';
+
+  @override
+  String get statusPreparing => 'Being prepared';
+
+  @override
+  String get statusOnTheWay => 'On the way';
+
+  @override
+  String get statusReady => 'Ready for pickup';
+
+  @override
+  String get statusDelivered => 'Delivered';
+
+  @override
+  String get statusPickedUp => 'Picked up';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get statusPendingBody =>
+      'The branch will confirm your order in a few minutes.';
+
+  @override
+  String get statusPreparingBody => 'Your order is being prepared right now.';
+
+  @override
+  String get statusOnTheWayBody => 'The rider is on the way with your order.';
+
+  @override
+  String get statusReadyBody => 'Your order is waiting for you at the branch.';
+
+  @override
+  String get statusDeliveredBody => 'Enjoy!';
+
+  @override
+  String get statusCancelledBody =>
+      'This order was cancelled. Call the branch if you have questions.';
+
+  @override
+  String get orderedAt => 'Ordered';
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String moreItems(int count) {
+    return '+$count';
+  }
+
+  @override
+  String get myOrders => 'My orders';
 }

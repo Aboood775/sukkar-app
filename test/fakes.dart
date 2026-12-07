@@ -1,4 +1,12 @@
+import 'dart:async';
+
 import 'package:elabd_concept/app/app.dart';
+import 'package:elabd_concept/features/auth/data/supabase_auth_repository.dart';
+import 'package:elabd_concept/features/auth/domain/auth.dart';
+import 'package:elabd_concept/features/orders/data/supabase_orders_repository.dart';
+import 'package:elabd_concept/features/orders/domain/order.dart';
+import 'package:elabd_concept/features/profile/data/supabase_profile_repository.dart';
+import 'package:elabd_concept/features/profile/domain/profile.dart';
 import 'package:elabd_concept/core/storage/preferences.dart';
 import 'package:elabd_concept/features/branches/data/supabase_branches_repository.dart';
 import 'package:elabd_concept/features/branches/domain/branch.dart';
@@ -142,6 +150,112 @@ class FakeCheckoutRepository implements CheckoutRepository {
   Future<PlacedOrder?> fetchOrder(String id) async => placed[id];
 }
 
+const testUser = AppUser(id: 'u-1', email: 'mona@example.com');
+
+/// In-memory auth. `password` is the only accepted password; sign-up with
+/// [confirmEmail] behaves like Supabase with email confirmation on.
+class FakeAuthRepository implements AuthRepository {
+  FakeAuthRepository({this.user, this.confirmEmail = false});
+
+  AppUser? user;
+  final bool confirmEmail;
+  final _changes = StreamController<AppUser?>.broadcast();
+  String? lastSignUpName;
+
+  void _set(AppUser? user) {
+    this.user = user;
+    _changes.add(user);
+  }
+
+  @override
+  AppUser? get currentUser => user;
+
+  @override
+  Stream<AppUser?> watchUser() async* {
+    yield user;
+    yield* _changes.stream;
+  }
+
+  @override
+  Future<void> signIn({required String email, required String password}) async {
+    if (password != 'password') throw const AuthFailureException(AuthFailure.invalidCredentials);
+    _set(AppUser(id: 'u-1', email: email));
+  }
+
+  @override
+  Future<SignUpResult> signUp({
+    required String email,
+    required String password,
+    required String fullName,
+    String? phone,
+  }) async {
+    lastSignUpName = fullName;
+    if (confirmEmail) return SignUpResult.confirmationSent;
+    _set(AppUser(id: 'u-1', email: email));
+    return SignUpResult.signedIn;
+  }
+
+  @override
+  Future<void> resendConfirmation(String email) async {}
+
+  @override
+  Future<void> signOut() async => _set(null);
+}
+
+class FakeProfileRepository implements ProfileRepository {
+  Profile? stored;
+
+  @override
+  Future<Profile?> fetchProfile(String userId) async =>
+      stored ?? Profile(id: userId, fullName: 'منى', defaultAddress: 'شارع الجلاء');
+
+  @override
+  Future<Profile> updateProfile(Profile profile) async => stored = profile;
+}
+
+Order sampleOrder({OrderStatus status = OrderStatus.pending}) => Order(
+      id: 'b7c1e000-0000-4000-8000-000000000002',
+      type: OrderType.delivery,
+      status: status,
+      total: 720,
+      createdAt: DateTime(2026, 12, 7, 18, 30),
+      branchId: 'b-zagazig',
+      branchNameAr: 'فرع الزقازيق',
+      branchNameEn: 'Zagazig',
+      address: 'شارع الجلاء',
+      items: const [
+        OrderItem(
+          productId: 'p-basbousa',
+          nameAr: 'بسبوسة',
+          nameEn: 'Basbousa',
+          optionNameAr: 'كيلو',
+          optionNameEn: 'One kilo',
+          quantity: 2,
+          unitPrice: 360,
+        ),
+      ],
+    );
+
+/// Orders with a controllable "realtime" status stream.
+class FakeOrdersRepository implements OrdersRepository {
+  FakeOrdersRepository([List<Order>? orders]) : orders = orders ?? [sampleOrder()];
+
+  final List<Order> orders;
+  final statuses = StreamController<Map<String, OrderStatus>>.broadcast();
+
+  /// Simulates staff changing the status in the database.
+  void push(String id, OrderStatus status) => statuses.add({id: status});
+
+  @override
+  Future<List<Order>> fetchOrders() async => orders;
+
+  @override
+  Future<Order?> fetchOrder(String id) async => orders.where((o) => o.id == id).firstOrNull;
+
+  @override
+  Stream<Map<String, OrderStatus>> watchStatuses(String userId) => statuses.stream;
+}
+
 /// Phone-sized test surface (360×800 logical pixels).
 void usePhoneSize(WidgetTester tester) {
   tester.view.physicalSize = const Size(1080, 2400);
@@ -158,7 +272,12 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
 }
 
 /// The real app wired to in-memory repositories and empty preferences.
-Future<Widget> testApp({FakeCheckoutRepository? checkout}) async {
+Future<Widget> testApp({
+  FakeCheckoutRepository? checkout,
+  FakeAuthRepository? auth,
+  FakeOrdersRepository? orders,
+  FakeProfileRepository? profile,
+}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   return ProviderScope(
@@ -169,6 +288,9 @@ Future<Widget> testApp({FakeCheckoutRepository? checkout}) async {
       offersRepositoryProvider.overrideWithValue(FakeOffersRepository()),
       branchesRepositoryProvider.overrideWithValue(FakeBranchesRepository()),
       checkoutRepositoryProvider.overrideWithValue(checkout ?? FakeCheckoutRepository()),
+      authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository(user: testUser)),
+      ordersRepositoryProvider.overrideWithValue(orders ?? FakeOrdersRepository()),
+      profileRepositoryProvider.overrideWithValue(profile ?? FakeProfileRepository()),
     ],
     child: const ElAbdApp(),
   );

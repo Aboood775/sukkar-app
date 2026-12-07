@@ -13,7 +13,7 @@ class SupabaseCheckoutRepository implements CheckoutRepository {
 
   @override
   Future<PlacedOrder> placeOrder(PlaceOrderRequest request) async {
-    await _ensureSession();
+    _ensureSession();
     try {
       final id = await _client.rpc<String>('place_order', params: {
         'p_branch_id': request.branchId,
@@ -51,15 +51,11 @@ class SupabaseCheckoutRepository implements CheckoutRepository {
     );
   }
 
-  /// Orders belong to a user. Until email sign-in exists (Phase 4) the app
-  /// uses an anonymous Supabase session, which Phase 4 can upgrade in place.
-  Future<void> _ensureSession() async {
-    if (_client.auth.currentSession != null) return;
-    try {
-      await _client.auth.signInAnonymously();
-    } on AuthException catch (e) {
-      throw CheckoutException(CheckoutFailure.session, e);
-    }
+  /// Orders belong to a signed-in (email) account; the router keeps
+  /// signed-out people away from checkout, this is the last line of defence.
+  void _ensureSession() {
+    final user = _client.auth.currentUser;
+    if (user == null || user.isAnonymous) throw const CheckoutException(CheckoutFailure.session);
   }
 
   static CheckoutFailure _mapPostgrest(PostgrestException e) => switch (e.message) {

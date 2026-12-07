@@ -80,6 +80,14 @@ class OrderPlacedScreen extends ConsumerWidget {
                     PillButton(
                       big: true,
                       expand: true,
+                      label: l10n.trackOrder,
+                      icon: Icons.local_shipping_outlined,
+                      onPressed: () => context.go(AppRoutes.order(placed.id)),
+                    ),
+                    const SizedBox(height: 10),
+                    PillButton(
+                      expand: true,
+                      variant: PillVariant.neutral,
                       label: l10n.backToHome,
                       icon: Icons.home_rounded,
                       onPressed: () => context.go(AppRoutes.home),

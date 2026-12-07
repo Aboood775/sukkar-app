@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../cart/presentation/cart_providers.dart';
+import '../../orders/presentation/orders_providers.dart';
 import '../data/supabase_checkout_repository.dart';
 import '../domain/checkout.dart';
 
@@ -69,6 +70,7 @@ class PlaceOrder extends _$PlaceOrder {
     state = result;
     if (result case AsyncData(:final value)) {
       ref.read(cartProvider.notifier).clear();
+      ref.invalidate(myOrdersProvider);
       ref.read(checkoutFormProvider.notifier).setNotes('');
       return value;
     }

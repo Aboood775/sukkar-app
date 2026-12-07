@@ -92,7 +92,7 @@ final class PlaceOrderProvider
   PlaceOrder create() => PlaceOrder();
 }
 
-String _$placeOrderHash() => r'f1839503a08f3f9e3f3bcda623079606ad2600df';
+String _$placeOrderHash() => r'91104e85cf6f559dd600f36fddc0e9d973321293';
 
 /// Sends the cart as an order. `AsyncData(null)` = idle; `AsyncData(order)` =
 /// placed (cart cleared); `AsyncError` = failed (cart kept).

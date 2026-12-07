@@ -1,223 +1,688 @@
 {
   "@@locale": "ar",
   "appTitle": "العبد",
-  "@appTitle": { "description": "App name shown in the title bar and launcher" },
+  "@appTitle": {
+    "description": "App name shown in the title bar and launcher"
+  },
   "navHome": "الرئيسية",
-  "@navHome": { "description": "Bottom nav label: home tab" },
+  "@navHome": {
+    "description": "Bottom nav label: home tab"
+  },
   "navMenu": "المنيو",
-  "@navMenu": { "description": "Bottom nav label: menu tab" },
+  "@navMenu": {
+    "description": "Bottom nav label: menu tab"
+  },
   "navAssistant": "المساعد",
-  "@navAssistant": { "description": "Bottom nav label: AI assistant tab" },
+  "@navAssistant": {
+    "description": "Bottom nav label: AI assistant tab"
+  },
   "navOrders": "طلباتي",
-  "@navOrders": { "description": "Bottom nav label: orders tab" },
+  "@navOrders": {
+    "description": "Bottom nav label: orders tab"
+  },
   "navProfile": "حسابي",
-  "@navProfile": { "description": "Bottom nav label: profile tab" },
+  "@navProfile": {
+    "description": "Bottom nav label: profile tab"
+  },
   "comingSoonTitle": "قريباً",
-  "@comingSoonTitle": { "description": "Placeholder screen title for features not built yet" },
+  "@comingSoonTitle": {
+    "description": "Placeholder screen title for features not built yet"
+  },
   "comingSoonBody": "بنجهز الجزء ده، استنى التحديث الجاي.",
-  "@comingSoonBody": { "description": "Placeholder screen body for features not built yet" },
+  "@comingSoonBody": {
+    "description": "Placeholder screen body for features not built yet"
+  },
   "language": "اللغة",
-  "@language": { "description": "Settings label for app language" },
+  "@language": {
+    "description": "Settings label for app language"
+  },
   "languageArabic": "العربية",
-  "@languageArabic": { "description": "Arabic language option" },
+  "@languageArabic": {
+    "description": "Arabic language option"
+  },
   "languageEnglish": "English",
-  "@languageEnglish": { "description": "English language option" },
+  "@languageEnglish": {
+    "description": "English language option"
+  },
   "conceptNote": "تطبيق تجريبي غير رسمي",
-  "@conceptNote": { "description": "Disclaimer: unofficial concept app" },
+  "@conceptNote": {
+    "description": "Disclaimer: unofficial concept app"
+  },
   "priceAmount": "{amount} ج.م",
   "@priceAmount": {
     "description": "Price in Egyptian pounds",
-    "placeholders": { "amount": { "type": "String" } }
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "priceFrom": "من {price}",
   "@priceFrom": {
     "description": "Starting price for products with several sizes",
-    "placeholders": { "price": { "type": "String" } }
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   },
   "homeGreeting": "أهلاً بيك 👋",
-  "@homeGreeting": { "description": "Small greeting above the home headline" },
+  "@homeGreeting": {
+    "description": "Small greeting above the home headline"
+  },
   "homeHeadline": "عايز تحلّي بإيه النهارده؟",
-  "@homeHeadline": { "description": "Home screen headline" },
+  "@homeHeadline": {
+    "description": "Home screen headline"
+  },
   "searchHint": "دوّر على كنافة، تورتة، جاتوه…",
-  "@searchHint": { "description": "Search field hint" },
+  "@searchHint": {
+    "description": "Search field hint"
+  },
   "categoriesTitle": "الأقسام",
-  "@categoriesTitle": { "description": "Section title for categories" },
+  "@categoriesTitle": {
+    "description": "Section title for categories"
+  },
   "seeAll": "شوف الكل",
-  "@seeAll": { "description": "Link to see the full list" },
+  "@seeAll": {
+    "description": "Link to see the full list"
+  },
   "featuredTitle": "الأكثر طلباً",
-  "@featuredTitle": { "description": "Section title for featured products" },
+  "@featuredTitle": {
+    "description": "Section title for featured products"
+  },
   "allCategories": "الكل",
-  "@allCategories": { "description": "Chip that shows products from all categories" },
+  "@allCategories": {
+    "description": "Chip that shows products from all categories"
+  },
   "orderNow": "اطلب دلوقتي",
-  "@orderNow": { "description": "Call to action on offer banners" },
+  "@orderNow": {
+    "description": "Call to action on offer banners"
+  },
   "offerProductsTitle": "منتجات العرض",
-  "@offerProductsTitle": { "description": "Title for the list of products in an offer" },
+  "@offerProductsTitle": {
+    "description": "Title for the list of products in an offer"
+  },
   "chooseOption": "اختار الحجم",
-  "@chooseOption": { "description": "Label above product size/weight options" },
+  "@chooseOption": {
+    "description": "Label above product size/weight options"
+  },
   "priceChangesWithOption": "السعر بيتغير حسب الاختيار",
-  "@priceChangesWithOption": { "description": "Hint next to the options label" },
+  "@priceChangesWithOption": {
+    "description": "Hint next to the options label"
+  },
   "quantity": "الكمية",
-  "@quantity": { "description": "Quantity label" },
+  "@quantity": {
+    "description": "Quantity label"
+  },
   "addToCart": "أضف للسلة",
-  "@addToCart": { "description": "Add to cart button" },
+  "@addToCart": {
+    "description": "Add to cart button"
+  },
   "addedToCartSoon": "السلة جاية في التحديث الجاي",
-  "@addedToCartSoon": { "description": "Temporary message until the cart is built" },
+  "@addedToCartSoon": {
+    "description": "Temporary message until the cart is built"
+  },
   "unavailable": "مش متاح دلوقتي",
-  "@unavailable": { "description": "Product is not available" },
+  "@unavailable": {
+    "description": "Product is not available"
+  },
   "errorTitle": "حصلت مشكلة",
-  "@errorTitle": { "description": "Generic error title" },
+  "@errorTitle": {
+    "description": "Generic error title"
+  },
   "errorNetwork": "اتأكد من الإنترنت وجرّب تاني.",
-  "@errorNetwork": { "description": "Network error message" },
+  "@errorNetwork": {
+    "description": "Network error message"
+  },
   "errorGeneric": "حاجة غلط حصلت، جرّب تاني بعد شوية.",
-  "@errorGeneric": { "description": "Generic error message" },
+  "@errorGeneric": {
+    "description": "Generic error message"
+  },
   "retry": "جرّب تاني",
-  "@retry": { "description": "Retry button" },
+  "@retry": {
+    "description": "Retry button"
+  },
   "emptyProductsTitle": "مفيش منتجات",
-  "@emptyProductsTitle": { "description": "Empty state title for product lists" },
+  "@emptyProductsTitle": {
+    "description": "Empty state title for product lists"
+  },
   "emptyProductsBody": "مالقيناش حاجة هنا، جرّب قسم تاني.",
-  "@emptyProductsBody": { "description": "Empty state body for product lists" },
+  "@emptyProductsBody": {
+    "description": "Empty state body for product lists"
+  },
   "emptySearchTitle": "مالقيناش «{query}»",
   "@emptySearchTitle": {
     "description": "Empty state title for a search with no results",
-    "placeholders": { "query": { "type": "String" } }
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
   },
   "emptySearchBody": "جرّب كلمة تانية، أو دوّر بالإنجليزي.",
-  "@emptySearchBody": { "description": "Empty state body for a search with no results" },
+  "@emptySearchBody": {
+    "description": "Empty state body for a search with no results"
+  },
   "productNotFound": "المنتج ده مش موجود",
-  "@productNotFound": { "description": "Shown when a product id does not exist" },
+  "@productNotFound": {
+    "description": "Shown when a product id does not exist"
+  },
   "backToMenu": "رجوع للمنيو",
-  "@backToMenu": { "description": "Button back to the menu" },
+  "@backToMenu": {
+    "description": "Button back to the menu"
+  },
   "greetingMorning": "صباح الفل",
-  "@greetingMorning": { "description": "Home greeting before noon" },
+  "@greetingMorning": {
+    "description": "Home greeting before noon"
+  },
   "greetingEvening": "مساء الفل",
-  "@greetingEvening": { "description": "Home greeting after noon" },
+  "@greetingEvening": {
+    "description": "Home greeting after noon"
+  },
   "deliveryChipTitle": "اختار عنوان التوصيل",
-  "@deliveryChipTitle": { "description": "Header chip title until the user sets an address" },
+  "@deliveryChipTitle": {
+    "description": "Header chip title until the user sets an address"
+  },
   "deliveryAvailable": "التوصيل متاح",
-  "@deliveryAvailable": { "description": "Status under the delivery chip" },
+  "@deliveryAvailable": {
+    "description": "Status under the delivery chip"
+  },
   "notifications": "الإشعارات",
-  "@notifications": { "description": "Notifications button tooltip" },
+  "@notifications": {
+    "description": "Notifications button tooltip"
+  },
   "todayOffers": "عروض النهارده",
-  "@todayOffers": { "description": "Home section title for active offers" },
+  "@todayOffers": {
+    "description": "Home section title for active offers"
+  },
   "offerUntil": "لحد {date}",
   "@offerUntil": {
     "description": "Offer end date",
-    "placeholders": { "date": { "type": "String" } }
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "orderItNow": "اطلبها دلوقتي",
-  "@orderItNow": { "description": "Open an offer from its card" },
+  "@orderItNow": {
+    "description": "Open an offer from its card"
+  },
   "offerTag": "عرض",
-  "@offerTag": { "description": "Tag label on offer cards" },
+  "@offerTag": {
+    "description": "Tag label on offer cards"
+  },
   "back": "رجوع",
-  "@back": { "description": "Back button tooltip" },
+  "@back": {
+    "description": "Back button tooltip"
+  },
   "appearance": "المظهر",
-  "@appearance": { "description": "Settings label for light/dark theme" },
+  "@appearance": {
+    "description": "Settings label for light/dark theme"
+  },
   "themeSystem": "زي الموبايل",
-  "@themeSystem": { "description": "Follow the phone's light/dark setting" },
+  "@themeSystem": {
+    "description": "Follow the phone's light/dark setting"
+  },
   "themeLight": "فاتح",
-  "@themeLight": { "description": "Light theme option" },
+  "@themeLight": {
+    "description": "Light theme option"
+  },
   "themeDark": "غامق",
-  "@themeDark": { "description": "Dark theme option" },
+  "@themeDark": {
+    "description": "Dark theme option"
+  },
   "cart": "السلة",
-  "@cart": { "description": "Cart screen title and button tooltip" },
+  "@cart": {
+    "description": "Cart screen title and button tooltip"
+  },
   "cartItemsCount": "{count, plural, =1{منتج واحد} =2{منتجين} few{{count} منتجات} other{{count} منتج}}",
   "@cartItemsCount": {
     "description": "Number of items in the cart",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "viewCart": "عرض السلة",
-  "@viewCart": { "description": "Floating cart bar action" },
+  "@viewCart": {
+    "description": "Floating cart bar action"
+  },
   "addedToCart": "اتضاف للسلة",
-  "@addedToCart": { "description": "Snackbar after adding to cart" },
+  "@addedToCart": {
+    "description": "Snackbar after adding to cart"
+  },
   "emptyCartTitle": "السلة فاضية",
-  "@emptyCartTitle": { "description": "Empty cart title" },
+  "@emptyCartTitle": {
+    "description": "Empty cart title"
+  },
   "emptyCartBody": "ضيف حاجة حلوة من المنيو.",
-  "@emptyCartBody": { "description": "Empty cart body" },
+  "@emptyCartBody": {
+    "description": "Empty cart body"
+  },
   "goToMenu": "روح للمنيو",
-  "@goToMenu": { "description": "Button to open the menu" },
+  "@goToMenu": {
+    "description": "Button to open the menu"
+  },
   "clearCart": "فضّي السلة",
-  "@clearCart": { "description": "Remove everything from the cart" },
+  "@clearCart": {
+    "description": "Remove everything from the cart"
+  },
   "remove": "شيل",
-  "@remove": { "description": "Remove one cart line" },
+  "@remove": {
+    "description": "Remove one cart line"
+  },
   "subtotal": "المجموع",
-  "@subtotal": { "description": "Cart subtotal label" },
+  "@subtotal": {
+    "description": "Cart subtotal label"
+  },
   "deliveryFee": "التوصيل",
-  "@deliveryFee": { "description": "Delivery fee label" },
+  "@deliveryFee": {
+    "description": "Delivery fee label"
+  },
   "deliveryFeeLater": "بيتحدد في الخطوة الجاية",
-  "@deliveryFeeLater": { "description": "Delivery fee shown on the cart before checkout" },
+  "@deliveryFeeLater": {
+    "description": "Delivery fee shown on the cart before checkout"
+  },
   "free": "مجاناً",
-  "@free": { "description": "Free delivery" },
+  "@free": {
+    "description": "Free delivery"
+  },
   "total": "الإجمالي",
-  "@total": { "description": "Order total label" },
+  "@total": {
+    "description": "Order total label"
+  },
   "continueToCheckout": "كمّل الطلب",
-  "@continueToCheckout": { "description": "Cart button to go to checkout" },
+  "@continueToCheckout": {
+    "description": "Cart button to go to checkout"
+  },
   "checkout": "إتمام الطلب",
-  "@checkout": { "description": "Checkout screen title" },
+  "@checkout": {
+    "description": "Checkout screen title"
+  },
   "orderTypeDelivery": "توصيل",
-  "@orderTypeDelivery": { "description": "Delivery order type" },
+  "@orderTypeDelivery": {
+    "description": "Delivery order type"
+  },
   "orderTypePickup": "استلام من الفرع",
-  "@orderTypePickup": { "description": "Pickup order type" },
+  "@orderTypePickup": {
+    "description": "Pickup order type"
+  },
   "branch": "الفرع",
-  "@branch": { "description": "Branch section label" },
+  "@branch": {
+    "description": "Branch section label"
+  },
   "chooseBranch": "اختار الفرع",
-  "@chooseBranch": { "description": "Branch picker title / placeholder" },
+  "@chooseBranch": {
+    "description": "Branch picker title / placeholder"
+  },
   "deliveryAddress": "عنوان التوصيل",
-  "@deliveryAddress": { "description": "Delivery address label" },
+  "@deliveryAddress": {
+    "description": "Delivery address label"
+  },
   "addressHint": "الشارع، العمارة، الدور، الشقة",
-  "@addressHint": { "description": "Delivery address hint" },
+  "@addressHint": {
+    "description": "Delivery address hint"
+  },
   "addressRequired": "اكتب عنوان التوصيل",
-  "@addressRequired": { "description": "Validation: address missing" },
+  "@addressRequired": {
+    "description": "Validation: address missing"
+  },
   "branchRequired": "اختار الفرع",
-  "@branchRequired": { "description": "Validation: branch missing" },
+  "@branchRequired": {
+    "description": "Validation: branch missing"
+  },
   "notes": "ملاحظات (اختياري)",
-  "@notes": { "description": "Order notes label" },
+  "@notes": {
+    "description": "Order notes label"
+  },
   "notesHint": "مثلاً الاسم اللي يتكتب على التورتة",
-  "@notesHint": { "description": "Order notes hint" },
+  "@notesHint": {
+    "description": "Order notes hint"
+  },
   "payment": "الدفع",
-  "@payment": { "description": "Payment section label" },
+  "@payment": {
+    "description": "Payment section label"
+  },
   "cashOnDelivery": "كاش عند الاستلام",
-  "@cashOnDelivery": { "description": "Cash payment for delivery" },
+  "@cashOnDelivery": {
+    "description": "Cash payment for delivery"
+  },
   "cashAtPickup": "كاش في الفرع",
-  "@cashAtPickup": { "description": "Cash payment for pickup" },
+  "@cashAtPickup": {
+    "description": "Cash payment for pickup"
+  },
   "reviewOrder": "راجع الطلب",
-  "@reviewOrder": { "description": "Checkout button that opens the confirmation sheet" },
+  "@reviewOrder": {
+    "description": "Checkout button that opens the confirmation sheet"
+  },
   "confirmYourOrder": "أكّد طلبك",
-  "@confirmYourOrder": { "description": "Confirmation sheet tag" },
+  "@confirmYourOrder": {
+    "description": "Confirmation sheet tag"
+  },
   "orderSummaryTitle": "{count} لـ {address}",
   "@orderSummaryTitle": {
     "description": "Confirmation sheet title for delivery",
-    "placeholders": { "count": { "type": "String" }, "address": { "type": "String" } }
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
   },
   "orderSummaryPickupTitle": "{count} هتستلمهم من {branch}",
   "@orderSummaryPickupTitle": {
     "description": "Confirmation sheet title for pickup",
-    "placeholders": { "count": { "type": "String" }, "branch": { "type": "String" } }
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "branch": {
+        "type": "String"
+      }
+    }
   },
   "orderDetails": "تفاصيل الطلب",
-  "@orderDetails": { "description": "Order details box label" },
+  "@orderDetails": {
+    "description": "Order details box label"
+  },
   "confirmOrder": "أكّد الطلب",
-  "@confirmOrder": { "description": "Place the order" },
+  "@confirmOrder": {
+    "description": "Place the order"
+  },
   "editCart": "عدّل السلة",
-  "@editCart": { "description": "Go back to the cart from the confirmation sheet" },
+  "@editCart": {
+    "description": "Go back to the cart from the confirmation sheet"
+  },
   "placingOrder": "بنبعت طلبك…",
-  "@placingOrder": { "description": "Shown while the order is being placed" },
+  "@placingOrder": {
+    "description": "Shown while the order is being placed"
+  },
   "orderPlacedTitle": "طلبك وصل!",
-  "@orderPlacedTitle": { "description": "Order success title" },
+  "@orderPlacedTitle": {
+    "description": "Order success title"
+  },
   "orderPlacedBody": "{branch} بدأ يحضّر طلبك.",
   "@orderPlacedBody": {
     "description": "Order success body",
-    "placeholders": { "branch": { "type": "String" } }
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
   },
   "orderNumber": "رقم الطلب",
-  "@orderNumber": { "description": "Order number label" },
+  "@orderNumber": {
+    "description": "Order number label"
+  },
   "backToHome": "رجوع للرئيسية",
-  "@backToHome": { "description": "Button back to home" },
+  "@backToHome": {
+    "description": "Button back to home"
+  },
   "pricesUpdatedNote": "الأسعار بتتأكد من الفرع لما تبعت الطلب.",
-  "@pricesUpdatedNote": { "description": "Note that the server prices the order" },
+  "@pricesUpdatedNote": {
+    "description": "Note that the server prices the order"
+  },
   "errorItemUnavailable": "فيه منتج في السلة مبقاش متاح. راجع السلة وجرّب تاني.",
-  "@errorItemUnavailable": { "description": "place_order: unavailable_item" },
-  "errorSignInDisabled": "مقدرناش نفتح جلسة عشان نبعت الطلب. جرّب تاني كمان شوية.",
-  "@errorSignInDisabled": { "description": "Could not start a session before placing the order" },
+  "@errorItemUnavailable": {
+    "description": "place_order: unavailable_item"
+  },
+  "errorSignInDisabled": "لازم تسجّل دخولك الأول عشان تبعت الطلب.",
+  "@errorSignInDisabled": {
+    "description": "Could not start a session before placing the order"
+  },
   "errorPlaceOrder": "مقدرناش نبعت الطلب. جرّب تاني.",
-  "@errorPlaceOrder": { "description": "Generic place order failure" }
+  "@errorPlaceOrder": {
+    "description": "Generic place order failure"
+  },
+  "signIn": "تسجيل الدخول",
+  "@signIn": {
+    "description": "Sign in tab/button"
+  },
+  "signUp": "حساب جديد",
+  "@signUp": {
+    "description": "Sign up tab"
+  },
+  "createAccount": "اعمل الحساب",
+  "@createAccount": {
+    "description": "Create account button"
+  },
+  "signOut": "تسجيل الخروج",
+  "@signOut": {
+    "description": "Sign out button"
+  },
+  "authWelcome": "أهلاً بيك في العبد",
+  "@authWelcome": {
+    "description": "Auth screen title"
+  },
+  "authSubtitle": "سجّل دخولك عشان تطلب وتتابع طلباتك لحظة بلحظة.",
+  "@authSubtitle": {
+    "description": "Auth screen subtitle"
+  },
+  "email": "الإيميل",
+  "@email": {
+    "description": "Email field"
+  },
+  "password": "الباسورد",
+  "@password": {
+    "description": "Password field"
+  },
+  "fullName": "اسمك",
+  "@fullName": {
+    "description": "Full name field"
+  },
+  "phoneOptional": "رقم الموبايل (اختياري)",
+  "@phoneOptional": {
+    "description": "Optional phone field"
+  },
+  "phone": "رقم الموبايل",
+  "@phone": {
+    "description": "Phone field"
+  },
+  "showPassword": "إظهار الباسورد",
+  "@showPassword": {
+    "description": "Show password tooltip"
+  },
+  "errorEmailInvalid": "اكتب إيميل صحيح",
+  "@errorEmailInvalid": {
+    "description": "Email validation"
+  },
+  "errorPasswordShort": "الباسورد لازم يكون 6 حروف على الأقل",
+  "@errorPasswordShort": {
+    "description": "Password validation"
+  },
+  "errorNameRequired": "اكتب اسمك",
+  "@errorNameRequired": {
+    "description": "Name validation"
+  },
+  "authErrorInvalidCredentials": "الإيميل أو الباسورد مش مظبوط.",
+  "@authErrorInvalidCredentials": {
+    "description": "Wrong email or password"
+  },
+  "authErrorEmailNotConfirmed": "لسه مأكدتش الإيميل. افتح اللينك اللي بعتناهولك.",
+  "@authErrorEmailNotConfirmed": {
+    "description": "Email not confirmed"
+  },
+  "authErrorEmailTaken": "الإيميل ده عليه حساب بالفعل. سجّل دخول بيه.",
+  "@authErrorEmailTaken": {
+    "description": "Email already registered"
+  },
+  "authErrorWeakPassword": "الباسورد ضعيف، جرّب واحد أطول.",
+  "@authErrorWeakPassword": {
+    "description": "Weak password"
+  },
+  "authErrorInvalidEmail": "الإيميل ده مش مقبول.",
+  "@authErrorInvalidEmail": {
+    "description": "Invalid email from server"
+  },
+  "authErrorRateLimited": "محاولات كتير ورا بعض. استنى شوية وجرّب تاني.",
+  "@authErrorRateLimited": {
+    "description": "Rate limited"
+  },
+  "confirmEmailTitle": "أكّد إيميلك",
+  "@confirmEmailTitle": {
+    "description": "Confirmation sent title"
+  },
+  "confirmEmailBody": "بعتنالك لينك على {email}. افتحه من الموبايل ده وهترجع للأبلكيشن متسجّل على طول.",
+  "@confirmEmailBody": {
+    "description": "Confirmation sent body",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "resendLink": "ابعت اللينك تاني",
+  "@resendLink": {
+    "description": "Resend confirmation"
+  },
+  "linkResent": "بعتنا اللينك تاني",
+  "@linkResent": {
+    "description": "Snackbar after resend"
+  },
+  "haveAccountSignIn": "أكدت؟ سجّل دخول",
+  "@haveAccountSignIn": {
+    "description": "Back to sign in after confirming"
+  },
+  "signInToContinue": "سجّل دخولك الأول",
+  "@signInToContinue": {
+    "description": "Signed-out prompt title"
+  },
+  "signInToSeeOrders": "سجّل دخولك عشان تشوف طلباتك وتتابعها لايف.",
+  "@signInToSeeOrders": {
+    "description": "Orders tab signed out"
+  },
+  "signInForProfile": "سجّل دخولك عشان تحفظ بياناتك وعنوانك وتتابع طلباتك.",
+  "@signInForProfile": {
+    "description": "Profile tab signed out"
+  },
+  "myInfo": "بياناتي",
+  "@myInfo": {
+    "description": "Profile info card title"
+  },
+  "defaultAddress": "عنوان التوصيل الأساسي",
+  "@defaultAddress": {
+    "description": "Default address field"
+  },
+  "save": "حفظ",
+  "@save": {
+    "description": "Save button"
+  },
+  "saved": "اتحفظ",
+  "@saved": {
+    "description": "Saved snackbar"
+  },
+  "settings": "الإعدادات",
+  "@settings": {
+    "description": "Settings section"
+  },
+  "signOutConfirm": "متأكد إنك عايز تخرج؟",
+  "@signOutConfirm": {
+    "description": "Sign out confirm"
+  },
+  "cancel": "إلغاء",
+  "@cancel": {
+    "description": "Cancel"
+  },
+  "noOrdersTitle": "لسه مطلبتش حاجة",
+  "@noOrdersTitle": {
+    "description": "Orders empty title"
+  },
+  "noOrdersBody": "أول طلب ليك هيظهر هنا وتقدر تتابعه لحظة بلحظة.",
+  "@noOrdersBody": {
+    "description": "Orders empty body"
+  },
+  "orderTitle": "طلب #{code}",
+  "@orderTitle": {
+    "description": "Order details title",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "trackOrder": "تابع طلبك",
+  "@trackOrder": {
+    "description": "Track order button"
+  },
+  "liveTracking": "تتبع لايف",
+  "@liveTracking": {
+    "description": "Realtime badge"
+  },
+  "statusPending": "استلمنا طلبك",
+  "@statusPending": {
+    "description": "Status pending"
+  },
+  "statusPreparing": "بيتحضّر",
+  "@statusPreparing": {
+    "description": "Status preparing"
+  },
+  "statusOnTheWay": "في الطريق",
+  "@statusOnTheWay": {
+    "description": "Status on the way"
+  },
+  "statusReady": "جاهز للاستلام",
+  "@statusReady": {
+    "description": "Status ready"
+  },
+  "statusDelivered": "وصل",
+  "@statusDelivered": {
+    "description": "Status delivered (delivery)"
+  },
+  "statusPickedUp": "اتسلّم",
+  "@statusPickedUp": {
+    "description": "Status delivered (pickup)"
+  },
+  "statusCancelled": "اتلغى",
+  "@statusCancelled": {
+    "description": "Status cancelled"
+  },
+  "statusPendingBody": "الفرع هيأكد طلبك خلال دقايق.",
+  "@statusPendingBody": {
+    "description": "Pending description"
+  },
+  "statusPreparingBody": "الحلواني بيجهّز طلبك دلوقتي.",
+  "@statusPreparingBody": {
+    "description": "Preparing description"
+  },
+  "statusOnTheWayBody": "الطيار خرج بطلبك وفي الطريق ليك.",
+  "@statusOnTheWayBody": {
+    "description": "On the way description"
+  },
+  "statusReadyBody": "طلبك مستنيك في الفرع.",
+  "@statusReadyBody": {
+    "description": "Ready description"
+  },
+  "statusDeliveredBody": "بالهنا والشفا!",
+  "@statusDeliveredBody": {
+    "description": "Delivered description"
+  },
+  "statusCancelledBody": "الطلب ده اتلغى. لو عندك سؤال كلّم الفرع.",
+  "@statusCancelledBody": {
+    "description": "Cancelled description"
+  },
+  "orderedAt": "وقت الطلب",
+  "@orderedAt": {
+    "description": "Order date label"
+  },
+  "items": "المنتجات",
+  "@items": {
+    "description": "Items section"
+  },
+  "moreItems": "+{count}",
+  "@moreItems": {
+    "description": "More items suffix",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myOrders": "طلباتي",
+  "@myOrders": {
+    "description": "My orders title"
+  }
 }

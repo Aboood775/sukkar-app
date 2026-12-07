@@ -7,12 +7,14 @@ import '../../../app/theme.dart';
 import '../../../core/errors/error_message.dart';
 import '../../../core/utils/localized.dart';
 import '../../../core/utils/price_format.dart';
+import '../../../core/widgets/form_fields.dart';
 import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/pill_button.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../branches/data/supabase_branches_repository.dart';
 import '../../branches/domain/branch.dart';
 import '../../cart/presentation/cart_providers.dart';
+import '../../profile/presentation/profile_providers.dart';
 import '../domain/checkout.dart';
 import 'checkout_providers.dart';
 
@@ -29,6 +31,21 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
 
   /// Validation messages show only after the first attempt to continue.
   bool _showErrors = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _prefillAddress();
+  }
+
+  /// Starts an empty delivery address from the profile's saved one.
+  Future<void> _prefillAddress() async {
+    if (_address.text.trim().isNotEmpty) return;
+    final saved = (await ref.read(myProfileProvider.future))?.defaultAddress?.trim() ?? '';
+    if (!mounted || saved.isEmpty || _address.text.trim().isNotEmpty) return;
+    _address.text = saved;
+    ref.read(checkoutFormProvider.notifier).setAddress(saved);
+  }
 
   @override
   void dispose() {
@@ -91,7 +108,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                   children: [
                     _OrderTypeSwitch(value: form.type, onChanged: formNotifier.setType),
 
-                    _Label(text: l10n.branch),
+                    FieldLabel(text: l10n.branch),
                     GlassCard(
                       radius: 22,
                       borderColor: missing.contains(CheckoutField.branch) ? t.error : null,
@@ -106,7 +123,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       },
                       child: Row(
                         children: [
-                          _IconSquare(icon: Icons.storefront_outlined),
+                          IconSquare(icon: Icons.storefront_outlined),
                           const SizedBox(width: 12),
                           Expanded(
                             child: selectedBranch == null
@@ -133,8 +150,8 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     ),
 
                     if (form.type == OrderType.delivery) ...[
-                      _Label(text: l10n.deliveryAddress),
-                      _GlassField(
+                      FieldLabel(text: l10n.deliveryAddress),
+                      GlassTextField(
                         controller: _address,
                         icon: Icons.home_outlined,
                         hint: l10n.addressHint,
@@ -144,20 +161,20 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       ),
                     ],
 
-                    _Label(text: l10n.notes),
-                    _GlassField(
+                    FieldLabel(text: l10n.notes),
+                    GlassTextField(
                       controller: _notes,
                       icon: Icons.edit_note_rounded,
                       hint: l10n.notesHint,
                       onChanged: formNotifier.setNotes,
                     ),
 
-                    _Label(text: l10n.payment),
+                    FieldLabel(text: l10n.payment),
                     GlassCard(
                       radius: 22,
                       child: Row(
                         children: [
-                          _IconSquare(icon: Icons.payments_outlined),
+                          IconSquare(icon: Icons.payments_outlined),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
@@ -252,96 +269,6 @@ class _OrderTypeSwitch extends StatelessWidget {
           option(OrderType.pickup, Icons.storefront_outlined, l10n.orderTypePickup),
         ],
       ),
-    );
-  }
-}
-
-class _Label extends StatelessWidget {
-  const _Label({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
-    child: Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 15)),
-  );
-}
-
-class _IconSquare extends StatelessWidget {
-  const _IconSquare({required this.icon});
-
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(color: t.brandSoft, borderRadius: BorderRadius.circular(12)),
-      child: Icon(icon, size: 20, color: t.brand),
-    );
-  }
-}
-
-class _GlassField extends StatelessWidget {
-  const _GlassField({
-    required this.controller,
-    required this.icon,
-    required this.hint,
-    required this.onChanged,
-    this.error,
-    this.maxLines = 1,
-  });
-
-  final TextEditingController controller;
-  final IconData icon;
-  final String hint;
-  final ValueChanged<String> onChanged;
-  final String? error;
-  final int maxLines;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        GlassCard(
-          radius: 22,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          borderColor: error != null ? t.error : null,
-          child: Row(
-            crossAxisAlignment: maxLines > 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: _IconSquare(icon: icon),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: TextField(
-                  controller: controller,
-                  onChanged: onChanged,
-                  minLines: 1,
-                  maxLines: maxLines,
-                  decoration: InputDecoration(
-                    hintText: hint,
-                    hintStyle: TextStyle(color: t.t3),
-                    border: InputBorder.none,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (error != null)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 8, top: 6),
-            child: Text(error!, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: t.error)),
-          ),
-      ],
     );
   }
 }

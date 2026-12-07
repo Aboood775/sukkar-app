@@ -5,6 +5,7 @@ import 'package:elabd_concept/features/cart/domain/cart_line.dart';
 import 'package:elabd_concept/features/cart/presentation/cart_providers.dart';
 import 'package:elabd_concept/features/checkout/domain/checkout.dart';
 import 'package:elabd_concept/features/checkout/presentation/checkout_providers.dart';
+import 'package:elabd_concept/features/profile/domain/profile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -98,7 +99,9 @@ void main() {
   testWidgets('add to cart → checkout → order placed', (tester) async {
     usePhoneSize(tester);
     final checkout = FakeCheckoutRepository();
-    await tester.pumpWidget(await testApp(checkout: checkout));
+    // No saved address, so the form starts empty.
+    final profile = FakeProfileRepository()..stored = const Profile(id: 'u-1');
+    await tester.pumpWidget(await testApp(checkout: checkout, profile: profile));
     await tester.pumpAndSettle();
 
     // Product: one kilo of basbousa, twice.

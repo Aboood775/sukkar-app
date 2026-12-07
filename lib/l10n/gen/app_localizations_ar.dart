@@ -323,9 +323,192 @@ class AppLocalizationsAr extends AppLocalizations {
       'فيه منتج في السلة مبقاش متاح. راجع السلة وجرّب تاني.';
 
   @override
-  String get errorSignInDisabled =>
-      'مقدرناش نفتح جلسة عشان نبعت الطلب. جرّب تاني كمان شوية.';
+  String get errorSignInDisabled => 'لازم تسجّل دخولك الأول عشان تبعت الطلب.';
 
   @override
   String get errorPlaceOrder => 'مقدرناش نبعت الطلب. جرّب تاني.';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get signUp => 'حساب جديد';
+
+  @override
+  String get createAccount => 'اعمل الحساب';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get authWelcome => 'أهلاً بيك في العبد';
+
+  @override
+  String get authSubtitle => 'سجّل دخولك عشان تطلب وتتابع طلباتك لحظة بلحظة.';
+
+  @override
+  String get email => 'الإيميل';
+
+  @override
+  String get password => 'الباسورد';
+
+  @override
+  String get fullName => 'اسمك';
+
+  @override
+  String get phoneOptional => 'رقم الموبايل (اختياري)';
+
+  @override
+  String get phone => 'رقم الموبايل';
+
+  @override
+  String get showPassword => 'إظهار الباسورد';
+
+  @override
+  String get errorEmailInvalid => 'اكتب إيميل صحيح';
+
+  @override
+  String get errorPasswordShort => 'الباسورد لازم يكون 6 حروف على الأقل';
+
+  @override
+  String get errorNameRequired => 'اكتب اسمك';
+
+  @override
+  String get authErrorInvalidCredentials => 'الإيميل أو الباسورد مش مظبوط.';
+
+  @override
+  String get authErrorEmailNotConfirmed =>
+      'لسه مأكدتش الإيميل. افتح اللينك اللي بعتناهولك.';
+
+  @override
+  String get authErrorEmailTaken =>
+      'الإيميل ده عليه حساب بالفعل. سجّل دخول بيه.';
+
+  @override
+  String get authErrorWeakPassword => 'الباسورد ضعيف، جرّب واحد أطول.';
+
+  @override
+  String get authErrorInvalidEmail => 'الإيميل ده مش مقبول.';
+
+  @override
+  String get authErrorRateLimited =>
+      'محاولات كتير ورا بعض. استنى شوية وجرّب تاني.';
+
+  @override
+  String get confirmEmailTitle => 'أكّد إيميلك';
+
+  @override
+  String confirmEmailBody(String email) {
+    return 'بعتنالك لينك على $email. افتحه من الموبايل ده وهترجع للأبلكيشن متسجّل على طول.';
+  }
+
+  @override
+  String get resendLink => 'ابعت اللينك تاني';
+
+  @override
+  String get linkResent => 'بعتنا اللينك تاني';
+
+  @override
+  String get haveAccountSignIn => 'أكدت؟ سجّل دخول';
+
+  @override
+  String get signInToContinue => 'سجّل دخولك الأول';
+
+  @override
+  String get signInToSeeOrders => 'سجّل دخولك عشان تشوف طلباتك وتتابعها لايف.';
+
+  @override
+  String get signInForProfile =>
+      'سجّل دخولك عشان تحفظ بياناتك وعنوانك وتتابع طلباتك.';
+
+  @override
+  String get myInfo => 'بياناتي';
+
+  @override
+  String get defaultAddress => 'عنوان التوصيل الأساسي';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get saved => 'اتحفظ';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get signOutConfirm => 'متأكد إنك عايز تخرج؟';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get noOrdersTitle => 'لسه مطلبتش حاجة';
+
+  @override
+  String get noOrdersBody => 'أول طلب ليك هيظهر هنا وتقدر تتابعه لحظة بلحظة.';
+
+  @override
+  String orderTitle(String code) {
+    return 'طلب #$code';
+  }
+
+  @override
+  String get trackOrder => 'تابع طلبك';
+
+  @override
+  String get liveTracking => 'تتبع لايف';
+
+  @override
+  String get statusPending => 'استلمنا طلبك';
+
+  @override
+  String get statusPreparing => 'بيتحضّر';
+
+  @override
+  String get statusOnTheWay => 'في الطريق';
+
+  @override
+  String get statusReady => 'جاهز للاستلام';
+
+  @override
+  String get statusDelivered => 'وصل';
+
+  @override
+  String get statusPickedUp => 'اتسلّم';
+
+  @override
+  String get statusCancelled => 'اتلغى';
+
+  @override
+  String get statusPendingBody => 'الفرع هيأكد طلبك خلال دقايق.';
+
+  @override
+  String get statusPreparingBody => 'الحلواني بيجهّز طلبك دلوقتي.';
+
+  @override
+  String get statusOnTheWayBody => 'الطيار خرج بطلبك وفي الطريق ليك.';
+
+  @override
+  String get statusReadyBody => 'طلبك مستنيك في الفرع.';
+
+  @override
+  String get statusDeliveredBody => 'بالهنا والشفا!';
+
+  @override
+  String get statusCancelledBody => 'الطلب ده اتلغى. لو عندك سؤال كلّم الفرع.';
+
+  @override
+  String get orderedAt => 'وقت الطلب';
+
+  @override
+  String get items => 'المنتجات';
+
+  @override
+  String moreItems(int count) {
+    return '+$count';
+  }
+
+  @override
+  String get myOrders => 'طلباتي';
 }

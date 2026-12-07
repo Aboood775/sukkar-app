@@ -19,5 +19,10 @@ abstract final class AppConfig {
     return '$imageBaseUrl$path';
   }
 
+  /// Where email confirmation links send people back into the app. Must be
+  /// listed under Auth → URL Configuration → Redirect URLs in Supabase, and
+  /// match the intent filter (Android) / URL type (iOS).
+  static const authRedirectUrl = 'elabdconcept://auth-callback';
+
   static String _withSlash(String url) => url.endsWith('/') ? url : '$url/';
 }

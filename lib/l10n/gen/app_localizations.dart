@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// Could not start a session before placing the order
   ///
   /// In ar, this message translates to:
-  /// **'مقدرناش نفتح جلسة عشان نبعت الطلب. جرّب تاني كمان شوية.'**
+  /// **'لازم تسجّل دخولك الأول عشان تبعت الطلب.'**
   String get errorSignInDisabled;
 
   /// Generic place order failure
@@ -685,6 +685,354 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مقدرناش نبعت الطلب. جرّب تاني.'**
   String get errorPlaceOrder;
+
+  /// Sign in tab/button
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get signIn;
+
+  /// Sign up tab
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب جديد'**
+  String get signUp;
+
+  /// Create account button
+  ///
+  /// In ar, this message translates to:
+  /// **'اعمل الحساب'**
+  String get createAccount;
+
+  /// Sign out button
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get signOut;
+
+  /// Auth screen title
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بيك في العبد'**
+  String get authWelcome;
+
+  /// Auth screen subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك عشان تطلب وتتابع طلباتك لحظة بلحظة.'**
+  String get authSubtitle;
+
+  /// Email field
+  ///
+  /// In ar, this message translates to:
+  /// **'الإيميل'**
+  String get email;
+
+  /// Password field
+  ///
+  /// In ar, this message translates to:
+  /// **'الباسورد'**
+  String get password;
+
+  /// Full name field
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمك'**
+  String get fullName;
+
+  /// Optional phone field
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الموبايل (اختياري)'**
+  String get phoneOptional;
+
+  /// Phone field
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الموبايل'**
+  String get phone;
+
+  /// Show password tooltip
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار الباسورد'**
+  String get showPassword;
+
+  /// Email validation
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب إيميل صحيح'**
+  String get errorEmailInvalid;
+
+  /// Password validation
+  ///
+  /// In ar, this message translates to:
+  /// **'الباسورد لازم يكون 6 حروف على الأقل'**
+  String get errorPasswordShort;
+
+  /// Name validation
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسمك'**
+  String get errorNameRequired;
+
+  /// Wrong email or password
+  ///
+  /// In ar, this message translates to:
+  /// **'الإيميل أو الباسورد مش مظبوط.'**
+  String get authErrorInvalidCredentials;
+
+  /// Email not confirmed
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مأكدتش الإيميل. افتح اللينك اللي بعتناهولك.'**
+  String get authErrorEmailNotConfirmed;
+
+  /// Email already registered
+  ///
+  /// In ar, this message translates to:
+  /// **'الإيميل ده عليه حساب بالفعل. سجّل دخول بيه.'**
+  String get authErrorEmailTaken;
+
+  /// Weak password
+  ///
+  /// In ar, this message translates to:
+  /// **'الباسورد ضعيف، جرّب واحد أطول.'**
+  String get authErrorWeakPassword;
+
+  /// Invalid email from server
+  ///
+  /// In ar, this message translates to:
+  /// **'الإيميل ده مش مقبول.'**
+  String get authErrorInvalidEmail;
+
+  /// Rate limited
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كتير ورا بعض. استنى شوية وجرّب تاني.'**
+  String get authErrorRateLimited;
+
+  /// Confirmation sent title
+  ///
+  /// In ar, this message translates to:
+  /// **'أكّد إيميلك'**
+  String get confirmEmailTitle;
+
+  /// Confirmation sent body
+  ///
+  /// In ar, this message translates to:
+  /// **'بعتنالك لينك على {email}. افتحه من الموبايل ده وهترجع للأبلكيشن متسجّل على طول.'**
+  String confirmEmailBody(String email);
+
+  /// Resend confirmation
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت اللينك تاني'**
+  String get resendLink;
+
+  /// Snackbar after resend
+  ///
+  /// In ar, this message translates to:
+  /// **'بعتنا اللينك تاني'**
+  String get linkResent;
+
+  /// Back to sign in after confirming
+  ///
+  /// In ar, this message translates to:
+  /// **'أكدت؟ سجّل دخول'**
+  String get haveAccountSignIn;
+
+  /// Signed-out prompt title
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك الأول'**
+  String get signInToContinue;
+
+  /// Orders tab signed out
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك عشان تشوف طلباتك وتتابعها لايف.'**
+  String get signInToSeeOrders;
+
+  /// Profile tab signed out
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك عشان تحفظ بياناتك وعنوانك وتتابع طلباتك.'**
+  String get signInForProfile;
+
+  /// Profile info card title
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتي'**
+  String get myInfo;
+
+  /// Default address field
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان التوصيل الأساسي'**
+  String get defaultAddress;
+
+  /// Save button
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get save;
+
+  /// Saved snackbar
+  ///
+  /// In ar, this message translates to:
+  /// **'اتحفظ'**
+  String get saved;
+
+  /// Settings section
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get settings;
+
+  /// Sign out confirm
+  ///
+  /// In ar, this message translates to:
+  /// **'متأكد إنك عايز تخرج؟'**
+  String get signOutConfirm;
+
+  /// Cancel
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancel;
+
+  /// Orders empty title
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مطلبتش حاجة'**
+  String get noOrdersTitle;
+
+  /// Orders empty body
+  ///
+  /// In ar, this message translates to:
+  /// **'أول طلب ليك هيظهر هنا وتقدر تتابعه لحظة بلحظة.'**
+  String get noOrdersBody;
+
+  /// Order details title
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب #{code}'**
+  String orderTitle(String code);
+
+  /// Track order button
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع طلبك'**
+  String get trackOrder;
+
+  /// Realtime badge
+  ///
+  /// In ar, this message translates to:
+  /// **'تتبع لايف'**
+  String get liveTracking;
+
+  /// Status pending
+  ///
+  /// In ar, this message translates to:
+  /// **'استلمنا طلبك'**
+  String get statusPending;
+
+  /// Status preparing
+  ///
+  /// In ar, this message translates to:
+  /// **'بيتحضّر'**
+  String get statusPreparing;
+
+  /// Status on the way
+  ///
+  /// In ar, this message translates to:
+  /// **'في الطريق'**
+  String get statusOnTheWay;
+
+  /// Status ready
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للاستلام'**
+  String get statusReady;
+
+  /// Status delivered (delivery)
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل'**
+  String get statusDelivered;
+
+  /// Status delivered (pickup)
+  ///
+  /// In ar, this message translates to:
+  /// **'اتسلّم'**
+  String get statusPickedUp;
+
+  /// Status cancelled
+  ///
+  /// In ar, this message translates to:
+  /// **'اتلغى'**
+  String get statusCancelled;
+
+  /// Pending description
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرع هيأكد طلبك خلال دقايق.'**
+  String get statusPendingBody;
+
+  /// Preparing description
+  ///
+  /// In ar, this message translates to:
+  /// **'الحلواني بيجهّز طلبك دلوقتي.'**
+  String get statusPreparingBody;
+
+  /// On the way description
+  ///
+  /// In ar, this message translates to:
+  /// **'الطيار خرج بطلبك وفي الطريق ليك.'**
+  String get statusOnTheWayBody;
+
+  /// Ready description
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبك مستنيك في الفرع.'**
+  String get statusReadyBody;
+
+  /// Delivered description
+  ///
+  /// In ar, this message translates to:
+  /// **'بالهنا والشفا!'**
+  String get statusDeliveredBody;
+
+  /// Cancelled description
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلب ده اتلغى. لو عندك سؤال كلّم الفرع.'**
+  String get statusCancelledBody;
+
+  /// Order date label
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت الطلب'**
+  String get orderedAt;
+
+  /// Items section
+  ///
+  /// In ar, this message translates to:
+  /// **'المنتجات'**
+  String get items;
+
+  /// More items suffix
+  ///
+  /// In ar, this message translates to:
+  /// **'+{count}'**
+  String moreItems(int count);
+
+  /// My orders title
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get myOrders;
 }
 
 class _AppLocalizationsDelegate

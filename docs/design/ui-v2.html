@@ -544,6 +544,29 @@
 
 <script>
   document.getElementById('dkrow').innerHTML = document.querySelector('.lt .row').innerHTML;
+
+  // ?showcase → a fixed-width share image: one row of light, one of dark.
+  if (new URLSearchParams(location.search).has('showcase')) {
+    const style = document.createElement('style');
+    style.textContent = `
+      body { width: 2360px; }
+      .row { flex-wrap: nowrap; justify-content: flex-start; margin-top: 36px; }
+      .board { padding: 56px 64px 64px; }
+      .board h1 { font-size: 52px; }
+      .lead { font-size: 17px; max-width: 900px; }
+    `;
+    document.head.appendChild(style);
+    const [lt, dk] = document.querySelectorAll('.board');
+    lt.querySelector('.eyebrow').textContent = 'El Abd · Concept ordering app · Light';
+    lt.querySelector('h1').textContent = 'حلويات، بلمسة واحدة.';
+    lt.querySelector('.lead').textContent = 'منيو بصور حقيقية، عروض، مساعد ذكي بيفهم مصري، وتأكيد وتتبّع للطلب لايف.';
+    dk.querySelector('.eyebrow').textContent = 'El Abd · Concept ordering app · Dark';
+    dk.querySelector('h1').textContent = 'ونفس الإحساس في الدارك.';
+    dk.querySelector('.lead').textContent = 'نفس الشاشات بالظبط، والتطبيق بيمشي مع وضع الموبايل أو تختار بنفسك.';
+    document.querySelectorAll('.cap').forEach(c => { c.textContent = c.textContent.replace(/\s*\(.*\)\s*/, ''); });
+    document.body.style.background = '#050304';
+  }
+
   fetch('catalog_images.json').then(r => r.json()).then(m => {
     document.querySelectorAll('[data-p]').forEach(el => {
       const id = m.products[el.dataset.p];

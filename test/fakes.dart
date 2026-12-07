@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:elabd_concept/app/app.dart';
+import 'package:elabd_concept/features/ai_assistant/data/supabase_assistant_repository.dart';
+import 'package:elabd_concept/features/ai_assistant/domain/assistant.dart';
+import 'package:elabd_concept/features/cart/domain/cart_line.dart';
 import 'package:elabd_concept/features/auth/data/supabase_auth_repository.dart';
 import 'package:elabd_concept/features/auth/domain/auth.dart';
 import 'package:elabd_concept/features/orders/data/supabase_orders_repository.dart';
@@ -290,6 +293,43 @@ class FakeOrdersRepository implements OrdersRepository {
   Stream<Map<String, OrderStatus>> watchStatuses(String userId) => statuses.stream;
 }
 
+/// Replies with [reply], or throws [failure] once if set.
+class FakeAssistantRepository implements AssistantRepository {
+  FakeAssistantRepository({this.failure});
+
+  AssistantFailure? failure;
+  final sent = <List<ChatTurn>>[];
+
+  @override
+  Future<AssistantReply> send({
+    required List<ChatTurn> history,
+    required List<CartLine> cart,
+    required String locale,
+    LatLng? location,
+  }) async {
+    sent.add(history);
+    if (failure case final f?) {
+      failure = null;
+      throw AssistantException(f);
+    }
+    return const AssistantReply(
+      text: 'ضفتلك نص كيلو بسبوسة.',
+      products: [AssistantProduct(id: 'p-basbousa', nameAr: 'بسبوسة', nameEn: 'Basbousa', price: 90)],
+      actions: [
+        CartAction(CartLine(
+          productId: 'p-basbousa',
+          optionId: 'o-h',
+          nameAr: 'بسبوسة',
+          nameEn: 'Basbousa',
+          optionNameAr: 'نص كيلو',
+          optionNameEn: 'Half kilo',
+          unitPrice: 180,
+        )),
+      ],
+    );
+  }
+}
+
 /// Phone-sized test surface (360×800 logical pixels).
 void usePhoneSize(WidgetTester tester) {
   tester.view.physicalSize = const Size(1080, 2400);
@@ -307,6 +347,7 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
 
 /// The real app wired to in-memory repositories and empty preferences.
 Future<Widget> testApp({
+  FakeAssistantRepository? assistant,
   FakeLocationRepository? location,
   FakeCheckoutRepository? checkout,
   FakeAuthRepository? auth,
@@ -328,6 +369,7 @@ Future<Widget> testApp({
       profileRepositoryProvider.overrideWithValue(profile ?? FakeProfileRepository()),
       locationRepositoryProvider.overrideWithValue(location ?? FakeLocationRepository()),
       mapTilesEnabledProvider.overrideWithValue(false),
+      assistantRepositoryProvider.overrideWithValue(assistant ?? FakeAssistantRepository()),
     ],
     child: const ElAbdApp(),
   );

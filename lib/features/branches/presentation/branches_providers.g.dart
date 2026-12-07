@@ -39,7 +39,7 @@ final class UserLocationProvider
   UserLocation create() => UserLocation();
 }
 
-String _$userLocationHash() => r'da3f90b9db4adab404fb984f90b185b53c9b9e8e';
+String _$userLocationHash() => r'08e30d1ed9f462a7e66116a453da09dada29a305';
 
 /// The person's location, fetched only when asked for (the map screen asks
 /// on open). `null` = not requested yet.

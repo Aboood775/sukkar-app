@@ -1129,6 +1129,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count} فروع · شوفهم على الخريطة'**
   String branchesCountLabel(int count);
+
+  /// Assistant screen title
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعد سكّر'**
+  String get assistantTitle;
+
+  /// Assistant intro
+  ///
+  /// In ar, this message translates to:
+  /// **'قولّي نفسك في إيه، وأنا أختارلك وأضيفلك في السلة.'**
+  String get assistantSubtitle;
+
+  /// Starter prompt
+  ///
+  /// In ar, this message translates to:
+  /// **'عايز تورتة عيد ميلاد شوكولاتة'**
+  String get assistantPrompt1;
+
+  /// Starter prompt
+  ///
+  /// In ar, this message translates to:
+  /// **'إيه أحلى حاجة شرقي عندكم؟'**
+  String get assistantPrompt2;
+
+  /// Starter prompt
+  ///
+  /// In ar, this message translates to:
+  /// **'معايا 300 جنيه، أجيب إيه؟'**
+  String get assistantPrompt3;
+
+  /// Starter prompt
+  ///
+  /// In ar, this message translates to:
+  /// **'فين أقرب فرع ليا؟'**
+  String get assistantPrompt4;
+
+  /// Starter prompt
+  ///
+  /// In ar, this message translates to:
+  /// **'إيه العروض النهارده؟'**
+  String get assistantPrompt5;
+
+  /// Chat input hint
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب طلبك…'**
+  String get assistantInputHint;
+
+  /// Send tooltip
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت'**
+  String get send;
+
+  /// Typing indicator label
+  ///
+  /// In ar, this message translates to:
+  /// **'بيكتب…'**
+  String get assistantTyping;
+
+  /// Cart action chip
+  ///
+  /// In ar, this message translates to:
+  /// **'اتضاف: {item}'**
+  String actionAdded(String item);
+
+  /// Undone action chip
+  ///
+  /// In ar, this message translates to:
+  /// **'اتشال: {item}'**
+  String actionUndone(String item);
+
+  /// Undo
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get undo;
+
+  /// Clear chat
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة جديدة'**
+  String get newChat;
+
+  /// Function has no LLM key
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد لسه مش متفعّل. جرّب كمان شوية.'**
+  String get assistantNotConfigured;
+
+  /// Rate limited
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد عليه ضغط دلوقتي. جرّب كمان دقيقة.'**
+  String get assistantBusy;
+
+  /// Generic assistant error
+  ///
+  /// In ar, this message translates to:
+  /// **'حصلت مشكلة ومقدرتش أرد. جرّب تاني.'**
+  String get assistantError;
+
+  /// Empty reply
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرتش ألاقي رد مناسب. جرّب تقولها بشكل تاني.'**
+  String get assistantEmptyReply;
+
+  /// Small AI note
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد ممكن يغلط، راجع السلة قبل ما تطلب.'**
+  String get assistantDisclaimer;
 }
 
 class _AppLocalizationsDelegate

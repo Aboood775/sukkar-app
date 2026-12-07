@@ -568,4 +568,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String branchesCountLabel(int count) {
     return '$count branches · see them on the map';
   }
+
+  @override
+  String get assistantTitle => 'Sukkar assistant';
+
+  @override
+  String get assistantSubtitle =>
+      'Tell me what you\'re craving and I\'ll pick it and add it to your cart.';
+
+  @override
+  String get assistantPrompt1 => 'A chocolate birthday cake';
+
+  @override
+  String get assistantPrompt2 => 'What\'s your best oriental sweet?';
+
+  @override
+  String get assistantPrompt3 => 'I have EGP 300, what should I get?';
+
+  @override
+  String get assistantPrompt4 => 'Where\'s my nearest branch?';
+
+  @override
+  String get assistantPrompt5 => 'What are today\'s offers?';
+
+  @override
+  String get assistantInputHint => 'Type your order…';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get assistantTyping => 'Typing…';
+
+  @override
+  String actionAdded(String item) {
+    return 'Added: $item';
+  }
+
+  @override
+  String actionUndone(String item) {
+    return 'Removed: $item';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get newChat => 'New chat';
+
+  @override
+  String get assistantNotConfigured =>
+      'The assistant isn\'t switched on yet. Try again later.';
+
+  @override
+  String get assistantBusy =>
+      'The assistant is busy right now. Try again in a minute.';
+
+  @override
+  String get assistantError =>
+      'Something went wrong and I couldn\'t reply. Try again.';
+
+  @override
+  String get assistantEmptyReply =>
+      'I couldn\'t find a good answer. Try saying it another way.';
+
+  @override
+  String get assistantDisclaimer =>
+      'The assistant can make mistakes; check your cart before ordering.';
 }

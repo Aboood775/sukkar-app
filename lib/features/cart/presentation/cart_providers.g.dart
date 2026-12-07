@@ -46,7 +46,7 @@ final class CartProvider extends $NotifierProvider<Cart, List<CartLine>> {
   }
 }
 
-String _$cartHash() => r'f29073a18565747560258227e9689d047c398a16';
+String _$cartHash() => r'08e8315af7b12f4c30a68d76c0914df09d7ddf34';
 
 /// The cart, persisted on the device. Adding the same product + option again
 /// increases its quantity instead of adding a second line.

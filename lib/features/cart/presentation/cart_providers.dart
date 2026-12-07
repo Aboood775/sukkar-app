@@ -44,6 +44,9 @@ class Cart extends _$Cart {
   /// Removes the line when the quantity drops to zero.
   void decrement(String key) => _update(key, (q) => q - 1);
 
+  /// Takes [quantity] off a line (used to undo an assistant add); removes it at 0.
+  void subtract(String key, int quantity) => _update(key, (q) => q - quantity);
+
   void remove(String key) => _save(state.where((l) => l.key != key).toList());
 
   void clear() => _save(const []);

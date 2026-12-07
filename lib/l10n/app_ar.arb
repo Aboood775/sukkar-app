@@ -758,5 +758,91 @@
         "type": "int"
       }
     }
+  },
+  "assistantTitle": "مساعد سكّر",
+  "@assistantTitle": {
+    "description": "Assistant screen title"
+  },
+  "assistantSubtitle": "قولّي نفسك في إيه، وأنا أختارلك وأضيفلك في السلة.",
+  "@assistantSubtitle": {
+    "description": "Assistant intro"
+  },
+  "assistantPrompt1": "عايز تورتة عيد ميلاد شوكولاتة",
+  "@assistantPrompt1": {
+    "description": "Starter prompt"
+  },
+  "assistantPrompt2": "إيه أحلى حاجة شرقي عندكم؟",
+  "@assistantPrompt2": {
+    "description": "Starter prompt"
+  },
+  "assistantPrompt3": "معايا 300 جنيه، أجيب إيه؟",
+  "@assistantPrompt3": {
+    "description": "Starter prompt"
+  },
+  "assistantPrompt4": "فين أقرب فرع ليا؟",
+  "@assistantPrompt4": {
+    "description": "Starter prompt"
+  },
+  "assistantPrompt5": "إيه العروض النهارده؟",
+  "@assistantPrompt5": {
+    "description": "Starter prompt"
+  },
+  "assistantInputHint": "اكتب طلبك…",
+  "@assistantInputHint": {
+    "description": "Chat input hint"
+  },
+  "send": "ابعت",
+  "@send": {
+    "description": "Send tooltip"
+  },
+  "assistantTyping": "بيكتب…",
+  "@assistantTyping": {
+    "description": "Typing indicator label"
+  },
+  "actionAdded": "اتضاف: {item}",
+  "@actionAdded": {
+    "description": "Cart action chip",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "actionUndone": "اتشال: {item}",
+  "@actionUndone": {
+    "description": "Undone action chip",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "تراجع",
+  "@undo": {
+    "description": "Undo"
+  },
+  "newChat": "محادثة جديدة",
+  "@newChat": {
+    "description": "Clear chat"
+  },
+  "assistantNotConfigured": "المساعد لسه مش متفعّل. جرّب كمان شوية.",
+  "@assistantNotConfigured": {
+    "description": "Function has no LLM key"
+  },
+  "assistantBusy": "المساعد عليه ضغط دلوقتي. جرّب كمان دقيقة.",
+  "@assistantBusy": {
+    "description": "Rate limited"
+  },
+  "assistantError": "حصلت مشكلة ومقدرتش أرد. جرّب تاني.",
+  "@assistantError": {
+    "description": "Generic assistant error"
+  },
+  "assistantEmptyReply": "مقدرتش ألاقي رد مناسب. جرّب تقولها بشكل تاني.",
+  "@assistantEmptyReply": {
+    "description": "Empty reply"
+  },
+  "assistantDisclaimer": "المساعد ممكن يغلط، راجع السلة قبل ما تطلب.",
+  "@assistantDisclaimer": {
+    "description": "Small AI note"
   }
 }

@@ -562,4 +562,68 @@ class AppLocalizationsAr extends AppLocalizations {
   String branchesCountLabel(int count) {
     return '$count فروع · شوفهم على الخريطة';
   }
+
+  @override
+  String get assistantTitle => 'مساعد سكّر';
+
+  @override
+  String get assistantSubtitle =>
+      'قولّي نفسك في إيه، وأنا أختارلك وأضيفلك في السلة.';
+
+  @override
+  String get assistantPrompt1 => 'عايز تورتة عيد ميلاد شوكولاتة';
+
+  @override
+  String get assistantPrompt2 => 'إيه أحلى حاجة شرقي عندكم؟';
+
+  @override
+  String get assistantPrompt3 => 'معايا 300 جنيه، أجيب إيه؟';
+
+  @override
+  String get assistantPrompt4 => 'فين أقرب فرع ليا؟';
+
+  @override
+  String get assistantPrompt5 => 'إيه العروض النهارده؟';
+
+  @override
+  String get assistantInputHint => 'اكتب طلبك…';
+
+  @override
+  String get send => 'ابعت';
+
+  @override
+  String get assistantTyping => 'بيكتب…';
+
+  @override
+  String actionAdded(String item) {
+    return 'اتضاف: $item';
+  }
+
+  @override
+  String actionUndone(String item) {
+    return 'اتشال: $item';
+  }
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get newChat => 'محادثة جديدة';
+
+  @override
+  String get assistantNotConfigured => 'المساعد لسه مش متفعّل. جرّب كمان شوية.';
+
+  @override
+  String get assistantBusy => 'المساعد عليه ضغط دلوقتي. جرّب كمان دقيقة.';
+
+  @override
+  String get assistantError => 'حصلت مشكلة ومقدرتش أرد. جرّب تاني.';
+
+  @override
+  String get assistantEmptyReply =>
+      'مقدرتش ألاقي رد مناسب. جرّب تقولها بشكل تاني.';
+
+  @override
+  String get assistantDisclaimer =>
+      'المساعد ممكن يغلط، راجع السلة قبل ما تطلب.';
 }

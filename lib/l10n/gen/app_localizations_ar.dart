@@ -175,4 +175,157 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeDark => 'غامق';
+
+  @override
+  String get cart => 'السلة';
+
+  @override
+  String cartItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منتج',
+      few: '$count منتجات',
+      two: 'منتجين',
+      one: 'منتج واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get viewCart => 'عرض السلة';
+
+  @override
+  String get addedToCart => 'اتضاف للسلة';
+
+  @override
+  String get emptyCartTitle => 'السلة فاضية';
+
+  @override
+  String get emptyCartBody => 'ضيف حاجة حلوة من المنيو.';
+
+  @override
+  String get goToMenu => 'روح للمنيو';
+
+  @override
+  String get clearCart => 'فضّي السلة';
+
+  @override
+  String get remove => 'شيل';
+
+  @override
+  String get subtotal => 'المجموع';
+
+  @override
+  String get deliveryFee => 'التوصيل';
+
+  @override
+  String get deliveryFeeLater => 'بيتحدد في الخطوة الجاية';
+
+  @override
+  String get free => 'مجاناً';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get continueToCheckout => 'كمّل الطلب';
+
+  @override
+  String get checkout => 'إتمام الطلب';
+
+  @override
+  String get orderTypeDelivery => 'توصيل';
+
+  @override
+  String get orderTypePickup => 'استلام من الفرع';
+
+  @override
+  String get branch => 'الفرع';
+
+  @override
+  String get chooseBranch => 'اختار الفرع';
+
+  @override
+  String get deliveryAddress => 'عنوان التوصيل';
+
+  @override
+  String get addressHint => 'الشارع، العمارة، الدور، الشقة';
+
+  @override
+  String get addressRequired => 'اكتب عنوان التوصيل';
+
+  @override
+  String get branchRequired => 'اختار الفرع';
+
+  @override
+  String get notes => 'ملاحظات (اختياري)';
+
+  @override
+  String get notesHint => 'مثلاً الاسم اللي يتكتب على التورتة';
+
+  @override
+  String get payment => 'الدفع';
+
+  @override
+  String get cashOnDelivery => 'كاش عند الاستلام';
+
+  @override
+  String get cashAtPickup => 'كاش في الفرع';
+
+  @override
+  String get reviewOrder => 'راجع الطلب';
+
+  @override
+  String get confirmYourOrder => 'أكّد طلبك';
+
+  @override
+  String orderSummaryTitle(String count, String address) {
+    return '$count لـ $address';
+  }
+
+  @override
+  String orderSummaryPickupTitle(String count, String branch) {
+    return '$count هتستلمهم من $branch';
+  }
+
+  @override
+  String get orderDetails => 'تفاصيل الطلب';
+
+  @override
+  String get confirmOrder => 'أكّد الطلب';
+
+  @override
+  String get editCart => 'عدّل السلة';
+
+  @override
+  String get placingOrder => 'بنبعت طلبك…';
+
+  @override
+  String get orderPlacedTitle => 'طلبك وصل!';
+
+  @override
+  String orderPlacedBody(String branch) {
+    return '$branch بدأ يحضّر طلبك.';
+  }
+
+  @override
+  String get orderNumber => 'رقم الطلب';
+
+  @override
+  String get backToHome => 'رجوع للرئيسية';
+
+  @override
+  String get pricesUpdatedNote => 'الأسعار بتتأكد من الفرع لما تبعت الطلب.';
+
+  @override
+  String get errorItemUnavailable =>
+      'فيه منتج في السلة مبقاش متاح. راجع السلة وجرّب تاني.';
+
+  @override
+  String get errorSignInDisabled =>
+      'مقدرناش نفتح جلسة عشان نبعت الطلب. جرّب تاني كمان شوية.';
+
+  @override
+  String get errorPlaceOrder => 'مقدرناش نبعت الطلب. جرّب تاني.';
 }

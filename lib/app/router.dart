@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/ai_assistant/presentation/assistant_screen.dart';
+import '../features/cart/presentation/cart_screen.dart';
+import '../features/checkout/presentation/checkout_screen.dart';
+import '../features/checkout/presentation/order_placed_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/menu/presentation/menu_screen.dart';
 import '../features/offers/presentation/offer_screen.dart';
@@ -21,8 +24,12 @@ abstract final class AppRoutes {
   static const orders = '/orders';
   static const profile = '/profile';
 
+  static const cart = '/cart';
+  static const checkout = '/checkout';
+
   static String product(String id) => '/product/$id';
   static String offer(String id) => '/offer/$id';
+  static String orderPlaced(String id) => '/order/$id/placed';
 }
 
 @Riverpod(keepAlive: true)
@@ -51,6 +58,12 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: '/offer/:id',
         builder: (context, state) => OfferScreen(offerId: state.pathParameters['id']!),
+      ),
+      GoRoute(path: AppRoutes.cart, builder: (context, state) => const CartScreen()),
+      GoRoute(path: AppRoutes.checkout, builder: (context, state) => const CheckoutScreen()),
+      GoRoute(
+        path: '/order/:id/placed',
+        builder: (context, state) => OrderPlacedScreen(orderId: state.pathParameters['id']!),
       ),
     ],
   );

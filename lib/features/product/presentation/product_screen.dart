@@ -11,6 +11,8 @@ import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/pill_button.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../cart/presentation/cart_providers.dart';
+import '../../cart/presentation/widgets/cart_widgets.dart';
 import '../../menu/domain/entities.dart';
 import '../domain/product_details.dart';
 import 'product_providers.dart';
@@ -177,17 +179,24 @@ class _ProductBody extends ConsumerWidget {
         ),
 
         // Floating round buttons over the photo
-        PositionedDirectional(
+        Positioned(
           top: 0,
-          start: 0,
+          left: 0,
+          right: 0,
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
-              child: RoundIconButton(
-                icon: Icons.arrow_back_rounded,
-                solid: true,
-                tooltip: l10n.back,
-                onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.home),
+              child: Row(
+                children: [
+                  RoundIconButton(
+                    icon: Icons.arrow_back_rounded,
+                    solid: true,
+                    tooltip: l10n.back,
+                    onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.home),
+                  ),
+                  const Spacer(),
+                  const CartButton(),
+                ],
               ),
             ),
           ),
@@ -217,8 +226,20 @@ class _ProductBody extends ConsumerWidget {
                       label: l10n.addToCart,
                       trailing: formatPrice(l10n, selection.total(product)),
                       onPressed: product.isAvailable
-                          ? () => ScaffoldMessenger.of(context)
-                              .showSnackBar(SnackBar(content: Text(l10n.addedToCartSoon)))
+                          ? () {
+                              ref.read(cartProvider.notifier).add(selection.toCartLine(product));
+                              ScaffoldMessenger.of(context)
+                                ..hideCurrentSnackBar()
+                                ..showSnackBar(
+                                  SnackBar(
+                                    content: Text(l10n.addedToCart),
+                                    action: SnackBarAction(
+                                      label: l10n.viewCart,
+                                      onPressed: () => context.push(AppRoutes.cart),
+                                    ),
+                                  ),
+                                );
+                            }
                           : null,
                     ),
                   ),

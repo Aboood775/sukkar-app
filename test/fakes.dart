@@ -1,5 +1,9 @@
 import 'package:elabd_concept/app/app.dart';
 import 'package:elabd_concept/core/storage/preferences.dart';
+import 'package:elabd_concept/features/branches/data/supabase_branches_repository.dart';
+import 'package:elabd_concept/features/branches/domain/branch.dart';
+import 'package:elabd_concept/features/checkout/data/supabase_checkout_repository.dart';
+import 'package:elabd_concept/features/checkout/domain/checkout.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:elabd_concept/features/menu/data/supabase_menu_repository.dart';
 import 'package:elabd_concept/features/menu/domain/entities.dart';
@@ -99,6 +103,45 @@ class FakeOffersRepository implements OffersRepository {
   Future<Offer?> fetchOffer(String id) async => [offer, birthday].where((o) => o.id == id).firstOrNull;
 }
 
+const zagazig = Branch(
+  id: 'b-zagazig',
+  nameAr: 'فرع الزقازيق',
+  nameEn: 'Zagazig',
+  cityAr: 'الزقازيق',
+  cityEn: 'Zagazig',
+  address: 'شارع الجلاء',
+  lat: 30.58,
+  lng: 31.50,
+);
+
+class FakeBranchesRepository implements BranchesRepository {
+  @override
+  Future<List<Branch>> fetchBranches() async => [zagazig];
+}
+
+/// Records the last request and "prices" it like the server would.
+class FakeCheckoutRepository implements CheckoutRepository {
+  PlaceOrderRequest? lastRequest;
+  final placed = <String, PlacedOrder>{};
+
+  @override
+  Future<PlacedOrder> placeOrder(PlaceOrderRequest request) async {
+    lastRequest = request;
+    final order = PlacedOrder(
+      id: 'a3f2c0de-0000-4000-8000-000000000001',
+      branchId: request.branchId,
+      type: request.type,
+      total: request.lines.fold(0, (sum, l) => sum + l.lineTotal),
+      createdAt: DateTime(2026, 12, 7),
+    );
+    placed[order.id] = order;
+    return order;
+  }
+
+  @override
+  Future<PlacedOrder?> fetchOrder(String id) async => placed[id];
+}
+
 /// Phone-sized test surface (360×800 logical pixels).
 void usePhoneSize(WidgetTester tester) {
   tester.view.physicalSize = const Size(1080, 2400);
@@ -115,7 +158,7 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
 }
 
 /// The real app wired to in-memory repositories and empty preferences.
-Future<Widget> testApp() async {
+Future<Widget> testApp({FakeCheckoutRepository? checkout}) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
   return ProviderScope(
@@ -124,6 +167,8 @@ Future<Widget> testApp() async {
       menuRepositoryProvider.overrideWithValue(FakeMenuRepository()),
       productRepositoryProvider.overrideWithValue(FakeProductRepository()),
       offersRepositoryProvider.overrideWithValue(FakeOffersRepository()),
+      branchesRepositoryProvider.overrideWithValue(FakeBranchesRepository()),
+      checkoutRepositoryProvider.overrideWithValue(checkout ?? FakeCheckoutRepository()),
     ],
     child: const ElAbdApp(),
   );

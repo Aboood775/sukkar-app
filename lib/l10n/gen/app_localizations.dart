@@ -415,6 +415,276 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'غامق'**
   String get themeDark;
+
+  /// Cart screen title and button tooltip
+  ///
+  /// In ar, this message translates to:
+  /// **'السلة'**
+  String get cart;
+
+  /// Number of items in the cart
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{منتج واحد} =2{منتجين} few{{count} منتجات} other{{count} منتج}}'**
+  String cartItemsCount(int count);
+
+  /// Floating cart bar action
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض السلة'**
+  String get viewCart;
+
+  /// Snackbar after adding to cart
+  ///
+  /// In ar, this message translates to:
+  /// **'اتضاف للسلة'**
+  String get addedToCart;
+
+  /// Empty cart title
+  ///
+  /// In ar, this message translates to:
+  /// **'السلة فاضية'**
+  String get emptyCartTitle;
+
+  /// Empty cart body
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف حاجة حلوة من المنيو.'**
+  String get emptyCartBody;
+
+  /// Button to open the menu
+  ///
+  /// In ar, this message translates to:
+  /// **'روح للمنيو'**
+  String get goToMenu;
+
+  /// Remove everything from the cart
+  ///
+  /// In ar, this message translates to:
+  /// **'فضّي السلة'**
+  String get clearCart;
+
+  /// Remove one cart line
+  ///
+  /// In ar, this message translates to:
+  /// **'شيل'**
+  String get remove;
+
+  /// Cart subtotal label
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع'**
+  String get subtotal;
+
+  /// Delivery fee label
+  ///
+  /// In ar, this message translates to:
+  /// **'التوصيل'**
+  String get deliveryFee;
+
+  /// Delivery fee shown on the cart before checkout
+  ///
+  /// In ar, this message translates to:
+  /// **'بيتحدد في الخطوة الجاية'**
+  String get deliveryFeeLater;
+
+  /// Free delivery
+  ///
+  /// In ar, this message translates to:
+  /// **'مجاناً'**
+  String get free;
+
+  /// Order total label
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي'**
+  String get total;
+
+  /// Cart button to go to checkout
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل الطلب'**
+  String get continueToCheckout;
+
+  /// Checkout screen title
+  ///
+  /// In ar, this message translates to:
+  /// **'إتمام الطلب'**
+  String get checkout;
+
+  /// Delivery order type
+  ///
+  /// In ar, this message translates to:
+  /// **'توصيل'**
+  String get orderTypeDelivery;
+
+  /// Pickup order type
+  ///
+  /// In ar, this message translates to:
+  /// **'استلام من الفرع'**
+  String get orderTypePickup;
+
+  /// Branch section label
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرع'**
+  String get branch;
+
+  /// Branch picker title / placeholder
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار الفرع'**
+  String get chooseBranch;
+
+  /// Delivery address label
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان التوصيل'**
+  String get deliveryAddress;
+
+  /// Delivery address hint
+  ///
+  /// In ar, this message translates to:
+  /// **'الشارع، العمارة، الدور، الشقة'**
+  String get addressHint;
+
+  /// Validation: address missing
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عنوان التوصيل'**
+  String get addressRequired;
+
+  /// Validation: branch missing
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار الفرع'**
+  String get branchRequired;
+
+  /// Order notes label
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات (اختياري)'**
+  String get notes;
+
+  /// Order notes hint
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً الاسم اللي يتكتب على التورتة'**
+  String get notesHint;
+
+  /// Payment section label
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفع'**
+  String get payment;
+
+  /// Cash payment for delivery
+  ///
+  /// In ar, this message translates to:
+  /// **'كاش عند الاستلام'**
+  String get cashOnDelivery;
+
+  /// Cash payment for pickup
+  ///
+  /// In ar, this message translates to:
+  /// **'كاش في الفرع'**
+  String get cashAtPickup;
+
+  /// Checkout button that opens the confirmation sheet
+  ///
+  /// In ar, this message translates to:
+  /// **'راجع الطلب'**
+  String get reviewOrder;
+
+  /// Confirmation sheet tag
+  ///
+  /// In ar, this message translates to:
+  /// **'أكّد طلبك'**
+  String get confirmYourOrder;
+
+  /// Confirmation sheet title for delivery
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} لـ {address}'**
+  String orderSummaryTitle(String count, String address);
+
+  /// Confirmation sheet title for pickup
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} هتستلمهم من {branch}'**
+  String orderSummaryPickupTitle(String count, String branch);
+
+  /// Order details box label
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الطلب'**
+  String get orderDetails;
+
+  /// Place the order
+  ///
+  /// In ar, this message translates to:
+  /// **'أكّد الطلب'**
+  String get confirmOrder;
+
+  /// Go back to the cart from the confirmation sheet
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّل السلة'**
+  String get editCart;
+
+  /// Shown while the order is being placed
+  ///
+  /// In ar, this message translates to:
+  /// **'بنبعت طلبك…'**
+  String get placingOrder;
+
+  /// Order success title
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبك وصل!'**
+  String get orderPlacedTitle;
+
+  /// Order success body
+  ///
+  /// In ar, this message translates to:
+  /// **'{branch} بدأ يحضّر طلبك.'**
+  String orderPlacedBody(String branch);
+
+  /// Order number label
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الطلب'**
+  String get orderNumber;
+
+  /// Button back to home
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع للرئيسية'**
+  String get backToHome;
+
+  /// Note that the server prices the order
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسعار بتتأكد من الفرع لما تبعت الطلب.'**
+  String get pricesUpdatedNote;
+
+  /// place_order: unavailable_item
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه منتج في السلة مبقاش متاح. راجع السلة وجرّب تاني.'**
+  String get errorItemUnavailable;
+
+  /// Could not start a session before placing the order
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نفتح جلسة عشان نبعت الطلب. جرّب تاني كمان شوية.'**
+  String get errorSignInDisabled;
+
+  /// Generic place order failure
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نبعت الطلب. جرّب تاني.'**
+  String get errorPlaceOrder;
 }
 
 class _AppLocalizationsDelegate

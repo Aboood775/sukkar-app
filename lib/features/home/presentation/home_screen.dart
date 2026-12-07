@@ -11,6 +11,7 @@ import '../../../core/widgets/pill_button.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../cart/presentation/widgets/cart_widgets.dart';
 import '../../menu/presentation/menu_providers.dart';
 import '../../menu/presentation/widgets/product_grid.dart';
 import '../../offers/presentation/offers_providers.dart';
@@ -54,7 +55,7 @@ class HomeScreen extends ConsumerWidget {
                         child: Align(alignment: AlignmentDirectional.centerStart, child: _DeliveryChip()),
                       ),
                       const SizedBox(width: 8),
-                      RoundIconButton(icon: Icons.notifications_none_rounded, tooltip: l10n.notifications, onPressed: () {}),
+                      const CartButton(),
                       const SizedBox(width: 8),
                       _AvatarButton(onTap: () => context.go(AppRoutes.profile)),
                     ],

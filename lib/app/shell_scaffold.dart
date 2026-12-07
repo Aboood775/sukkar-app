@@ -2,11 +2,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/widgets/glass.dart';
+import '../features/cart/presentation/widgets/cart_widgets.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'theme.dart';
 
-/// Space screens leave at the bottom so content clears the floating nav.
-const floatingNavClearance = 104.0;
+/// Space screens leave at the bottom so content clears the floating nav and
+/// the cart bar above it.
+const floatingNavClearance = 170.0;
 
 /// Root scaffold: tab content over the app background, with Wakel's
 /// floating pill navigation. The assistant tab is the warm "orb".
@@ -32,13 +34,20 @@ class ShellScaffold extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(bottom: 14),
-          child: Center(
-            heightFactor: 1,
-            child: _FloatingNav(
-              currentIndex: shell.currentIndex,
-              items: items,
-              onSelect: (index) => shell.goBranch(index, initialLocation: index == shell.currentIndex),
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Cart shortcut while browsing (home + menu tabs).
+              if (shell.currentIndex <= 1) const CartBar(),
+              Center(
+                heightFactor: 1,
+                child: _FloatingNav(
+                  currentIndex: shell.currentIndex,
+                  items: items,
+                  onSelect: (index) => shell.goBranch(index, initialLocation: index == shell.currentIndex),
+                ),
+              ),
+            ],
           ),
         ),
       ),

@@ -7,6 +7,7 @@ import '../../../core/utils/localized.dart';
 import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/pill_button.dart';
 import '../../../core/widgets/state_views.dart';
+import '../../cart/presentation/widgets/cart_widgets.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import 'menu_providers.dart';
 import 'widgets/product_grid.dart';
@@ -63,9 +64,13 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(l10n.navMenu, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 30)),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(l10n.navMenu, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 30)),
+                ),
+                const CartButton(),
+              ],
             ),
           ),
           Padding(

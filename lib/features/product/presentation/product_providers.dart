@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../cart/domain/cart_line.dart';
 import '../../menu/domain/entities.dart';
 import '../data/supabase_product_repository.dart';
 import '../domain/product_details.dart';
@@ -26,6 +27,18 @@ abstract class ProductSelectionState with _$ProductSelectionState {
   double unitPrice(Product product) => product.price + (option?.priceDelta ?? 0);
 
   double total(Product product) => unitPrice(product) * quantity;
+
+  CartLine toCartLine(Product product) => CartLine(
+        productId: product.id,
+        optionId: option?.id,
+        nameAr: product.nameAr,
+        nameEn: product.nameEn,
+        optionNameAr: option?.nameAr,
+        optionNameEn: option?.nameEn,
+        unitPrice: unitPrice(product),
+        imageUrl: product.imageUrl,
+        quantity: quantity,
+      );
 }
 
 /// The size/weight and quantity the user picked on the product screen.

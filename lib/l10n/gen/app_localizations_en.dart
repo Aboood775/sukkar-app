@@ -176,4 +176,156 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeDark => 'Dark';
+
+  @override
+  String get cart => 'Cart';
+
+  @override
+  String cartItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get viewCart => 'View cart';
+
+  @override
+  String get addedToCart => 'Added to cart';
+
+  @override
+  String get emptyCartTitle => 'Your cart is empty';
+
+  @override
+  String get emptyCartBody => 'Add something sweet from the menu.';
+
+  @override
+  String get goToMenu => 'Go to menu';
+
+  @override
+  String get clearCart => 'Clear cart';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get subtotal => 'Subtotal';
+
+  @override
+  String get deliveryFee => 'Delivery';
+
+  @override
+  String get deliveryFeeLater => 'Shown at checkout';
+
+  @override
+  String get free => 'Free';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get continueToCheckout => 'Continue';
+
+  @override
+  String get checkout => 'Checkout';
+
+  @override
+  String get orderTypeDelivery => 'Delivery';
+
+  @override
+  String get orderTypePickup => 'Pickup';
+
+  @override
+  String get branch => 'Branch';
+
+  @override
+  String get chooseBranch => 'Choose a branch';
+
+  @override
+  String get deliveryAddress => 'Delivery address';
+
+  @override
+  String get addressHint => 'Street, building, floor, apartment';
+
+  @override
+  String get addressRequired => 'Write the delivery address';
+
+  @override
+  String get branchRequired => 'Choose a branch';
+
+  @override
+  String get notes => 'Notes (optional)';
+
+  @override
+  String get notesHint => 'e.g. the name to write on the cake';
+
+  @override
+  String get payment => 'Payment';
+
+  @override
+  String get cashOnDelivery => 'Cash on delivery';
+
+  @override
+  String get cashAtPickup => 'Cash at pickup';
+
+  @override
+  String get reviewOrder => 'Review order';
+
+  @override
+  String get confirmYourOrder => 'Confirm your order';
+
+  @override
+  String orderSummaryTitle(String count, String address) {
+    return '$count items for delivery to $address';
+  }
+
+  @override
+  String orderSummaryPickupTitle(String count, String branch) {
+    return '$count items for pickup from $branch';
+  }
+
+  @override
+  String get orderDetails => 'Order details';
+
+  @override
+  String get confirmOrder => 'Confirm order';
+
+  @override
+  String get editCart => 'Edit cart';
+
+  @override
+  String get placingOrder => 'Placing your order…';
+
+  @override
+  String get orderPlacedTitle => 'Order placed!';
+
+  @override
+  String orderPlacedBody(String branch) {
+    return '$branch is preparing your order.';
+  }
+
+  @override
+  String get orderNumber => 'Order number';
+
+  @override
+  String get backToHome => 'Back to home';
+
+  @override
+  String get pricesUpdatedNote =>
+      'Prices are confirmed by the branch when you place the order.';
+
+  @override
+  String get errorItemUnavailable =>
+      'An item in your cart is no longer available. Review your cart and try again.';
+
+  @override
+  String get errorSignInDisabled =>
+      'We couldn\'t start a session to place the order. Try again shortly.';
+
+  @override
+  String get errorPlaceOrder => 'We couldn\'t place the order. Try again.';
 }

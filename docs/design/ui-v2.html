@@ -447,9 +447,10 @@
 <section class="board dk">
   <div class="eyebrow">El Abd · iPhone · Dark</div>
   <h1>ونفس الإحساس في الدارك.</h1>
-  <p class="lead">خلفية شبه سودا ولمعة عنابي من تحت — نفس روح وكيل في الدارك مود.</p>
+  <p class="lead">خلفية شبه سودا ولمعة عنابي من تحت — نفس روح وكيل في الدارك مود. نفس الشاشات الست بالظبط، والتطبيق بيمشي مع وضع الموبايل أو تختار بنفسك من «حسابي».</p>
 
-  <div class="row">
+  <!-- Filled from the light row by the script below, so both modes always match. -->
+  <div class="row" id="dkrow">
     <!-- Dark home -->
     <div>
       <div class="ph">
@@ -542,6 +543,7 @@
 </section>
 
 <script>
+  document.getElementById('dkrow').innerHTML = document.querySelector('.lt .row').innerHTML;
   fetch('catalog_images.json').then(r => r.json()).then(m => {
     document.querySelectorAll('[data-p]').forEach(el => {
       const id = m.products[el.dataset.p];

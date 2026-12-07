@@ -56,7 +56,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
 
   late final _appear = CurvedAnimation(parent: _controller, curve: const Interval(0, .28, curve: Curves.easeOut));
   late final _shine = CurvedAnimation(parent: _controller, curve: const Interval(.76, .98, curve: Curves.easeInOut));
-  late final _note = CurvedAnimation(parent: _controller, curve: const Interval(.6, .85, curve: Curves.easeOut));
   late final _marks = [
     for (final mark in SplashScreen.marks) CurvedAnimation(parent: _controller, curve: mark.interval),
   ];
@@ -149,21 +148,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                 child: child,
               ),
               child: logo,
-            ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 36,
-            child: SafeArea(
-              child: FadeTransition(
-                opacity: _note,
-                child: Text(
-                  l10n.conceptNote,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: const Color(0xFF9A7B4F)),
-                ),
-              ),
             ),
           ),
         ],

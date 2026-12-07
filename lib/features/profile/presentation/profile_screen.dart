@@ -20,7 +20,6 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final t = context.tokens;
     final theme = Theme.of(context);
     final locale = ref.watch(appLocaleProvider);
     final themeMode = ref.watch(appThemeModeProvider);
@@ -80,10 +79,6 @@ class ProfileScreen extends ConsumerWidget {
               onPressed: () => _confirmSignOut(context, ref),
             ),
           ],
-          const SizedBox(height: 28),
-          Center(
-            child: Text(l10n.conceptNote, style: theme.textTheme.bodySmall?.copyWith(color: t.t3)),
-          ),
         ],
       ),
     );

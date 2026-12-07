@@ -1,8 +1,7 @@
-# El Abd Concept App — CLAUDE.md
+# Sukkar (سكّر) App — CLAUDE.md
 
-> Unofficial concept / portfolio project inspired by El Abd Patisserie (حلواني العبد).
-> Not affiliated with the brand. Do NOT ship to stores under the brand name or logo.
-> Show a "Concept app – unofficial" note on the splash/about screen and in the README.
+> Ordering app for Sukkar (سكّر), an Egyptian patisserie. Brand name and logo are
+> Sukkar's own (`docs/brand/`); never use another shop's name, logo or photos.
 
 ## Product
 Flutter ordering app for an Egyptian patisserie chain, with an AI ordering assistant.

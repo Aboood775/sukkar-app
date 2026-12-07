@@ -44,9 +44,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get conceptNote => 'Concept app – unofficial';
-
-  @override
   String priceAmount(String amount) {
     return 'EGP $amount';
   }

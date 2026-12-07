@@ -164,12 +164,6 @@ abstract class AppLocalizations {
   /// **'English'**
   String get languageEnglish;
 
-  /// Disclaimer: unofficial concept app
-  ///
-  /// In ar, this message translates to:
-  /// **'تطبيق تجريبي غير رسمي'**
-  String get conceptNote;
-
   /// Price in Egyptian pounds
   ///
   /// In ar, this message translates to:

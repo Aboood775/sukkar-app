@@ -44,10 +44,6 @@
   "@languageEnglish": {
     "description": "English language option"
   },
-  "conceptNote": "تطبيق تجريبي غير رسمي",
-  "@conceptNote": {
-    "description": "Disclaimer: unofficial concept app"
-  },
   "priceAmount": "{amount} ج.م",
   "@priceAmount": {
     "description": "Price in Egyptian pounds",

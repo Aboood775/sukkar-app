@@ -1,4 +1,4 @@
-# Claude Code prompts — El Abd Concept App
+# Claude Code prompts — Sukkar (سكّر) App
 
 Put CLAUDE.md in the project root first. Run the prompts in order, one per session or after `/clear`.
 After each phase: run the app, test it, commit.
@@ -45,9 +45,9 @@ Read CLAUDE.md. Create Supabase Edge Function supabase/functions/ai-assistant (T
 Read CLAUDE.md. Add voice input to the AI assistant using speech_to_text (Arabic Egypt locale ar-EG) with a hold-to-talk mic button. Add a "Recommended for you" section on Home powered by a new edge function that uses the user's order history and the current season/occasion.
 ```
 
-## Phase 8 — Polish & portfolio
+## Phase 8 — Polish
 ```
-Read CLAUDE.md. Polish: splash screen with "Concept app – unofficial" note, about screen, animations (hero on product images, subtle transitions), empty-state illustrations, app icon placeholder. Then write a professional README.md: overview, features, screenshots section placeholders, architecture diagram (mermaid), tech stack, setup steps, AI assistant design, and the unofficial-concept disclaimer.
+Read CLAUDE.md. Polish: about screen, animations (hero on product images, subtle transitions), empty-state illustrations, app icon placeholder. Then write a professional README.md: overview, features, screenshots section placeholders, architecture diagram (mermaid), tech stack, setup steps, and AI assistant design.
 ```
 
 ---

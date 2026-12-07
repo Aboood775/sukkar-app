@@ -1,4 +1,4 @@
--- Seed data for the El Abd concept app (unofficial portfolio project).
+-- Seed data for the Sukkar (سكّر) app.
 -- Prices are illustrative EGP prices, not the brand's real menu.
 -- image_url values are paths relative to the app's IMAGE_BASE_URL
 -- (see lib/core/constants/app_config.dart), so all images can be moved by

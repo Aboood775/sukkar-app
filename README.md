@@ -1,9 +1,6 @@
-# El Abd — Concept Ordering App
+# سكّر — Sukkar
 
-> **Concept app – unofficial.** A portfolio project inspired by El Abd Patisserie (حلواني العبد).
-> Not affiliated with or endorsed by the brand, and not published to any app store.
-
-Flutter ordering app for an Egyptian patisserie, with an AI ordering assistant (Egyptian Arabic, function calling via a Supabase Edge Function).
+Flutter ordering app for Sukkar, an Egyptian patisserie, with an AI ordering assistant (Egyptian Arabic, function calling via a Supabase Edge Function).
 
 ## Status
 - [x] Phase 0 — project setup: theme, Arabic (RTL, default) + English, bottom navigation, Supabase client
@@ -14,7 +11,7 @@ Flutter ordering app for an Egyptian patisserie, with an AI ordering assistant (
 - [ ] Phase 5 — branches map
 - [ ] Phase 6 — AI assistant
 - [ ] Phase 7 — voice + recommendations
-- [ ] Phase 8 — polish & portfolio
+- [ ] Phase 8 — polish
 
 ## Run it
 1. Copy `.env.example` to `.env` and fill in your Supabase URL and publishable key.

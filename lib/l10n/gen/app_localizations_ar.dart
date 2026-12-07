@@ -43,9 +43,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get conceptNote => 'تطبيق تجريبي غير رسمي';
-
-  @override
   String priceAmount(String amount) {
     return '$amount ج.م';
   }

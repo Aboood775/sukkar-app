@@ -24,7 +24,8 @@ class OfferCard extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final until = DateFormat.MMMd(locale).format(offer.endsAt.toLocal());
+    // Western digits everywhere, matching prices (1,040 ج.م).
+    final until = (DateFormat.MMMd(locale)..useNativeDigits = false).format(offer.endsAt.toLocal());
     final subtitle = context.pickOrNull(offer.subtitleAr, offer.subtitleEn);
 
     return GlassCard(
@@ -74,6 +75,7 @@ class OfferCard extends StatelessWidget {
             children: [
               if (onLater != null) ...[
                 Expanded(
+                  flex: 4,
                   child: PillButton(label: l10n.later, variant: PillVariant.neutral, onPressed: onLater, expand: true),
                 ),
                 const SizedBox(width: 8),

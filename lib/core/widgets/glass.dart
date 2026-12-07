@@ -50,11 +50,11 @@ class GlassCard extends StatelessWidget {
             border: Border.all(color: borderColor?.withValues(alpha: .5) ?? t.bd, width: borderColor == null ? 1 : 1.2),
             gradient: glow == null
                 ? null
-                : RadialGradient(
-                    center: const Alignment(0, -1.1),
-                    radius: 1.1,
+                : LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
                     colors: [glow!, t.card],
-                    stops: const [0, .7],
+                    stops: const [0, .55],
                   ),
           ),
           child: InkWell(

@@ -12,6 +12,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["tool/serve_web.js", "8090", "docs/design"],
       "port": 8090
+    },
+    {
+      "name": "reference-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["D:/elabd_concept/tool/serve_web.js", "8091", "D:/elabd_concept/build/reference"],
+      "port": 8091
     }
   ]
 }

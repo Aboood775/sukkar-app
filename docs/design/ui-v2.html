@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Abd concept – UI v2 (Wakel style)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">
+<style>
+  /* Tokens mirror Wakel's system; blue -> burgundy, orange -> caramel gold. */
+  .lt {
+    --bg: #F4EEE7; --bg2: #FAF6F1;
+    --s1: rgba(60,20,25,.03); --s2: rgba(60,20,25,.05); --s3: rgba(60,20,25,.08);
+    --bd: rgba(60,20,25,.08); --bd2: rgba(60,20,25,.14);
+    --tx: #1B1012; --t2: rgba(27,16,18,.62); --t3: rgba(27,16,18,.42); --t4: rgba(27,16,18,.22);
+    --b: #8E1F32; --b2: #B23A4E; --b3: #E9B7BF; --bs: rgba(142,31,50,.09);
+    --ok: #16A34A; --oks: rgba(22,163,74,.1);
+    --wn: #C77A12; --wns: rgba(199,122,18,.11); --wg1: #F0A93B; --wg2: #D9851A;
+    --er: #E5484D;
+    --card: rgba(255,255,255,.8);
+    --cardS: inset 0 1px 0 #fff, 0 0 0 1px rgba(60,20,25,.07), 0 24px 50px -30px rgba(110,40,30,.3);
+    --pop: #FFFFFF; --mono: #F7F2EC;
+    --glow1: rgba(233,183,191,.55); --glow2: rgba(240,200,140,.45);
+    --nav: rgba(255,255,255,.78);
+  }
+  .dk {
+    --bg: #080506; --bg2: #0E0A0B;
+    --s1: rgba(255,255,255,.035); --s2: rgba(255,255,255,.065); --s3: rgba(255,255,255,.1);
+    --bd: rgba(255,255,255,.075); --bd2: rgba(255,255,255,.13);
+    --tx: #FBF4F1; --t2: rgba(250,238,234,.64); --t3: rgba(250,238,234,.4); --t4: rgba(250,238,234,.22);
+    --b: #C9364E; --b2: #E0607A; --b3: #F3B4C0; --bs: rgba(201,54,78,.18);
+    --ok: #3DDC84; --oks: rgba(61,220,132,.14);
+    --wn: #FFB24D; --wns: rgba(255,178,77,.14); --wg1: #FFB24D; --wg2: #F08A1C;
+    --er: #FF5F5A;
+    --card: rgba(255,255,255,.045);
+    --cardS: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(255,255,255,.07), 0 40px 80px -40px rgba(0,0,0,.9);
+    --pop: #161012; --mono: rgba(0,0,0,.35);
+    --glow1: rgba(160,30,55,.55); --glow2: rgba(120,40,20,.35);
+    --nav: rgba(30,22,24,.82);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'IBM Plex Sans Arabic', -apple-system, sans-serif; background: #EDE7E0; color: #1B1012; }
+  .ms { font-family: 'Material Symbols Rounded'; font-weight: 400; font-style: normal; font-size: 20px; line-height: 1; display: inline-block; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0, 'wght' 400, 'opsz' 24; }
+  .ms.f { font-variation-settings: 'FILL' 1, 'wght' 500, 'opsz' 24; }
+
+  .board { padding: 64px 48px 72px; position: relative; overflow: hidden; }
+  .board.lt { background: radial-gradient(60% 50% at 80% 100%, var(--glow1), transparent 70%), radial-gradient(50% 40% at 10% 0%, var(--glow2), transparent 70%), var(--bg2); }
+  .board.dk { background: radial-gradient(50% 45% at 70% 100%, var(--glow1), transparent 70%), #050304; color: var(--tx); }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--t3); text-transform: uppercase; }
+  .board h1 { font-size: 44px; font-weight: 600; letter-spacing: -.035em; color: var(--tx); margin: 8px 0 8px; }
+  .board .lead { font-size: 15px; color: var(--t2); max-width: 560px; line-height: 1.7; }
+  .note { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--b); background: var(--bs); padding: 3px 12px; border-radius: 99px; }
+  .row { display: flex; flex-wrap: wrap; gap: 40px 34px; margin-top: 44px; justify-content: center; }
+  .cap { text-align: center; font-size: 13px; color: var(--t3); margin-top: 14px; }
+
+  /* iPhone frame */
+  .ph { width: 340px; height: 720px; border-radius: 56px; background: var(--bg); position: relative; overflow: hidden; color: var(--tx);
+        box-shadow: 0 0 0 9px #0C0D11, 0 0 0 10.5px #2E3036, 0 0 0 12px #4A4D55, 0 50px 90px -30px rgba(40,15,20,.45); display: flex; flex-direction: column; }
+  .dk .ph { box-shadow: 0 0 0 9px #0C0D11, 0 0 0 10.5px #2E3036, 0 0 0 12px #4A4D55, 0 50px 100px -30px rgba(0,0,0,.9); }
+  .ph .tint { position: absolute; inset: 0 0 auto; height: 280px; pointer-events: none;
+              background: radial-gradient(80% 70% at 30% 0%, var(--glow1), transparent 70%), radial-gradient(60% 60% at 90% 10%, var(--glow2), transparent 70%); opacity: .9; }
+  .sb { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0; font-size: 15px; font-weight: 600; position: relative; z-index: 2; flex: none; direction: ltr; }
+  .sb .di { position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 110px; height: 32px; border-radius: 20px; background: #000; }
+  .sb .ic { display: flex; gap: 5px; align-items: center; }
+  .sb .ic .ms { font-size: 16px; }
+  .pc { flex: 1; padding: 0 18px; position: relative; z-index: 1; overflow: hidden; }
+  .home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 99px; background: var(--tx); opacity: .85; z-index: 9; }
+
+  /* glass */
+  .glass { background: var(--card); box-shadow: var(--cardS); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  .r22 { border-radius: 22px; } .r26 { border-radius: 26px; }
+
+  /* header */
+  .hdr { display: flex; align-items: center; gap: 8px; margin: 4px 0 14px; }
+  .chip { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 99px; }
+  .chip .sq { width: 26px; height: 26px; border-radius: 9px; background: var(--s3); display: grid; place-items: center; }
+  .chip .sq .ms { font-size: 16px; }
+  .chip b { font-size: 13px; font-weight: 600; display: block; line-height: 1.2; }
+  .chip small { font-size: 11px; color: var(--t3); display: flex; align-items: center; gap: 4px; line-height: 1.2; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--oks); display: inline-block; }
+  .sp { flex: 1; }
+  .round { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; position: relative; }
+  .round .ms { font-size: 19px; }
+  .round .rd { position: absolute; top: 8px; left: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--er); box-shadow: 0 0 0 2px var(--card); }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--b), var(--b2)); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 15px; box-shadow: 0 0 0 2px var(--pop); }
+  .greet { font-size: 32px; font-weight: 500; letter-spacing: -.04em; line-height: 1.15; margin-bottom: 14px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+  .stat { padding: 12px 6px; text-align: center; }
+  .stat b { font-size: 21px; font-weight: 600; letter-spacing: -.03em; display: block; font-variant-numeric: tabular-nums; }
+  .stat small { font-size: 12px; color: var(--t3); }
+
+  .sec { display: flex; align-items: center; gap: 8px; margin: 2px 0 10px; }
+  .sec b { font-size: 16px; font-weight: 600; }
+  .count { font-size: 12px; font-weight: 600; color: var(--b); background: var(--bs); min-width: 22px; height: 20px; border-radius: 99px; display: grid; place-items: center; padding: 0 6px; }
+  .sec .all { margin-inline-start: auto; font-size: 13px; color: var(--t3); }
+
+  /* action card (Wakel's sensitive card -> offer) */
+  .act { padding: 14px; position: relative; overflow: hidden; margin-bottom: 18px; }
+  .act.warm { background: radial-gradient(90% 60% at 50% 0%, var(--wns), transparent 70%), var(--card); }
+  .tagrow { display: flex; align-items: center; gap: 8px; }
+  .tsq { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; }
+  .tsq .ms { font-size: 17px; }
+  .tsq.w { background: var(--wns); color: var(--wn); }
+  .tsq.b { background: var(--bs); color: var(--b); }
+  .tsq.g { background: var(--oks); color: var(--ok); }
+  .tagrow .lbl { font-size: 13.5px; font-weight: 600; }
+  .tagrow .lbl.w { color: var(--wn); } .tagrow .lbl.b { color: var(--b); }
+  .tagrow .meta { margin-inline-start: auto; font-size: 12px; color: var(--t3); }
+  .act .ttl { font-size: 17px; font-weight: 500; line-height: 1.45; margin: 10px 0 12px; letter-spacing: -.01em; }
+  .act .with-img { display: flex; gap: 12px; align-items: center; margin: 10px 0 12px; }
+  .act .with-img .photo { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+  .act .with-img .ttl { margin: 0; }
+  .act .with-img small { font-size: 12.5px; color: var(--t3); display: block; margin-top: 2px; }
+  .btns { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; }
+  .btn { height: 42px; border-radius: 99px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 500; }
+  .btn .ms { font-size: 18px; }
+  .btn.neutral { background: var(--s2); box-shadow: inset 0 0 0 1px var(--bd); color: var(--tx); }
+  .btn.warm { background: linear-gradient(180deg, var(--wg1), var(--wg2)); color: #fff; box-shadow: 0 8px 20px -8px var(--wg2), inset 0 1px 0 rgba(255,255,255,.35); }
+  .btn.prim { background: linear-gradient(180deg, var(--b2), var(--b)); color: #fff; box-shadow: 0 10px 24px -10px var(--b), inset 0 1px 0 rgba(255,255,255,.3); }
+  .btn.big { height: 54px; font-size: 17px; border-radius: 99px; }
+  .btn.ghost { color: var(--er); font-size: 15px; height: 40px; }
+
+  /* running card -> live order */
+  .run { padding: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 1px color-mix(in srgb, var(--b2) 50%, transparent), 0 20px 40px -24px var(--b); margin-bottom: 14px; }
+  .run .top { display: flex; align-items: center; gap: 10px; }
+  .run .isq { width: 38px; height: 38px; border-radius: 12px; background: var(--bs); color: var(--b); display: grid; place-items: center; }
+  .run .isq .ms { font-size: 20px; }
+  .run b { font-size: 15.5px; font-weight: 600; display: block; }
+  .run small { font-size: 12.5px; color: var(--t3); }
+  .run .eta { margin-inline-start: auto; font-size: 14px; font-weight: 600; color: var(--b); font-variant-numeric: tabular-nums; }
+  .seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 12px; }
+  .seg i { height: 5px; border-radius: 99px; background: var(--s3); }
+  .seg i.on { background: linear-gradient(90deg, var(--b2), var(--b)); }
+
+  /* nav pill */
+  .nav { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 99px; background: var(--nav); box-shadow: var(--cardS); backdrop-filter: blur(20px); z-index: 8; }
+  .nav span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--t2); }
+  .nav span.on { background: var(--b); color: #fff; box-shadow: 0 8px 18px -6px var(--b); }
+  .nav span.on .ms, .nav span.orb .ms { font-variation-settings: 'FILL' 1; }
+  .nav span.orb { background: radial-gradient(circle at 35% 30%, #F6C88A, var(--wg2) 70%); color: #fff; }
+
+  /* products */
+  .chips { display: flex; gap: 6px; margin-bottom: 12px; overflow: hidden; }
+  .pill { flex: none; height: 34px; padding: 0 14px; border-radius: 99px; display: flex; align-items: center; font-size: 13.5px; font-weight: 500; color: var(--t2); background: var(--s2); box-shadow: inset 0 0 0 1px var(--bd); }
+  .pill.on { background: var(--tx); color: var(--bg); box-shadow: none; }
+  .search { height: 44px; border-radius: 99px; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--t3); font-size: 14px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pcard { padding: 6px; }
+  .pcard .photo { height: 118px; border-radius: 18px; position: relative; }
+  .pcard .meta { padding: 8px 6px 4px; }
+  .pcard b { font-size: 14.5px; font-weight: 600; display: block; letter-spacing: -.01em; }
+  .pcard .pr { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
+  .pcard .pr span { font-size: 13px; color: var(--t2); font-variant-numeric: tabular-nums; }
+  .pcard .plus { width: 30px; height: 30px; border-radius: 50%; background: var(--tx); color: var(--bg); display: grid; place-items: center; }
+  .pcard .plus .ms { font-size: 18px; }
+  .badge { position: absolute; top: 8px; right: 8px; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: rgba(255,255,255,.85); color: #1B1012; backdrop-filter: blur(8px); }
+  .photo { background-size: cover; background-position: center; background-color: var(--s3); }
+
+  /* product */
+  .hero { position: absolute; inset: 0 0 auto; height: 380px; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.28), transparent 30%, transparent 70%, var(--bg)); }
+  .float-top { position: absolute; top: 56px; left: 18px; right: 18px; display: flex; justify-content: space-between; z-index: 3; }
+  .float-top .round { background: rgba(255,255,255,.85); color: #1B1012; backdrop-filter: blur(12px); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 330px; border-radius: 30px 30px 0 0; padding: 22px 18px 0; z-index: 4; }
+  .sheet h2 { font-size: 26px; font-weight: 600; letter-spacing: -.035em; }
+  .sheet .sub { font-size: 14px; color: var(--t2); margin-top: 4px; line-height: 1.6; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .opt { border-radius: 18px; padding: 10px 6px; text-align: center; background: var(--s1); box-shadow: inset 0 0 0 1px var(--bd); }
+  .opt b { font-size: 14px; font-weight: 600; display: block; }
+  .opt span { font-size: 12px; color: var(--t3); font-variant-numeric: tabular-nums; }
+  .opt.on { background: var(--bs); box-shadow: inset 0 0 0 1.5px var(--b); }
+  .opt.on span { color: var(--b); font-weight: 600; }
+  .labelrow { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; }
+  .labelrow b { font-size: 15px; font-weight: 600; }
+  .labelrow span { font-size: 12px; color: var(--t3); }
+  .bar { position: absolute; left: 18px; right: 18px; bottom: 30px; display: flex; gap: 10px; align-items: center; z-index: 6; }
+  .qty { display: flex; align-items: center; gap: 0; height: 54px; padding: 0 4px; border-radius: 99px; flex: none; }
+  .qty span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
+  .qty b { min-width: 20px; text-align: center; font-size: 17px; font-weight: 600; }
+  .bar .btn.big { flex: 1; min-width: 0; justify-content: space-between; padding: 0 18px; white-space: nowrap; font-size: 16px; }
+  .bar .btn small { font-size: 14px; opacity: .9; font-variant-numeric: tabular-nums; }
+
+  /* chat */
+  .chat-hdr { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 10px; }
+  .run-pill { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; font-size: 13px; font-weight: 500; }
+  .wmark { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
+  .wmark i { width: 3px; border-radius: 2px; background: var(--b); transform: skewX(-20deg); }
+  .wmark i:nth-child(1) { height: 7px; } .wmark i:nth-child(2) { height: 12px; } .wmark i:nth-child(3) { height: 9px; background: var(--wn); }
+  .ubub { margin-inline-start: 46px; padding: 10px 14px; border-radius: 20px; background: var(--s3); font-size: 14.5px; line-height: 1.6; margin-bottom: 14px; }
+  .bot { font-size: 14.5px; line-height: 1.75; color: var(--tx); }
+  .bot strong { font-weight: 600; }
+  .mini-row { display: flex; gap: 8px; margin: 10px 0 8px; }
+  .mini { flex: 1; padding: 5px; }
+  .mini .photo { height: 76px; border-radius: 14px; }
+  .mini b { font-size: 13px; font-weight: 600; display: block; padding: 6px 4px 0; }
+  .mini .pr { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 2px; font-size: 12px; color: var(--t2); }
+  .mini .add { width: 26px; height: 26px; border-radius: 50%; background: var(--tx); color: var(--bg); display: grid; place-items: center; }
+  .mini .add .ms { font-size: 16px; }
+  .icons { display: flex; gap: 12px; color: var(--t3); margin: 4px 0 10px; }
+  .icons .ms { font-size: 17px; }
+  .steps-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--t2); padding: 4px 10px; border-radius: 99px; background: var(--s2); box-shadow: inset 0 0 0 1px var(--bd); }
+  .steps-pill .ms { font-size: 15px; }
+  .step-line { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--t2); margin-top: 8px; }
+  .step-line .ms { font-size: 16px; color: var(--ok); }
+  .step-line.now { color: var(--tx); font-weight: 500; }
+  .step-line.now .ms { color: var(--b); animation: spin 1.2s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .undo { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; font-weight: 500; color: var(--ok); background: var(--oks); padding: 6px 12px; border-radius: 99px; }
+  .undo u { text-decoration: none; color: var(--b); padding-inline-start: 6px; border-inline-start: 1px solid var(--bd2); }
+  .composer { position: absolute; left: 14px; right: 14px; bottom: 26px; border-radius: 26px; padding: 12px 12px 10px; z-index: 6; }
+  .composer .ph-text { font-size: 14.5px; color: var(--t3); padding: 2px 6px 12px; }
+  .composer .ctl { display: flex; align-items: center; gap: 8px; }
+  .composer .ctl .plus { width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--bd2); display: grid; place-items: center; color: var(--t2); }
+  .composer .ctl .model { margin-inline-start: auto; font-size: 13px; color: var(--t2); display: flex; align-items: center; gap: 2px; }
+  .composer .ctl .mic { color: var(--t2); }
+  .composer .ctl .send { width: 34px; height: 34px; border-radius: 50%; background: var(--tx); color: var(--bg); display: grid; place-items: center; }
+
+  /* bottom sheet (approval -> confirm order) */
+  .dim { position: absolute; inset: 0; background: rgba(20,8,10,.28); z-index: 5; }
+  .dk .dim { background: rgba(0,0,0,.55); }
+  .bs { position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 42px; background: var(--pop); padding: 10px 18px 30px; z-index: 6; box-shadow: 0 -20px 60px -10px rgba(40,10,15,.35), inset 0 1px 0 rgba(255,255,255,.07); }
+  .grab { width: 38px; height: 5px; border-radius: 99px; background: var(--t4); margin: 0 auto 14px; }
+  .bs h3 { font-size: 22px; font-weight: 600; letter-spacing: -.03em; line-height: 1.35; margin: 12px 0 12px; }
+  .details { background: var(--mono); border-radius: 18px; padding: 10px 12px; box-shadow: inset 0 0 0 1px var(--bd); font-size: 13px; }
+  .details .dh { display: flex; justify-content: space-between; color: var(--t3); font-size: 12px; margin-bottom: 6px; }
+  .details .li { display: flex; justify-content: space-between; padding: 4px 0; color: var(--t2); font-variant-numeric: tabular-nums; }
+  .details .li b { color: var(--tx); font-weight: 500; }
+  .details .tot { border-top: 1px dashed var(--bd2); margin-top: 6px; padding-top: 8px; display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; }
+  .details .tot span:last-child { color: var(--b); }
+  .details .note2 { display: flex; align-items: center; gap: 6px; color: var(--t3); font-size: 12px; margin-top: 8px; }
+  .details .note2 .ms { font-size: 15px; }
+  .bs .btn.big { width: 100%; margin-top: 14px; }
+  .bs .btn.neutral { width: 100%; margin-top: 8px; height: 46px; }
+
+  /* tracking */
+  .timeline { margin-top: 6px; }
+  .tl { display: flex; gap: 12px; position: relative; padding-bottom: 18px; }
+  .tl:not(:last-child)::before { content: ''; position: absolute; right: 13px; top: 30px; bottom: 2px; width: 2px; background: var(--s3); border-radius: 2px; }
+  .tl.done:not(:last-child)::before { background: var(--b); }
+  .tl .dt { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--s2); box-shadow: inset 0 0 0 1px var(--bd); color: var(--t3); flex: none; }
+  .tl .dt .ms { font-size: 16px; }
+  .tl.done .dt { background: var(--b); color: #fff; box-shadow: none; }
+  .tl.now .dt { background: var(--b); color: #fff; box-shadow: 0 0 0 6px var(--bs); }
+  .tl b { font-size: 14.5px; font-weight: 600; display: block; }
+  .tl small { font-size: 12.5px; color: var(--t3); }
+  .eta-big { font-size: 44px; font-weight: 500; letter-spacing: -.045em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .eta-big small { font-size: 16px; color: var(--t3); letter-spacing: 0; margin-inline-start: 4px; }
+  .map-mini { height: 130px; border-radius: 22px; margin: 14px 0 16px; position: relative; overflow: hidden;
+    background: linear-gradient(90deg, var(--s2) 2px, transparent 2px) 0 0 / 34px 34px, linear-gradient(var(--s2) 2px, transparent 2px) 0 0 / 34px 34px, var(--s1); box-shadow: inset 0 0 0 1px var(--bd); }
+  .map-mini .route { position: absolute; left: 40px; right: 60px; top: 60px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--b), var(--wn)); transform: rotate(-12deg); }
+  .map-mini .pinA, .map-mini .pinB { position: absolute; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+  .map-mini .pinA { background: var(--b); right: 46px; top: 32px; box-shadow: 0 0 0 6px var(--bs); }
+  .map-mini .pinB { background: var(--wn); left: 34px; top: 66px; }
+  .map-mini .ms { font-size: 16px; font-variation-settings: 'FILL' 1; }
+</style>
+</head>
+<body>
+
+<!-- ============================== LIGHT ============================== -->
+<section class="board lt">
+  <div class="eyebrow">El Abd · iPhone · نفس نظام Wakel</div>
+  <h1>حلويات، بنفس لغة وكيل.</h1>
+  <p class="lead">نفس الكروت الزجاجية والتحية الكبيرة والـ nav العائم وشيت الموافقة — بس بالعنابي بدل الأزرق، والكراميل الذهبي بدل البرتقاني. الصور تصوير حقيقي.</p>
+  <span class="note">تطبيق تجريبي غير رسمي</span>
+
+  <div class="row">
+
+    <!-- 1 Home -->
+    <div>
+      <div class="ph">
+        <div class="tint"></div>
+        <div class="sb"><span>9:41</span><span class="di"></span><span class="ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="pc">
+          <div class="hdr">
+            <div class="chip glass"><span class="sq"><span class="ms">location_on</span></span><span><b>مدينة نصر · البيت</b><small><span class="dot"></span>التوصيل متاح</small></span></div>
+            <span class="sp"></span>
+            <div class="round glass"><span class="ms">notifications</span><span class="rd"></span></div>
+            <div class="avatar">أ</div>
+          </div>
+          <div class="greet">مساء الفل، أحمد</div>
+          <div class="stats">
+            <div class="stat glass r22"><b>٢٥ د</b><small>التوصيل</small></div>
+            <div class="stat glass r22"><b>٣</b><small>طلبات</small></div>
+            <div class="stat glass r22"><b>٢٤٠</b><small>نقاطك</small></div>
+          </div>
+          <div class="sec"><b>عروض النهارده</b><span class="count">٢</span><span class="all">الكل</span></div>
+          <div class="act warm glass r26">
+            <div class="tagrow"><span class="tsq w"><span class="ms f">local_fire_department</span></span><span class="lbl w">عرض الشتا</span><span class="meta">لحد ٣١ يناير</span></div>
+            <div class="with-img"><div class="photo" data-p="konafa-ashta"></div><div><div class="ttl">كنافة بالقشطة نص كيلو<br>بـ ٢٢٠ بدل ٢٦٠</div></div></div>
+            <div class="btns"><div class="btn neutral">بعدين</div><div class="btn warm"><span class="ms f">bolt</span>اطلبها دلوقتي</div></div>
+          </div>
+          <div class="sec"><b>طلبك دلوقتي</b></div>
+          <div class="run glass r26">
+            <div class="top"><span class="isq"><span class="ms">delivery_dining</span></span><span><b>تورتة شوكولاتة + ٢</b><small>في الطريق ليك · فرع مدينة نصر</small></span><span class="eta">٨:١٢ م</span></div>
+            <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="nav"><span class="on"><span class="ms">home</span></span><span><span class="ms">menu_book</span></span><span class="orb"><span class="ms">auto_awesome</span></span><span><span class="ms">receipt_long</span></span><span><span class="ms">person</span></span></div>
+        <div class="home-ind"></div>
+      </div>
+      <div class="cap">الرئيسية</div>
+    </div>
+
+    <!-- 2 Menu -->
+    <div>
+      <div class="ph">
+        <div class="tint" style="opacity:.5"></div>
+        <div class="sb"><span>9:41</span><span class="di"></span><span class="ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="pc">
+          <div class="greet" style="font-size:30px;margin:4px 0 12px">المنيو</div>
+          <div class="search glass"><span class="ms">search</span>دوّر على كنافة، تورتة، جاتوه…</div>
+          <div class="chips"><span class="pill">الكل</span><span class="pill">جاتوه</span><span class="pill on">شرقي</span><span class="pill">تورت</span><span class="pill">آيس كريم</span></div>
+          <div class="grid">
+            <div class="pcard glass r22"><div class="photo" data-p="basbousa"><span class="badge">الأكثر طلباً</span></div><div class="meta"><b>بسبوسة</b><div class="pr"><span>من ٩٠ ج.م</span><span class="plus"><span class="ms">add</span></span></div></div></div>
+            <div class="pcard glass r22"><div class="photo" data-p="konafa-ashta"></div><div class="meta"><b>كنافة بالقشطة</b><div class="pr"><span>من ١١٠ ج.م</span><span class="plus"><span class="ms">add</span></span></div></div></div>
+            <div class="pcard glass r22"><div class="photo" data-p="baklava"></div><div class="meta"><b>بقلاوة</b><div class="pr"><span>من ١٥٠ ج.م</span><span class="plus"><span class="ms">add</span></span></div></div></div>
+            <div class="pcard glass r22"><div class="photo" data-p="qatayef"><span class="badge">رمضاني</span></div><div class="meta"><b>قطايف</b><div class="pr"><span>من ٩٥ ج.م</span><span class="plus"><span class="ms">add</span></span></div></div></div>
+          </div>
+        </div>
+        <div class="nav"><span><span class="ms">home</span></span><span class="on"><span class="ms">menu_book</span></span><span class="orb"><span class="ms">auto_awesome</span></span><span><span class="ms">receipt_long</span></span><span><span class="ms">person</span></span></div>
+        <div class="home-ind"></div>
+      </div>
+      <div class="cap">المنيو</div>
+    </div>
+
+    <!-- 3 Product -->
+    <div>
+      <div class="ph">
+        <div class="hero photo" data-p="konafa-ashta"></div>
+        <div class="sb" style="color:#fff"><span>9:41</span><span class="di"></span><span class="ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="float-top"><div class="round"><span class="ms">arrow_forward</span></div><div class="round"><span class="ms f" style="color:#8E1F32">favorite</span></div></div>
+        <div class="sheet glass" style="background:var(--bg)">
+          <div class="tagrow"><span class="tsq w"><span class="ms f">local_fire_department</span></span><span class="lbl w">عرض الشتا</span><span class="meta">★ ٤٫٩ · ١٫٢ ألف تقييم</span></div>
+          <h2 style="margin-top:10px">كنافة بالقشطة</h2>
+          <div class="sub">كنافة مقرمشة محشية قشطة طازة، بالسمن البلدي والشربات.</div>
+          <div class="labelrow"><b>اختار الوزن</b><span>السعر بيتغير حسب الوزن</span></div>
+          <div class="opts">
+            <div class="opt"><b>ربع</b><span>١١٠ ج.م</span></div>
+            <div class="opt on"><b>نص كيلو</b><span>٢٢٠ ج.م</span></div>
+            <div class="opt"><b>كيلو</b><span>٤٤٠ ج.م</span></div>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="qty glass"><span><span class="ms">add</span></span><b>١</b><span><span class="ms">remove</span></span></div>
+          <div class="btn prim big"><span>أضف للسلة</span><small>٢٢٠ ج.م</small></div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+      <div class="cap">تفاصيل المنتج</div>
+    </div>
+
+    <!-- 4 Assistant -->
+    <div>
+      <div class="ph">
+        <div class="sb"><span>9:41</span><span class="di"></span><span class="ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="pc">
+          <div class="chat-hdr">
+            <div class="round glass"><span class="ms">menu</span></div>
+            <div class="run-pill glass"><span class="wmark"><i></i><i></i><i></i></span>مساعد العبد</div>
+            <div class="round glass"><span class="ms">shopping_bag</span><span class="rd" style="background:var(--b)"></span></div>
+          </div>
+          <div class="ubub">عايز تورتة عيد ميلاد لـ ١٠ أفراد، بالشوكولاتة وتحت ١٢٠٠</div>
+          <div class="bot">دورت في المنيو. عندي اختيارين مقاس <strong>وسط (١٠ أفراد)</strong> في حدود ميزانيتك:</div>
+          <div class="mini-row">
+            <div class="mini glass r22"><div class="photo" data-p="chocolate-cake"></div><b>تورتة شوكولاتة</b><div class="pr"><span>١٬٠٤٠ ج.م</span><span class="add"><span class="ms">add</span></span></div></div>
+            <div class="mini glass r22"><div class="photo" data-p="black-forest-cake"></div><b>بلاك فورست</b><div class="pr"><span>١٬١٢٠ ج.م</span><span class="add"><span class="ms">add</span></span></div></div>
+          </div>
+          <div class="icons"><span class="ms">content_copy</span><span class="ms">refresh</span><span class="ms">thumb_up</span></div>
+          <div class="ubub">خلاص الشوكولاتة، وزوّد نص كيلو كنافة</div>
+          <span class="steps-pill"><span class="ms">check</span>٣ خطوات<span class="ms">chevron_left</span></span>
+          <div class="step-line"><span class="ms">check_circle</span>لقيت «تورتة شوكولاتة · وسط»</div>
+          <div class="step-line now"><span class="ms">progress_activity</span>بضيف للسلة…</div>
+          <div class="undo"><span class="ms f" style="font-size:16px">check_circle</span>اتضاف: تورتة شوكولاتة، كنافة<u>تراجع</u></div>
+        </div>
+        <div class="composer glass">
+          <div class="ph-text">اطلب أي حاجة… أو دوس على المايك</div>
+          <div class="ctl"><span class="plus"><span class="ms">add</span></span><span class="model">العبد AI<span class="ms" style="font-size:16px">expand_more</span></span><span class="ms mic">mic</span><span class="send"><span class="ms">arrow_upward</span></span></div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+      <div class="cap">المساعد الذكي</div>
+    </div>
+
+    <!-- 5 Confirm order sheet -->
+    <div>
+      <div class="ph">
+        <div class="tint"></div>
+        <div class="sb"><span>9:41</span><span class="di"></span><span class="ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="pc">
+          <div class="greet" style="font-size:30px;margin:4px 0 12px">السلة</div>
+          <div class="act glass r26" style="padding:10px;display:flex;gap:10px;align-items:center;margin-bottom:8px"><div class="photo" data-p="chocolate-cake" style="width:52px;height:52px;border-radius:14px"></div><div><b style="font-size:14.5px;font-weight:600">تورتة شوكولاتة</b><div style="font-size:12px;color:var(--t3)">وسط · ١٠ أفراد</div></div></div>
+          <div class="act glass r26" style="padding:10px;display:flex;gap:10px;align-items:center"><div class="photo" data-p="konafa-ashta" style="width:52px;height:52px;border-radius:14px"></div><div><b style="font-size:14.5px;font-weight:600">كنافة بالقشطة</b><div style="font-size:12px;color:var(--t3)">نص كيلو</div></div></div>
+        </div>
+        <div class="dim"></div>
+        <div class="bs">
+          <div class="grab"></div>
+          <div class="tagrow"><span class="tsq b"><span class="ms f">shopping_bag</span></span><span class="lbl b">أكّد طلبك</span><span class="meta">توصيل · ٢٥ د</span></div>
+          <h3>٣ منتجات لـ ١٢ ش عباس العقاد، الدور ٣</h3>
+          <div class="details">
+            <div class="dh"><span>تفاصيل الطلب</span><span>فرع مدينة نصر</span></div>
+            <div class="li"><b>تورتة شوكولاتة · وسط</b><span>١٬٠٤٠</span></div>
+            <div class="li"><b>كنافة بالقشطة · نص كيلو</b><span>٢٢٠</span></div>
+            <div class="li"><b>كرواسون زبدة × ٣</b><span>١٠٥</span></div>
+            <div class="tot"><span>الإجمالي</span><span>١٬٣٦٥ ج.م</span></div>
+            <div class="note2"><span class="ms">payments</span>الدفع كاش عند الاستلام</div>
+          </div>
+          <div class="btn prim big"><span class="ms f">check_circle</span>أكّد الطلب</div>
+          <div class="btn neutral">عدّل السلة</div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+      <div class="cap">تأكيد الطلب (شيت زي موافقة وكيل)</div>
+    </div>
+
+    <!-- 6 Tracking -->
+    <div>
+      <div class="ph">
+        <div class="tint"></div>
+        <div class="sb"><span>9:41</span><span class="di"></span><span class="ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="pc">
+          <div class="chat-hdr">
+            <div class="round glass"><span class="ms">arrow_forward</span></div>
+            <div class="run-pill glass"><span class="dot"></span>طلب #A3F2 · لايف</div>
+            <div class="round glass"><span class="ms">call</span></div>
+          </div>
+          <div style="font-size:13px;color:var(--t3);margin-top:6px">هيوصلك خلال</div>
+          <div class="eta-big">٢٥<small>دقيقة</small></div>
+          <div class="map-mini"><div class="route"></div><div class="pinA"><span class="ms">storefront</span></div><div class="pinB"><span class="ms">home</span></div></div>
+          <div class="timeline">
+            <div class="tl done"><span class="dt"><span class="ms">check</span></span><span><b>الطلب اتبعت</b><small>٧:٤٢ م</small></span></div>
+            <div class="tl done"><span class="dt"><span class="ms">check</span></span><span><b>اتحضّر في فرع مدينة نصر</b><small>٧:٥٨ م</small></span></div>
+            <div class="tl now"><span class="dt"><span class="ms">delivery_dining</span></span><span><b>في الطريق ليك</b><small>دلوقتي</small></span></div>
+            <div class="tl"><span class="dt"><span class="ms">home</span></span><span><b>اتسلّم</b><small>—</small></span></div>
+          </div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+      <div class="cap">تتبّع الطلب لايف</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================== DARK ============================== -->
+<section class="board dk">
+  <div class="eyebrow">El Abd · iPhone · Dark</div>
+  <h1>ونفس الإحساس في الدارك.</h1>
+  <p class="lead">خلفية شبه سودا ولمعة عنابي من تحت — نفس روح وكيل في الدارك مود.</p>
+
+  <div class="row">
+    <!-- Dark home -->
+    <div>
+      <div class="ph">
+        <div class="tint"></div>
+        <div class="sb"><span>9:41</span><span class="di"></span><span class="ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="pc">
+          <div class="hdr">
+            <div class="chip glass"><span class="sq"><span class="ms">location_on</span></span><span><b>مدينة نصر · البيت</b><small><span class="dot"></span>التوصيل متاح</small></span></div>
+            <span class="sp"></span>
+            <div class="round glass"><span class="ms">notifications</span><span class="rd"></span></div>
+            <div class="avatar">أ</div>
+          </div>
+          <div class="greet">مساء الفل، أحمد</div>
+          <div class="stats">
+            <div class="stat glass r22"><b>٢٥ د</b><small>التوصيل</small></div>
+            <div class="stat glass r22"><b>٣</b><small>طلبات</small></div>
+            <div class="stat glass r22"><b>٢٤٠</b><small>نقاطك</small></div>
+          </div>
+          <div class="sec"><b>عروض النهارده</b><span class="count">٢</span><span class="all">الكل</span></div>
+          <div class="act warm glass r26">
+            <div class="tagrow"><span class="tsq w"><span class="ms f">local_fire_department</span></span><span class="lbl w">عرض الشتا</span><span class="meta">لحد ٣١ يناير</span></div>
+            <div class="with-img"><div class="photo" data-p="konafa-ashta"></div><div><div class="ttl">كنافة بالقشطة نص كيلو<br>بـ ٢٢٠ بدل ٢٦٠</div></div></div>
+            <div class="btns"><div class="btn neutral">بعدين</div><div class="btn warm"><span class="ms f">bolt</span>اطلبها دلوقتي</div></div>
+          </div>
+          <div class="sec"><b>طلبك دلوقتي</b></div>
+          <div class="run glass r26">
+            <div class="top"><span class="isq"><span class="ms">delivery_dining</span></span><span><b>تورتة شوكولاتة + ٢</b><small>في الطريق ليك</small></span><span class="eta">٨:١٢ م</span></div>
+            <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="nav"><span class="on"><span class="ms">home</span></span><span><span class="ms">menu_book</span></span><span class="orb"><span class="ms">auto_awesome</span></span><span><span class="ms">receipt_long</span></span><span><span class="ms">person</span></span></div>
+        <div class="home-ind"></div>
+      </div>
+      <div class="cap">الرئيسية</div>
+    </div>
+
+    <!-- Dark assistant -->
+    <div>
+      <div class="ph">
+        <div class="sb"><span>9:41</span><span class="di"></span><span class="ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="pc">
+          <div class="chat-hdr">
+            <div class="round glass"><span class="ms">menu</span></div>
+            <div class="run-pill glass"><span class="wmark"><i></i><i></i><i></i></span>مساعد العبد</div>
+            <div class="round glass"><span class="ms">shopping_bag</span></div>
+          </div>
+          <div class="ubub">عايز حاجة شرقي للسهرة لـ ٦ أفراد</div>
+          <div class="bot">لـ ٦ أفراد أقترح <strong>كيلو بسبوسة</strong> مع <strong>نص كيلو كنافة</strong> — الاتنين من الأكثر طلباً:</div>
+          <div class="mini-row">
+            <div class="mini glass r22"><div class="photo" data-p="basbousa"></div><b>بسبوسة · كيلو</b><div class="pr"><span>٣٦٠ ج.م</span><span class="add"><span class="ms">add</span></span></div></div>
+            <div class="mini glass r22"><div class="photo" data-p="konafa-ashta"></div><b>كنافة · نص</b><div class="pr"><span>٢٢٠ ج.م</span><span class="add"><span class="ms">add</span></span></div></div>
+          </div>
+          <div class="step-line now"><span class="ms">progress_activity</span>بشوف أقرب فرع ليك…</div>
+        </div>
+        <div class="composer glass">
+          <div class="ph-text">اطلب أي حاجة… أو دوس على المايك</div>
+          <div class="ctl"><span class="plus"><span class="ms">add</span></span><span class="model">العبد AI<span class="ms" style="font-size:16px">expand_more</span></span><span class="ms mic">mic</span><span class="send"><span class="ms">arrow_upward</span></span></div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+      <div class="cap">المساعد</div>
+    </div>
+
+    <!-- Dark product -->
+    <div>
+      <div class="ph">
+        <div class="hero photo" data-p="chocolate-cake"></div>
+        <div class="sb" style="color:#fff"><span>9:41</span><span class="di"></span><span class="ic"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+        <div class="float-top"><div class="round"><span class="ms">arrow_forward</span></div><div class="round"><span class="ms">favorite</span></div></div>
+        <div class="sheet" style="background:var(--bg)">
+          <div class="tagrow"><span class="tsq b"><span class="ms f">cake</span></span><span class="lbl b">عيد ميلاد</span><span class="meta">★ ٤٫٨</span></div>
+          <h2 style="margin-top:10px">تورتة شوكولاتة</h2>
+          <div class="sub">تورتة شوكولاتة بالجاناش، وتتزين باسم صاحب العيد.</div>
+          <div class="labelrow"><b>اختار الحجم</b><span>عدد الأفراد</span></div>
+          <div class="opts">
+            <div class="opt"><b>صغيرة</b><span>٦٥٠</span></div>
+            <div class="opt on"><b>وسط</b><span>١٬٠٤٠</span></div>
+            <div class="opt"><b>كبيرة</b><span>١٬٤٩٥</span></div>
+          </div>
+        </div>
+        <div class="bar">
+          <div class="qty glass"><span><span class="ms">add</span></span><b>١</b><span><span class="ms">remove</span></span></div>
+          <div class="btn prim big"><span>أضف للسلة</span><small>١٬٠٤٠ ج.م</small></div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+      <div class="cap">تفاصيل المنتج</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  fetch('catalog_images.json').then(r => r.json()).then(m => {
+    document.querySelectorAll('[data-p]').forEach(el => {
+      const id = m.products[el.dataset.p];
+      if (id) el.style.backgroundImage = `url(https://images.unsplash.com/photo-${id}?w=700&q=75&auto=format&fit=crop)`;
+    });
+  });
+</script>
+</body>
+</html>

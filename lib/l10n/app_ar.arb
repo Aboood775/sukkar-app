@@ -672,5 +672,91 @@
   "myOrders": "طلباتي",
   "@myOrders": {
     "description": "My orders title"
+  },
+  "branchesTitle": "فروعنا",
+  "@branchesTitle": {
+    "description": "Branches map title"
+  },
+  "nearestToYou": "الأقرب ليك",
+  "@nearestToYou": {
+    "description": "Nearest branch badge"
+  },
+  "distanceKm": "{km} كم",
+  "@distanceKm": {
+    "description": "Distance",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "locateMe": "حدد مكاني",
+  "@locateMe": {
+    "description": "Locate me tooltip"
+  },
+  "callBranch": "اتصل",
+  "@callBranch": {
+    "description": "Call branch"
+  },
+  "directions": "الاتجاهات",
+  "@directions": {
+    "description": "Directions"
+  },
+  "orderFromBranch": "اطلب من الفرع ده",
+  "@orderFromBranch": {
+    "description": "Order from this branch"
+  },
+  "pickThisBranch": "اختار الفرع ده",
+  "@pickThisBranch": {
+    "description": "Pick branch (from checkout)"
+  },
+  "openNow": "مفتوح دلوقتي",
+  "@openNow": {
+    "description": "Open now"
+  },
+  "closedNow": "مقفول دلوقتي",
+  "@closedNow": {
+    "description": "Closed now"
+  },
+  "openingHours": "مواعيد الشغل",
+  "@openingHours": {
+    "description": "Opening hours label"
+  },
+  "locationOff": "اللوكيشن مقفول. افتحه عشان نعرفلك أقرب فرع.",
+  "@locationOff": {
+    "description": "Location services off"
+  },
+  "locationDenied": "محتاجين إذن اللوكيشن عشان نعرفلك أقرب فرع.",
+  "@locationDenied": {
+    "description": "Permission denied"
+  },
+  "locationUnavailable": "مقدرناش نحدد مكانك دلوقتي.",
+  "@locationUnavailable": {
+    "description": "Location unavailable"
+  },
+  "openSettings": "افتح الإعدادات",
+  "@openSettings": {
+    "description": "Open settings"
+  },
+  "chooseOnMap": "اختار من الخريطة",
+  "@chooseOnMap": {
+    "description": "Pick branch on map"
+  },
+  "couldNotOpen": "مقدرناش نفتح التطبيق ده على الموبايل.",
+  "@couldNotOpen": {
+    "description": "url_launcher failed"
+  },
+  "branchesNearYou": "فروعنا",
+  "@branchesNearYou": {
+    "description": "Home branches chip title"
+  },
+  "branchesCountLabel": "{count} فروع · شوفهم على الخريطة",
+  "@branchesCountLabel": {
+    "description": "Home chip subtitle",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

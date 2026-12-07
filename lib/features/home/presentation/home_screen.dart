@@ -11,6 +11,7 @@ import '../../../core/widgets/pill_button.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../branches/data/supabase_branches_repository.dart';
 import '../../cart/presentation/widgets/cart_widgets.dart';
 import '../../menu/presentation/menu_providers.dart';
 import '../../menu/presentation/widgets/product_grid.dart';
@@ -132,16 +133,19 @@ class HomeScreen extends ConsumerWidget {
 }
 
 /// Header pill (Wakel's "device" chip): delivery address + status dot.
-class _DeliveryChip extends StatelessWidget {
+/// Opens the branches map.
+class _DeliveryChip extends ConsumerWidget {
   const _DeliveryChip();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
+    final count = ref.watch(branchesProvider).value?.length;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     return GlassCard(
       radius: 99,
+      onTap: () => context.push(AppRoutes.branches),
       padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 14, 6),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -150,7 +154,7 @@ class _DeliveryChip extends StatelessWidget {
             width: 28,
             height: 28,
             decoration: BoxDecoration(color: t.s3, borderRadius: BorderRadius.circular(9)),
-            child: Icon(Icons.location_on_outlined, size: 17, color: t.tx),
+            child: Icon(Icons.storefront_outlined, size: 17, color: t.tx),
           ),
           const SizedBox(width: 8),
           Flexible(
@@ -159,7 +163,7 @@ class _DeliveryChip extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.deliveryChipTitle,
+                  l10n.branchesNearYou,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600, fontSize: 13, height: 1.2),
@@ -177,7 +181,14 @@ class _DeliveryChip extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Text(l10n.deliveryAvailable, style: theme.textTheme.bodySmall?.copyWith(fontSize: 11, height: 1.2)),
+                    Flexible(
+                      child: Text(
+                        count == null ? l10n.deliveryAvailable : l10n.branchesCountLabel(count),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(fontSize: 11, height: 1.2),
+                      ),
+                    ),
                   ],
                 ),
               ],

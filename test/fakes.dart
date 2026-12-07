@@ -9,7 +9,11 @@ import 'package:elabd_concept/features/profile/data/supabase_profile_repository.
 import 'package:elabd_concept/features/profile/domain/profile.dart';
 import 'package:elabd_concept/core/storage/preferences.dart';
 import 'package:elabd_concept/features/branches/data/supabase_branches_repository.dart';
+import 'package:elabd_concept/features/branches/data/geolocator_location_repository.dart';
 import 'package:elabd_concept/features/branches/domain/branch.dart';
+import 'package:elabd_concept/features/branches/domain/geo.dart';
+import 'package:elabd_concept/features/branches/presentation/branches_providers.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:elabd_concept/features/checkout/data/supabase_checkout_repository.dart';
 import 'package:elabd_concept/features/checkout/domain/checkout.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -122,9 +126,39 @@ const zagazig = Branch(
   lng: 31.50,
 );
 
+const downtown = Branch(
+  id: 'b-downtown',
+  nameAr: 'فرع وسط البلد',
+  nameEn: 'Downtown',
+  cityAr: 'القاهرة',
+  cityEn: 'Cairo',
+  address: 'شارع طلعت حرب',
+  lat: 30.0478,
+  lng: 31.2389,
+  phone: '+20 100 000 0001',
+  openingHours: '09:00-01:00',
+);
+
 class FakeBranchesRepository implements BranchesRepository {
   @override
-  Future<List<Branch>> fetchBranches() async => [zagazig];
+  Future<List<Branch>> fetchBranches() async => [downtown, zagazig];
+}
+
+/// Puts the phone in Zagazig, or fails with [failure].
+class FakeLocationRepository implements LocationRepository {
+  FakeLocationRepository({this.failure});
+
+  final LocationFailure? failure;
+  LocationFailure? openedSettingsFor;
+
+  @override
+  Future<LatLng> currentLocation() async {
+    if (failure case final f?) throw LocationException(f);
+    return const LatLng(30.587, 31.502);
+  }
+
+  @override
+  Future<void> openSettings(LocationFailure failure) async => openedSettingsFor = failure;
 }
 
 /// Records the last request and "prices" it like the server would.
@@ -273,6 +307,7 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
 
 /// The real app wired to in-memory repositories and empty preferences.
 Future<Widget> testApp({
+  FakeLocationRepository? location,
   FakeCheckoutRepository? checkout,
   FakeAuthRepository? auth,
   FakeOrdersRepository? orders,
@@ -291,6 +326,8 @@ Future<Widget> testApp({
       authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository(user: testUser)),
       ordersRepositoryProvider.overrideWithValue(orders ?? FakeOrdersRepository()),
       profileRepositoryProvider.overrideWithValue(profile ?? FakeProfileRepository()),
+      locationRepositoryProvider.overrideWithValue(location ?? FakeLocationRepository()),
+      mapTilesEnabledProvider.overrideWithValue(false),
     ],
     child: const ElAbdApp(),
   );

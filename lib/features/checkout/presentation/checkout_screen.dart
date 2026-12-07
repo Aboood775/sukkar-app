@@ -290,7 +290,22 @@ class _BranchPicker extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.chooseBranch, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+          Row(
+            children: [
+              Expanded(
+                child: Text(l10n.chooseBranch, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+              ),
+              TextButton.icon(
+                onPressed: () async {
+                  final navigator = Navigator.of(context);
+                  final picked = await context.push<Branch>(AppRoutes.branchesPick);
+                  if (picked != null) navigator.pop(picked);
+                },
+                icon: const Icon(Icons.map_outlined, size: 18),
+                label: Text(l10n.chooseOnMap),
+              ),
+            ],
+          ),
           const SizedBox(height: 12),
           switch (branches) {
             AsyncData(:final value) => Flexible(

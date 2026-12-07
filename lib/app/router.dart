@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../features/ai_assistant/presentation/assistant_screen.dart';
 import '../features/auth/presentation/auth_providers.dart';
 import '../features/auth/presentation/auth_screen.dart';
+import '../features/branches/presentation/branches_screen.dart';
 import '../features/cart/presentation/cart_screen.dart';
 import '../features/checkout/presentation/checkout_screen.dart';
 import '../features/checkout/presentation/order_placed_screen.dart';
@@ -29,6 +30,10 @@ abstract final class AppRoutes {
   static const profile = '/profile';
 
   static const cart = '/cart';
+  static const branches = '/branches';
+
+  /// The map in pick mode: returns the chosen branch (used by checkout).
+  static const branchesPick = '/branches?pick=1';
   static const checkout = '/checkout';
 
   static String product(String id) => '/product/$id';
@@ -87,6 +92,10 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: '/offer/:id',
         builder: (context, state) => OfferScreen(offerId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.branches,
+        builder: (context, state) => BranchesScreen(pickMode: state.uri.queryParameters['pick'] == '1'),
       ),
       GoRoute(path: AppRoutes.cart, builder: (context, state) => const CartScreen()),
       GoRoute(path: AppRoutes.checkout, builder: (context, state) => const CheckoutScreen()),

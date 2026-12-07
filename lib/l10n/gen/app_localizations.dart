@@ -1015,6 +1015,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'طلباتي'**
   String get myOrders;
+
+  /// Branches map title
+  ///
+  /// In ar, this message translates to:
+  /// **'فروعنا'**
+  String get branchesTitle;
+
+  /// Nearest branch badge
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقرب ليك'**
+  String get nearestToYou;
+
+  /// Distance
+  ///
+  /// In ar, this message translates to:
+  /// **'{km} كم'**
+  String distanceKm(String km);
+
+  /// Locate me tooltip
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد مكاني'**
+  String get locateMe;
+
+  /// Call branch
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل'**
+  String get callBranch;
+
+  /// Directions
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاهات'**
+  String get directions;
+
+  /// Order from this branch
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب من الفرع ده'**
+  String get orderFromBranch;
+
+  /// Pick branch (from checkout)
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار الفرع ده'**
+  String get pickThisBranch;
+
+  /// Open now
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح دلوقتي'**
+  String get openNow;
+
+  /// Closed now
+  ///
+  /// In ar, this message translates to:
+  /// **'مقفول دلوقتي'**
+  String get closedNow;
+
+  /// Opening hours label
+  ///
+  /// In ar, this message translates to:
+  /// **'مواعيد الشغل'**
+  String get openingHours;
+
+  /// Location services off
+  ///
+  /// In ar, this message translates to:
+  /// **'اللوكيشن مقفول. افتحه عشان نعرفلك أقرب فرع.'**
+  String get locationOff;
+
+  /// Permission denied
+  ///
+  /// In ar, this message translates to:
+  /// **'محتاجين إذن اللوكيشن عشان نعرفلك أقرب فرع.'**
+  String get locationDenied;
+
+  /// Location unavailable
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نحدد مكانك دلوقتي.'**
+  String get locationUnavailable;
+
+  /// Open settings
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الإعدادات'**
+  String get openSettings;
+
+  /// Pick branch on map
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار من الخريطة'**
+  String get chooseOnMap;
+
+  /// url_launcher failed
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدرناش نفتح التطبيق ده على الموبايل.'**
+  String get couldNotOpen;
+
+  /// Home branches chip title
+  ///
+  /// In ar, this message translates to:
+  /// **'فروعنا'**
+  String get branchesNearYou;
+
+  /// Home chip subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} فروع · شوفهم على الخريطة'**
+  String branchesCountLabel(int count);
 }
 
 class _AppLocalizationsDelegate

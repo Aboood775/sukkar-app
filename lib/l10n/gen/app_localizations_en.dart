@@ -505,4 +505,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myOrders => 'My orders';
+
+  @override
+  String get branchesTitle => 'Our branches';
+
+  @override
+  String get nearestToYou => 'Nearest';
+
+  @override
+  String distanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get locateMe => 'Find me';
+
+  @override
+  String get callBranch => 'Call';
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get orderFromBranch => 'Order from here';
+
+  @override
+  String get pickThisBranch => 'Choose this branch';
+
+  @override
+  String get openNow => 'Open now';
+
+  @override
+  String get closedNow => 'Closed now';
+
+  @override
+  String get openingHours => 'Opening hours';
+
+  @override
+  String get locationOff =>
+      'Location is off. Turn it on to find your nearest branch.';
+
+  @override
+  String get locationDenied =>
+      'We need location permission to find your nearest branch.';
+
+  @override
+  String get locationUnavailable => 'We couldn\'t get your location right now.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get chooseOnMap => 'Pick on the map';
+
+  @override
+  String get couldNotOpen => 'Couldn\'t open that on this phone.';
+
+  @override
+  String get branchesNearYou => 'Our branches';
+
+  @override
+  String branchesCountLabel(int count) {
+    return '$count branches · see them on the map';
+  }
 }

@@ -501,4 +501,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myOrders => 'طلباتي';
+
+  @override
+  String get branchesTitle => 'فروعنا';
+
+  @override
+  String get nearestToYou => 'الأقرب ليك';
+
+  @override
+  String distanceKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get locateMe => 'حدد مكاني';
+
+  @override
+  String get callBranch => 'اتصل';
+
+  @override
+  String get directions => 'الاتجاهات';
+
+  @override
+  String get orderFromBranch => 'اطلب من الفرع ده';
+
+  @override
+  String get pickThisBranch => 'اختار الفرع ده';
+
+  @override
+  String get openNow => 'مفتوح دلوقتي';
+
+  @override
+  String get closedNow => 'مقفول دلوقتي';
+
+  @override
+  String get openingHours => 'مواعيد الشغل';
+
+  @override
+  String get locationOff => 'اللوكيشن مقفول. افتحه عشان نعرفلك أقرب فرع.';
+
+  @override
+  String get locationDenied => 'محتاجين إذن اللوكيشن عشان نعرفلك أقرب فرع.';
+
+  @override
+  String get locationUnavailable => 'مقدرناش نحدد مكانك دلوقتي.';
+
+  @override
+  String get openSettings => 'افتح الإعدادات';
+
+  @override
+  String get chooseOnMap => 'اختار من الخريطة';
+
+  @override
+  String get couldNotOpen => 'مقدرناش نفتح التطبيق ده على الموبايل.';
+
+  @override
+  String get branchesNearYou => 'فروعنا';
+
+  @override
+  String branchesCountLabel(int count) {
+    return '$count فروع · شوفهم على الخريطة';
+  }
 }

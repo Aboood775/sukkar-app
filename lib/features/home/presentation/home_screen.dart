@@ -17,6 +17,8 @@ import '../../menu/presentation/menu_providers.dart';
 import '../../menu/presentation/widgets/product_grid.dart';
 import '../../offers/presentation/offers_providers.dart';
 import '../../offers/presentation/widgets/offer_card.dart';
+import '../../recommendations/presentation/recommendations_providers.dart';
+import '../../recommendations/presentation/widgets/recommended_row.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -42,6 +44,7 @@ class HomeScreen extends ConsumerWidget {
           ref.invalidate(activeOffersProvider);
           ref.invalidate(categoriesProvider);
           ref.invalidate(featuredProductsProvider);
+          ref.read(myRecommendationsProvider.notifier).refresh();
           await ref.read(featuredProductsProvider.future);
         },
         child: CustomScrollView(
@@ -83,6 +86,9 @@ class HomeScreen extends ConsumerWidget {
                 ],
               _ => const <Widget>[],
             },
+
+            // Picked for this person (order history + occasion)
+            const SliverToBoxAdapter(child: RecommendedRow()),
 
             // Categories as pills
             SliverToBoxAdapter(

@@ -59,6 +59,7 @@ void main() {
 
     // The next question carries what happened to the cart.
     await tester.enterText(find.byType(TextField), 'شكراً');
+    await tester.pump();
     await tester.tap(find.byTooltip('ابعت'));
     await tester.pumpAndSettle();
     expect(assistant.sent.last[1].text, contains('removed by customer'));
@@ -72,6 +73,7 @@ void main() {
 
     await openTab(tester, 'المساعد');
     await tester.enterText(find.byType(TextField), 'عايز كنافة');
+    await tester.pump();
     await tester.tap(find.byTooltip('ابعت'));
     await tester.pumpAndSettle();
     expect(find.text('المساعد عليه ضغط دلوقتي. جرّب كمان دقيقة.'), findsOneWidget);

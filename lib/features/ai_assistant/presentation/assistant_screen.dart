@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,8 +13,10 @@ import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/pill_button.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../cart/presentation/widgets/cart_widgets.dart';
+import '../data/speech_input.dart';
 import '../domain/assistant.dart';
 import 'assistant_providers.dart';
+import 'voice_providers.dart';
 
 /// Room the floating bottom navigation takes when the keyboard is closed.
 const _navClearance = 104.0;
@@ -45,11 +48,45 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     await ref.read(assistantChatProvider.notifier).send(message);
   }
 
+  void _toast(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message), duration: const Duration(seconds: 2)));
+  }
+
+  Future<void> _startVoice() async {
+    final l10n = AppLocalizations.of(context);
+    HapticFeedback.mediumImpact();
+    try {
+      await ref.read(voiceCaptureProvider.notifier).start();
+    } on SpeechException catch (e) {
+      if (mounted) {
+        _toast(e.failure == SpeechFailure.noPermission ? l10n.voiceNoPermission : l10n.voiceUnavailable);
+      }
+    }
+  }
+
+  Future<void> _stopVoice() async {
+    final l10n = AppLocalizations.of(context);
+    // Start failed (and already said why): nothing to stop.
+    if (!ref.read(voiceCaptureProvider).listening) return;
+    final text = await ref.read(voiceCaptureProvider.notifier).stop();
+    if (!mounted) return;
+    if (text.isEmpty) {
+      _toast(l10n.voiceNothingHeard);
+    } else {
+      await _send(text);
+    }
+  }
+
   void _scrollToEnd() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_scroll.hasClients) return;
-      _scroll.animateTo(_scroll.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300), curve: Curves.easeOutCubic);
+      _scroll.animateTo(
+        _scroll.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOutCubic,
+      );
     });
   }
 
@@ -78,8 +115,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.assistantTitle,
-                          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+                      Text(
+                        l10n.assistantTitle,
+                        style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+                      ),
                       Text(
                         chat.sending ? l10n.assistantTyping : 'Gemini',
                         style: theme.textTheme.bodySmall?.copyWith(color: chat.sending ? t.brand : t.t3),
@@ -120,10 +159,20 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                 if (!keyboardOpen)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 6),
-                    child: Text(l10n.assistantDisclaimer,
-                        style: theme.textTheme.labelSmall?.copyWith(color: t.t3, fontSize: 10.5)),
+                    child: Text(
+                      l10n.assistantDisclaimer,
+                      style: theme.textTheme.labelSmall?.copyWith(color: t.t3, fontSize: 10.5),
+                    ),
                   ),
-                _InputBar(controller: _input, enabled: !chat.sending, onSend: _send),
+                _InputBar(
+                  controller: _input,
+                  enabled: !chat.sending,
+                  voice: ref.watch(voiceCaptureProvider),
+                  onSend: _send,
+                  onVoiceStart: _startVoice,
+                  onVoiceEnd: _stopVoice,
+                  onVoiceTap: () => _toast(l10n.holdToTalk),
+                ),
               ],
             ),
           ),
@@ -180,10 +229,17 @@ class _Welcome extends StatelessWidget {
       children: [
         const Center(child: _Orb(size: 84)),
         const SizedBox(height: 18),
-        Text(l10n.assistantTitle, textAlign: TextAlign.center, style: theme.textTheme.displaySmall?.copyWith(fontSize: 28)),
+        Text(
+          l10n.assistantTitle,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.displaySmall?.copyWith(fontSize: 28),
+        ),
         const SizedBox(height: 6),
-        Text(l10n.assistantSubtitle,
-            textAlign: TextAlign.center, style: theme.textTheme.bodyLarge?.copyWith(color: t.t2)),
+        Text(
+          l10n.assistantSubtitle,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyLarge?.copyWith(color: t.t2),
+        ),
         const SizedBox(height: 22),
         for (final (icon, prompt) in prompts) ...[
           GlassCard(
@@ -213,11 +269,11 @@ class _MessageView extends ConsumerWidget {
   final ChatMessage message;
 
   String _errorText(AppLocalizations l10n, Object error) => switch (error) {
-        AssistantException(failure: AssistantFailure.notConfigured) => l10n.assistantNotConfigured,
-        AssistantException(failure: AssistantFailure.rateLimited) => l10n.assistantBusy,
-        AssistantException() => l10n.assistantError,
-        _ => errorMessage(l10n, error) == l10n.errorNetwork ? l10n.errorNetwork : l10n.assistantError,
-      };
+    AssistantException(failure: AssistantFailure.notConfigured) => l10n.assistantNotConfigured,
+    AssistantException(failure: AssistantFailure.rateLimited) => l10n.assistantBusy,
+    AssistantException() => l10n.assistantError,
+    _ => errorMessage(l10n, error) == l10n.errorNetwork ? l10n.errorNetwork : l10n.assistantError,
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -388,15 +444,15 @@ class _ActionChip extends StatelessWidget {
       padding: const EdgeInsets.only(top: 4, bottom: 2),
       child: Container(
         padding: const EdgeInsetsDirectional.fromSTEB(10, 4, 4, 4),
-        decoration: BoxDecoration(
-          color: action.undone ? t.s2 : t.okSoft,
-          borderRadius: BorderRadius.circular(99),
-        ),
+        decoration: BoxDecoration(color: action.undone ? t.s2 : t.okSoft, borderRadius: BorderRadius.circular(99)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(action.undone ? Icons.remove_shopping_cart_outlined : Icons.check_circle_rounded,
-                size: 17, color: action.undone ? t.t3 : t.ok),
+            Icon(
+              action.undone ? Icons.remove_shopping_cart_outlined : Icons.check_circle_rounded,
+              size: 17,
+              color: action.undone ? t.t3 : t.ok,
+            ),
             const SizedBox(width: 6),
             Flexible(
               child: Text(
@@ -457,21 +513,20 @@ class _TypingBubbleState extends State<_TypingBubble> with SingleTickerProviderS
             mainAxisSize: MainAxisSize.min,
             children: [
               for (var i = 0; i < 3; i++) ...[
-                Builder(builder: (context) {
-                  final phase = (_controller.value - i * .18) % 1.0;
-                  final lift = phase < .5 ? phase * 2 : (1 - phase) * 2;
-                  return Transform.translate(
-                    offset: Offset(0, -4 * lift),
-                    child: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: Color.lerp(t.t3, t.brand, lift),
-                        shape: BoxShape.circle,
+                Builder(
+                  builder: (context) {
+                    final phase = (_controller.value - i * .18) % 1.0;
+                    final lift = phase < .5 ? phase * 2 : (1 - phase) * 2;
+                    return Transform.translate(
+                      offset: Offset(0, -4 * lift),
+                      child: Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(color: Color.lerp(t.t3, t.brand, lift), shape: BoxShape.circle),
                       ),
-                    ),
-                  );
-                }),
+                    );
+                  },
+                ),
                 if (i < 2) const SizedBox(width: 5),
               ],
             ],
@@ -483,73 +538,144 @@ class _TypingBubbleState extends State<_TypingBubble> with SingleTickerProviderS
 }
 
 class _InputBar extends StatelessWidget {
-  const _InputBar({required this.controller, required this.enabled, required this.onSend});
+  const _InputBar({
+    required this.controller,
+    required this.enabled,
+    required this.voice,
+    required this.onSend,
+    required this.onVoiceStart,
+    required this.onVoiceEnd,
+    required this.onVoiceTap,
+  });
 
   final TextEditingController controller;
   final bool enabled;
+  final VoiceState voice;
   final ValueChanged<String?> onSend;
+  final VoidCallback onVoiceStart;
+  final VoidCallback onVoiceEnd;
+  final VoidCallback onVoiceTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final t = context.tokens;
+    final theme = Theme.of(context);
     return GlassCard(
       radius: 28,
+      borderColor: voice.listening ? t.accent2 : null,
       padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 6, 4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(
-            child: TextField(
-              controller: controller,
-              minLines: 1,
-              maxLines: 4,
-              maxLength: 1000,
-              textInputAction: TextInputAction.send,
-              onSubmitted: enabled ? (_) => onSend(null) : null,
-              decoration: InputDecoration(
-                hintText: l10n.assistantInputHint,
-                hintStyle: TextStyle(color: t.t3),
-                border: InputBorder.none,
-                counterText: '',
-              ),
-            ),
+            child: voice.listening
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Text(
+                      voice.text.isEmpty ? l10n.listening : voice.text,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyLarge?.copyWith(color: voice.text.isEmpty ? t.t3 : t.tx),
+                    ),
+                  )
+                : TextField(
+                    controller: controller,
+                    minLines: 1,
+                    maxLines: 4,
+                    maxLength: 1000,
+                    textInputAction: TextInputAction.send,
+                    onSubmitted: enabled ? (_) => onSend(null) : null,
+                    decoration: InputDecoration(
+                      hintText: l10n.assistantInputHint,
+                      hintStyle: TextStyle(color: t.t3),
+                      border: InputBorder.none,
+                      counterText: '',
+                    ),
+                  ),
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
-            child: Tooltip(
-              message: l10n.send,
-              child: Material(
-                shape: const CircleBorder(),
-                clipBehavior: Clip.antiAlias,
-                color: Colors.transparent,
-                child: Ink(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: enabled
-                        ? LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [t.accent1, t.accent2],
-                          )
-                        : null,
-                    color: enabled ? null : t.s2,
+            // Empty field → hold-to-talk mic; typed text → send.
+            child: ValueListenableBuilder(
+              valueListenable: controller,
+              builder: (context, value, _) {
+                final showMic = value.text.trim().isEmpty || voice.listening;
+                if (!showMic) {
+                  return _RoundAction(
+                    tooltip: l10n.send,
+                    icon: Icons.arrow_upward_rounded,
+                    enabled: enabled,
+                    onTap: () => onSend(null),
+                  );
+                }
+                return GestureDetector(
+                  onLongPressStart: enabled ? (_) => onVoiceStart() : null,
+                  onLongPressEnd: enabled ? (_) => onVoiceEnd() : null,
+                  child: _RoundAction(
+                    // A Tooltip would steal the long press, so label it instead.
+                    withTooltip: false,
+                    tooltip: l10n.voiceTooltip,
+                    icon: voice.listening ? Icons.graphic_eq_rounded : Icons.mic_rounded,
+                    enabled: enabled,
+                    big: voice.listening,
+                    onTap: onVoiceTap,
                   ),
-                  child: InkWell(
-                    onTap: enabled ? () => onSend(null) : null,
-                    child: Icon(
-                      Icons.arrow_upward_rounded,
-                      color: enabled ? t.onAccent : t.t3,
-                    ),
-                  ),
-                ),
-              ),
+                );
+              },
             ),
           ),
         ],
       ),
     );
+  }
+}
+
+class _RoundAction extends StatelessWidget {
+  const _RoundAction({
+    required this.tooltip,
+    required this.icon,
+    required this.enabled,
+    required this.onTap,
+    this.big = false,
+    this.withTooltip = true,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final bool enabled;
+  final VoidCallback onTap;
+  final bool big;
+  final bool withTooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final size = big ? 54.0 : 44.0;
+    final button = AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: enabled
+            ? LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [t.accent1, t.accent2])
+            : null,
+        color: enabled ? null : t.s2,
+        boxShadow: big ? [BoxShadow(color: t.accent2.withValues(alpha: .45), blurRadius: 18, spreadRadius: 4)] : null,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: enabled ? onTap : null,
+          child: Icon(icon, color: enabled ? t.onAccent : t.t3),
+        ),
+      ),
+    );
+    return withTooltip
+        ? Tooltip(message: tooltip, child: button)
+        : Semantics(button: true, label: tooltip, child: button);
   }
 }

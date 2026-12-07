@@ -1237,6 +1237,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المساعد ممكن يغلط، راجع السلة قبل ما تطلب.'**
   String get assistantDisclaimer;
+
+  /// Home recommendations title
+  ///
+  /// In ar, this message translates to:
+  /// **'مقترح ليك'**
+  String get recommendedTitle;
+
+  /// Recommendations subtitle with occasion
+  ///
+  /// In ar, this message translates to:
+  /// **'على ذوقك · {occasion}'**
+  String recommendedFor(String occasion);
+
+  /// Mic tap hint
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على المايك وكمّل ضاغط وإنت بتتكلم'**
+  String get holdToTalk;
+
+  /// Listening state
+  ///
+  /// In ar, this message translates to:
+  /// **'بسمعك… سيب الزرار لما تخلص'**
+  String get listening;
+
+  /// Mic tooltip
+  ///
+  /// In ar, this message translates to:
+  /// **'اتكلم'**
+  String get voiceTooltip;
+
+  /// Speech not available
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على الكلام مش متاح على الموبايل ده.'**
+  String get voiceUnavailable;
+
+  /// Mic permission denied
+  ///
+  /// In ar, this message translates to:
+  /// **'محتاجين إذن المايك عشان نسمعك.'**
+  String get voiceNoPermission;
+
+  /// Nothing recognized
+  ///
+  /// In ar, this message translates to:
+  /// **'مسمعتش حاجة، جرّب تاني.'**
+  String get voiceNothingHeard;
 }
 
 class _AppLocalizationsDelegate

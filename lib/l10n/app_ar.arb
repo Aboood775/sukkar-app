@@ -840,5 +840,42 @@
   "assistantDisclaimer": "المساعد ممكن يغلط، راجع السلة قبل ما تطلب.",
   "@assistantDisclaimer": {
     "description": "Small AI note"
+  },
+  "recommendedTitle": "مقترح ليك",
+  "@recommendedTitle": {
+    "description": "Home recommendations title"
+  },
+  "recommendedFor": "على ذوقك · {occasion}",
+  "@recommendedFor": {
+    "description": "Recommendations subtitle with occasion",
+    "placeholders": {
+      "occasion": {
+        "type": "String"
+      }
+    }
+  },
+  "holdToTalk": "اضغط على المايك وكمّل ضاغط وإنت بتتكلم",
+  "@holdToTalk": {
+    "description": "Mic tap hint"
+  },
+  "listening": "بسمعك… سيب الزرار لما تخلص",
+  "@listening": {
+    "description": "Listening state"
+  },
+  "voiceTooltip": "اتكلم",
+  "@voiceTooltip": {
+    "description": "Mic tooltip"
+  },
+  "voiceUnavailable": "التعرّف على الكلام مش متاح على الموبايل ده.",
+  "@voiceUnavailable": {
+    "description": "Speech not available"
+  },
+  "voiceNoPermission": "محتاجين إذن المايك عشان نسمعك.",
+  "@voiceNoPermission": {
+    "description": "Mic permission denied"
+  },
+  "voiceNothingHeard": "مسمعتش حاجة، جرّب تاني.",
+  "@voiceNothingHeard": {
+    "description": "Nothing recognized"
   }
 }

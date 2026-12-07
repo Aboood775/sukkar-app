@@ -623,4 +623,30 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get assistantDisclaimer =>
       'المساعد ممكن يغلط، راجع السلة قبل ما تطلب.';
+
+  @override
+  String get recommendedTitle => 'مقترح ليك';
+
+  @override
+  String recommendedFor(String occasion) {
+    return 'على ذوقك · $occasion';
+  }
+
+  @override
+  String get holdToTalk => 'اضغط على المايك وكمّل ضاغط وإنت بتتكلم';
+
+  @override
+  String get listening => 'بسمعك… سيب الزرار لما تخلص';
+
+  @override
+  String get voiceTooltip => 'اتكلم';
+
+  @override
+  String get voiceUnavailable => 'التعرّف على الكلام مش متاح على الموبايل ده.';
+
+  @override
+  String get voiceNoPermission => 'محتاجين إذن المايك عشان نسمعك.';
+
+  @override
+  String get voiceNothingHeard => 'مسمعتش حاجة، جرّب تاني.';
 }

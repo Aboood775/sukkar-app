@@ -189,5 +189,13 @@
   "assistantBusy": "The assistant is busy right now. Try again in a minute.",
   "assistantError": "Something went wrong and I couldn't reply. Try again.",
   "assistantEmptyReply": "I couldn't find a good answer. Try saying it another way.",
-  "assistantDisclaimer": "The assistant can make mistakes; check your cart before ordering."
+  "assistantDisclaimer": "The assistant can make mistakes; check your cart before ordering.",
+  "recommendedTitle": "Picked for you",
+  "recommendedFor": "Your taste · {occasion}",
+  "holdToTalk": "Press and hold the mic while you talk",
+  "listening": "Listening… let go when you're done",
+  "voiceTooltip": "Talk",
+  "voiceUnavailable": "Speech recognition isn't available on this phone.",
+  "voiceNoPermission": "We need microphone permission to hear you.",
+  "voiceNothingHeard": "I didn't catch that, try again."
 }

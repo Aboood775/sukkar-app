@@ -632,4 +632,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assistantDisclaimer =>
       'The assistant can make mistakes; check your cart before ordering.';
+
+  @override
+  String get recommendedTitle => 'Picked for you';
+
+  @override
+  String recommendedFor(String occasion) {
+    return 'Your taste · $occasion';
+  }
+
+  @override
+  String get holdToTalk => 'Press and hold the mic while you talk';
+
+  @override
+  String get listening => 'Listening… let go when you\'re done';
+
+  @override
+  String get voiceTooltip => 'Talk';
+
+  @override
+  String get voiceUnavailable =>
+      'Speech recognition isn\'t available on this phone.';
+
+  @override
+  String get voiceNoPermission => 'We need microphone permission to hear you.';
+
+  @override
+  String get voiceNothingHeard => 'I didn\'t catch that, try again.';
 }

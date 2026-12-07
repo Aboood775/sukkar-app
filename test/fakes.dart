@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:elabd_concept/app/app.dart';
+import 'package:elabd_concept/features/ai_assistant/data/speech_input.dart';
 import 'package:elabd_concept/features/ai_assistant/data/supabase_assistant_repository.dart';
+import 'package:elabd_concept/features/recommendations/data/supabase_recommendations_repository.dart';
+import 'package:elabd_concept/features/recommendations/domain/recommendation.dart';
 import 'package:elabd_concept/features/ai_assistant/domain/assistant.dart';
 import 'package:elabd_concept/features/cart/domain/cart_line.dart';
 import 'package:elabd_concept/features/auth/data/supabase_auth_repository.dart';
@@ -330,6 +333,49 @@ class FakeAssistantRepository implements AssistantRepository {
   }
 }
 
+/// Hears [words] while "listening".
+class FakeSpeechInput implements SpeechInput {
+  FakeSpeechInput({this.words = 'عايز كنافة', this.failure});
+
+  final String words;
+  final SpeechFailure? failure;
+  String? languageCode;
+
+  @override
+  Future<void> start({required String languageCode, required void Function(String text) onText}) async {
+    if (failure case final f?) throw SpeechException(f);
+    this.languageCode = languageCode;
+    onText(words);
+  }
+
+  @override
+  Future<String> stop() async => words;
+
+  @override
+  Future<void> cancel() async {}
+}
+
+class FakeRecommendationsRepository implements RecommendationsRepository {
+  FakeRecommendationsRepository({this.fail = false});
+
+  final bool fail;
+  int calls = 0;
+
+  @override
+  Future<Recommendations> fetch() async {
+    calls++;
+    if (fail) throw Exception('down');
+    return const Recommendations(
+      occasionAr: 'دفا الشتا',
+      occasionEn: 'Winter',
+      items: [
+        Recommendation(productId: 'p-cake', reasonAr: 'عشان بتحب الشوكولاتة', reasonEn: 'You love chocolate'),
+        Recommendation(productId: 'p-basbousa', reasonAr: 'مناسبة لدفا الشتا', reasonEn: 'Winter warmer'),
+      ],
+    );
+  }
+}
+
 /// Phone-sized test surface (360×800 logical pixels).
 void usePhoneSize(WidgetTester tester) {
   tester.view.physicalSize = const Size(1080, 2400);
@@ -348,6 +394,8 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
 /// The real app wired to in-memory repositories and empty preferences.
 Future<Widget> testApp({
   FakeAssistantRepository? assistant,
+  FakeSpeechInput? speech,
+  FakeRecommendationsRepository? recommendations,
   FakeLocationRepository? location,
   FakeCheckoutRepository? checkout,
   FakeAuthRepository? auth,
@@ -370,6 +418,8 @@ Future<Widget> testApp({
       locationRepositoryProvider.overrideWithValue(location ?? FakeLocationRepository()),
       mapTilesEnabledProvider.overrideWithValue(false),
       assistantRepositoryProvider.overrideWithValue(assistant ?? FakeAssistantRepository()),
+      speechInputProvider.overrideWithValue(speech ?? FakeSpeechInput()),
+      recommendationsRepositoryProvider.overrideWithValue(recommendations ?? FakeRecommendationsRepository()),
     ],
     child: const ElAbdApp(),
   );

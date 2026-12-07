@@ -33,7 +33,7 @@ void main() {
     });
   });
 
-  testWidgets('home shows the offer card and featured products', (tester) async {
+  testWidgets('home offers swipe both ways, and featured opens the product', (tester) async {
     usePhoneSize(tester);
     await tester.pumpWidget(await testApp());
     await tester.pumpAndSettle();
@@ -41,11 +41,18 @@ void main() {
     expect(find.text('عروض النهارده'), findsOneWidget);
     expect(find.text('دفّي شتاك'), findsOneWidget);
 
-    // "Later" hides the offer for this session.
-    await tapVisible(tester, find.text('بعدين'));
-    expect(find.text('دفّي شتاك'), findsNothing);
+    // RTL: the next page comes in from the left, so swipe right to go forward.
+    final carousel = find.byType(PageView);
+    await tester.fling(carousel, const Offset(300, 0), 1000);
+    await tester.pumpAndSettle();
+    final pageView = tester.widget<PageView>(carousel);
+    expect(pageView.controller!.page, 1);
 
-    await tapVisible(tester, find.text('تورتة شوكولاتة'));
+    await tester.fling(carousel, const Offset(-300, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(pageView.controller!.page, 0);
+
+    await tapVisible(tester, find.text('تورتة شوكولاتة').last);
     expect(find.text('أضف للسلة'), findsOneWidget);
     expect(find.text('650 ج.م'), findsWidgets);
   });

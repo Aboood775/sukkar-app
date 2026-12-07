@@ -12,24 +12,6 @@ part 'offers_providers.g.dart';
 @riverpod
 Future<List<Offer>> activeOffers(Ref ref) =>
     ref.watch(offersRepositoryProvider).fetchActiveOffers(DateTime.now());
-
-/// Offers the user tapped "Later" on during this session.
-@Riverpod(keepAlive: true)
-class DismissedOffers extends _$DismissedOffers {
-  @override
-  Set<String> build() => const {};
-
-  void dismiss(String offerId) => state = {...state, offerId};
-}
-
-/// Active offers minus the ones dismissed this session.
-@riverpod
-Future<List<Offer>> visibleOffers(Ref ref) async {
-  final dismissed = ref.watch(dismissedOffersProvider);
-  final offers = await ref.watch(activeOffersProvider.future);
-  return offers.where((offer) => !dismissed.contains(offer.id)).toList();
-}
-
 @freezed
 abstract class OfferWithProducts with _$OfferWithProducts {
   const factory OfferWithProducts({

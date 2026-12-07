@@ -156,9 +156,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get later => 'بعدين';
-
-  @override
   String get orderItNow => 'اطلبها دلوقتي';
 
   @override

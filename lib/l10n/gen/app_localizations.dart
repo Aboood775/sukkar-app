@@ -374,12 +374,6 @@ abstract class AppLocalizations {
   /// **'لحد {date}'**
   String offerUntil(String date);
 
-  /// Dismiss an offer card for now
-  ///
-  /// In ar, this message translates to:
-  /// **'بعدين'**
-  String get later;
-
   /// Open an offer from its card
   ///
   /// In ar, this message translates to:

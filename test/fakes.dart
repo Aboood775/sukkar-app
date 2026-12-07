@@ -83,11 +83,20 @@ class FakeOffersRepository implements OffersRepository {
     endsAt: DateTime(2030),
   );
 
-  @override
-  Future<List<Offer>> fetchActiveOffers(DateTime now) async => [offer];
+  final birthday = Offer(
+    id: 'offer-2',
+    titleAr: 'عيد ميلاد سعيد',
+    titleEn: 'Happy birthday',
+    productIds: const ['p-cake'],
+    startsAt: DateTime(2026),
+    endsAt: DateTime(2030),
+  );
 
   @override
-  Future<Offer?> fetchOffer(String id) async => id == offer.id ? offer : null;
+  Future<List<Offer>> fetchActiveOffers(DateTime now) async => [offer, birthday];
+
+  @override
+  Future<Offer?> fetchOffer(String id) async => [offer, birthday].where((o) => o.id == id).firstOrNull;
 }
 
 /// Phone-sized test surface (360×800 logical pixels).

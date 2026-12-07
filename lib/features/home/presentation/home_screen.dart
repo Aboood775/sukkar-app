@@ -23,7 +23,7 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final offers = ref.watch(visibleOffersProvider);
+    final offers = ref.watch(activeOffersProvider);
     final categories = ref.watch(categoriesProvider);
     final featured = ref.watch(featuredProductsProvider);
     final greeting = DateTime.now().hour < 12 ? l10n.greetingMorning : l10n.greetingEvening;
@@ -72,18 +72,10 @@ class HomeScreen extends ConsumerWidget {
             ...switch (offers) {
               AsyncData(:final value) when value.isNotEmpty => [
                   SliverToBoxAdapter(child: SectionHeader(title: l10n.todayOffers, count: value.length)),
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
-                    sliver: SliverToBoxAdapter(
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 250),
-                        child: OfferCard(
-                          key: ValueKey(value.first.id),
-                          offer: value.first,
-                          onOpen: () => context.push(AppRoutes.offer(value.first.id)),
-                          onLater: () => ref.read(dismissedOffersProvider.notifier).dismiss(value.first.id),
-                        ),
-                      ),
+                  SliverToBoxAdapter(
+                    child: OffersCarousel(
+                      offers: value,
+                      onOpen: (offer) => context.push(AppRoutes.offer(offer.id)),
                     ),
                   ),
                 ],

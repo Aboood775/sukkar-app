@@ -9,14 +9,16 @@ import '../../../../core/widgets/pill_button.dart';
 import '../../../../l10n/gen/app_localizations.dart';
 import '../../domain/offer.dart';
 
-/// Offer as a Wakel "action card": warm glow, tag row, photo + title, and
-/// two pill buttons (Later / Order it now).
+/// Offer as a Wakel "action card": warm glow, tag row, photo + title and an
+/// "Order it now" pill.
 class OfferCard extends StatelessWidget {
-  const OfferCard({super.key, required this.offer, required this.onOpen, this.onLater});
+  const OfferCard({super.key, required this.offer, this.onOpen});
 
   final Offer offer;
-  final VoidCallback onOpen;
-  final VoidCallback? onLater;
+
+  /// Opens the offer. When null (e.g. on the offer screen itself) the card
+  /// shows no button.
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +34,7 @@ class OfferCard extends StatelessWidget {
       glow: t.warmSoft,
       onTap: onOpen,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TagRow(
@@ -54,7 +57,7 @@ class OfferCard extends StatelessWidget {
                   children: [
                     Text(
                       context.pick(offer.titleAr, offer.titleEn),
-                      maxLines: 2,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodyLarge?.copyWith(fontSize: 17, height: 1.4),
                     ),
@@ -70,30 +73,87 @@ class OfferCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          if (onOpen != null) ...[
+            const SizedBox(height: 12),
+            PillButton(
+              label: l10n.orderItNow,
+              icon: Icons.bolt_rounded,
+              variant: PillVariant.warm,
+              onPressed: onOpen,
+              expand: true,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Active offers as swipeable cards with a page indicator.
+class OffersCarousel extends StatefulWidget {
+  const OffersCarousel({super.key, required this.offers, required this.onOpen});
+
+  final List<Offer> offers;
+  final ValueChanged<Offer> onOpen;
+
+  /// Fixed card height; the PageView needs one and every card has the same
+  /// structure (tag, photo row, button).
+  static const cardHeight = 196.0;
+
+  @override
+  State<OffersCarousel> createState() => _OffersCarouselState();
+}
+
+class _OffersCarouselState extends State<OffersCarousel> {
+  final _controller = PageController(viewportFraction: .9);
+  int _page = 0;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final offers = widget.offers;
+    return Column(
+      children: [
+        SizedBox(
+          height: OffersCarousel.cardHeight,
+          child: PageView.builder(
+            controller: _controller,
+            padEnds: offers.length > 1,
+            itemCount: offers.length,
+            onPageChanged: (page) => setState(() => _page = page),
+            itemBuilder: (context, index) => Padding(
+              // Leave room for the card's soft shadow.
+              padding: EdgeInsets.symmetric(horizontal: offers.length > 1 ? 5 : 18, vertical: 2),
+              child: OfferCard(offer: offers[index], onOpen: () => widget.onOpen(offers[index])),
+            ),
+          ),
+        ),
+        if (offers.length > 1) ...[
+          const SizedBox(height: 10),
           Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (onLater != null) ...[
-                Expanded(
-                  flex: 4,
-                  child: PillButton(label: l10n.later, variant: PillVariant.neutral, onPressed: onLater, expand: true),
+              for (var i = 0; i < offers.length; i++)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  margin: const EdgeInsets.symmetric(horizontal: 2.5),
+                  width: i == _page ? 18 : 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: i == _page ? t.brand : t.t4,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
                 ),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                flex: 5,
-                child: PillButton(
-                  label: l10n.orderItNow,
-                  icon: Icons.bolt_rounded,
-                  variant: PillVariant.warm,
-                  onPressed: onOpen,
-                  expand: true,
-                ),
-              ),
             ],
           ),
         ],
-      ),
+      ],
     );
   }
 }

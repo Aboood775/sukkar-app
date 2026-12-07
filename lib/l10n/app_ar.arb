@@ -104,8 +104,6 @@
     "description": "Offer end date",
     "placeholders": { "date": { "type": "String" } }
   },
-  "later": "بعدين",
-  "@later": { "description": "Dismiss an offer card for now" },
   "orderItNow": "اطلبها دلوقتي",
   "@orderItNow": { "description": "Open an offer from its card" },
   "offerTag": "عرض",

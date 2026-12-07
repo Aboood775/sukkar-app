@@ -58,10 +58,7 @@ class OfferScreen extends ConsumerWidget {
                         SliverPadding(
                           padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
                           sliver: SliverToBoxAdapter(
-                            child: OfferCard(
-                              offer: value.offer,
-                              onOpen: () {},
-                            ),
+                            child: OfferCard(offer: value.offer),
                           ),
                         ),
                         SliverToBoxAdapter(

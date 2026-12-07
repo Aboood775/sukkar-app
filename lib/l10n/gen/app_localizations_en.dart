@@ -157,9 +157,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get later => 'Later';
-
-  @override
   String get orderItNow => 'Order it now';
 
   @override

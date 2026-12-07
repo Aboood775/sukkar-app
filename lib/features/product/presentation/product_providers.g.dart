@@ -84,6 +84,95 @@ final class ProductDetailsFamily extends $Family
   String toString() => r'productDetailsProvider';
 }
 
+/// "الأكثر طلباً" under a product: popular picks from the same category
+/// first, topped up with popular items from elsewhere; never the product itself.
+
+@ProviderFor(relatedProducts)
+final relatedProductsProvider = RelatedProductsFamily._();
+
+/// "الأكثر طلباً" under a product: popular picks from the same category
+/// first, topped up with popular items from elsewhere; never the product itself.
+
+final class RelatedProductsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Product>>,
+          List<Product>,
+          FutureOr<List<Product>>
+        >
+    with $FutureModifier<List<Product>>, $FutureProvider<List<Product>> {
+  /// "الأكثر طلباً" under a product: popular picks from the same category
+  /// first, topped up with popular items from elsewhere; never the product itself.
+  RelatedProductsProvider._({
+    required RelatedProductsFamily super.from,
+    required (String, String) super.argument,
+  }) : super(
+         retry: null,
+         name: r'relatedProductsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$relatedProductsHash();
+
+  @override
+  String toString() {
+    return r'relatedProductsProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<Product>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<Product>> create(Ref ref) {
+    final argument = this.argument as (String, String);
+    return relatedProducts(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is RelatedProductsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$relatedProductsHash() => r'3db500615786962310040bbf5b42e544c4b991b6';
+
+/// "الأكثر طلباً" under a product: popular picks from the same category
+/// first, topped up with popular items from elsewhere; never the product itself.
+
+final class RelatedProductsFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<Product>>, (String, String)> {
+  RelatedProductsFamily._()
+    : super(
+        retry: null,
+        name: r'relatedProductsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// "الأكثر طلباً" under a product: popular picks from the same category
+  /// first, topped up with popular items from elsewhere; never the product itself.
+
+  RelatedProductsProvider call(String productId, String categoryId) =>
+      RelatedProductsProvider._(argument: (productId, categoryId), from: this);
+
+  @override
+  String toString() => r'relatedProductsProvider';
+}
+
 /// The size/weight and quantity the user picked on the product screen.
 /// Defaults to the first option once the details load.
 

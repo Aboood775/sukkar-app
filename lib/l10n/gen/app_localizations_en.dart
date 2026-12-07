@@ -659,4 +659,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceNothingHeard => 'I didn\'t catch that, try again.';
+
+  @override
+  String get freshDaily => 'Fresh every day';
+
+  @override
+  String get deliveryOrPickup => 'Delivery or pickup';
+
+  @override
+  String get cashPayment => 'Pay in cash';
 }

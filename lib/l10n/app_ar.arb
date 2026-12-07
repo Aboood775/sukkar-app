@@ -877,5 +877,17 @@
   "voiceNothingHeard": "مسمعتش حاجة، جرّب تاني.",
   "@voiceNothingHeard": {
     "description": "Nothing recognized"
+  },
+  "freshDaily": "طازة كل يوم",
+  "@freshDaily": {
+    "description": "Product info tile"
+  },
+  "deliveryOrPickup": "توصيل أو استلام",
+  "@deliveryOrPickup": {
+    "description": "Product info tile"
+  },
+  "cashPayment": "الدفع كاش",
+  "@cashPayment": {
+    "description": "Product info tile"
   }
 }

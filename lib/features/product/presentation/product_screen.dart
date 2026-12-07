@@ -10,6 +10,8 @@ import '../../../core/widgets/app_network_image.dart';
 import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/pill_button.dart';
 import '../../../core/widgets/state_views.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../menu/presentation/widgets/product_card.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../cart/presentation/cart_providers.dart';
 import '../../cart/presentation/widgets/cart_widgets.dart';
@@ -169,9 +171,15 @@ class _ProductBody extends ConsumerWidget {
                             onSelect: selectionNotifier.selectOption,
                           ),
                         ],
+                        const SizedBox(height: 18),
+                        const _InfoTiles(),
                       ],
                     ),
                   ),
+                ),
+                Transform.translate(
+                  offset: const Offset(0, -_sheetOverlap),
+                  child: _RelatedRow(productId: product.id, categoryId: product.categoryId),
                 ),
               ],
             ),
@@ -363,6 +371,83 @@ class _QuantityPill extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Three small reassurance tiles under the description.
+class _InfoTiles extends StatelessWidget {
+  const _InfoTiles();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final t = context.tokens;
+    final theme = Theme.of(context);
+    final tiles = [
+      (Icons.eco_outlined, l10n.freshDaily),
+      (Icons.delivery_dining_outlined, l10n.deliveryOrPickup),
+      (Icons.payments_outlined, l10n.cashPayment),
+    ];
+    return Row(
+      children: [
+        for (var i = 0; i < tiles.length; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(
+            child: GlassCard(
+              radius: 18,
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+              child: Column(
+                children: [
+                  Icon(tiles[i].$1, color: t.brand, size: 22),
+                  const SizedBox(height: 6),
+                  Text(
+                    tiles[i].$2,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// "الأكثر طلباً": other popular products, mostly from the same category.
+class _RelatedRow extends ConsumerWidget {
+  const _RelatedRow({required this.productId, required this.categoryId});
+
+  final String productId;
+  final String categoryId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final related = ref.watch(relatedProductsProvider(productId, categoryId)).value ?? const [];
+    if (related.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: l10n.featuredTitle),
+        SizedBox(
+          height: 230,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            itemCount: related.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (context, i) => ProductCard(
+              width: 156,
+              product: related[i],
+              onTap: () => context.push(AppRoutes.product(related[i].id)),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -1285,6 +1285,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مسمعتش حاجة، جرّب تاني.'**
   String get voiceNothingHeard;
+
+  /// Product info tile
+  ///
+  /// In ar, this message translates to:
+  /// **'طازة كل يوم'**
+  String get freshDaily;
+
+  /// Product info tile
+  ///
+  /// In ar, this message translates to:
+  /// **'توصيل أو استلام'**
+  String get deliveryOrPickup;
+
+  /// Product info tile
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفع كاش'**
+  String get cashPayment;
 }
 
 class _AppLocalizationsDelegate

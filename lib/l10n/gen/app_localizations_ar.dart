@@ -649,4 +649,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get voiceNothingHeard => 'مسمعتش حاجة، جرّب تاني.';
+
+  @override
+  String get freshDaily => 'طازة كل يوم';
+
+  @override
+  String get deliveryOrPickup => 'توصيل أو استلام';
+
+  @override
+  String get cashPayment => 'الدفع كاش';
 }

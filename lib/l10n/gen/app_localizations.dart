@@ -1387,6 +1387,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'معمول بحب في مصر'**
   String get madeInEgypt;
+
+  /// Card payment option
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقة بنكية'**
+  String get payByCard;
+
+  /// Coming soon badge
+  ///
+  /// In ar, this message translates to:
+  /// **'قريباً'**
+  String get cardSoon;
+
+  /// Tapped the card option
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفع بالبطاقة جاي قريب. دلوقتي الدفع كاش.'**
+  String get cardSoonMessage;
 }
 
 class _AppLocalizationsDelegate

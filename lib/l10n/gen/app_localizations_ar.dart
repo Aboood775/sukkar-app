@@ -704,4 +704,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get madeInEgypt => 'معمول بحب في مصر';
+
+  @override
+  String get payByCard => 'بطاقة بنكية';
+
+  @override
+  String get cardSoon => 'قريباً';
+
+  @override
+  String get cardSoonMessage => 'الدفع بالبطاقة جاي قريب. دلوقتي الدفع كاش.';
 }

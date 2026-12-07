@@ -950,5 +950,17 @@
   "madeInEgypt": "معمول بحب في مصر",
   "@madeInEgypt": {
     "description": "Footer"
+  },
+  "payByCard": "بطاقة بنكية",
+  "@payByCard": {
+    "description": "Card payment option"
+  },
+  "cardSoon": "قريباً",
+  "@cardSoon": {
+    "description": "Coming soon badge"
+  },
+  "cardSoonMessage": "الدفع بالبطاقة جاي قريب. دلوقتي الدفع كاش.",
+  "@cardSoonMessage": {
+    "description": "Tapped the card option"
   }
 }

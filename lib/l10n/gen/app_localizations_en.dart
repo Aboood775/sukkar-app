@@ -715,4 +715,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get madeInEgypt => 'Made with love in Egypt';
+
+  @override
+  String get payByCard => 'Bank card';
+
+  @override
+  String get cardSoon => 'Soon';
+
+  @override
+  String get cardSoonMessage =>
+      'Card payment is coming soon. For now, pay in cash.';
 }

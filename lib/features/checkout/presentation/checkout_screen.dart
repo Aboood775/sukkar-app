@@ -14,6 +14,7 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../branches/data/supabase_branches_repository.dart';
 import '../../branches/domain/branch.dart';
 import '../../cart/presentation/cart_providers.dart';
+import 'widgets/card_brand_badges.dart';
 import '../../profile/presentation/profile_providers.dart';
 import '../domain/checkout.dart';
 import 'checkout_providers.dart';
@@ -172,6 +173,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     FieldLabel(text: l10n.payment),
                     GlassCard(
                       radius: 22,
+                      borderColor: t.brand,
                       child: Row(
                         children: [
                           IconSquare(icon: Icons.payments_outlined),
@@ -184,6 +186,59 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                           ),
                           Icon(Icons.check_circle_rounded, color: t.ok),
                         ],
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    // Card payment: shown for the look, not active yet.
+                    GlassCard(
+                      radius: 22,
+                      onTap: () => ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(SnackBar(content: Text(l10n.cardSoonMessage))),
+                      child: Opacity(
+                        opacity: .75,
+                        child: Row(
+                          children: [
+                            IconSquare(icon: Icons.credit_card_rounded),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          l10n.payByCard,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                        decoration: BoxDecoration(
+                                          color: t.warmSoft,
+                                          borderRadius: BorderRadius.circular(99),
+                                        ),
+                                        child: Text(
+                                          l10n.cardSoon,
+                                          style: theme.textTheme.labelSmall?.copyWith(
+                                            color: t.warm,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  const CardBrandBadges(),
+                                ],
+                              ),
+                            ),
+                            Icon(Icons.radio_button_off_rounded, color: t.t3),
+                          ],
+                        ),
                       ),
                     ),
                   ],

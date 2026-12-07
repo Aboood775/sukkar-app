@@ -214,5 +214,8 @@
   "creditPhotos": "Photos from Unsplash",
   "creditMaps": "Maps © OpenStreetMap and CARTO",
   "creditAi": "Assistant powered by Google Gemini",
-  "madeInEgypt": "Made with love in Egypt"
+  "madeInEgypt": "Made with love in Egypt",
+  "payByCard": "Bank card",
+  "cardSoon": "Soon",
+  "cardSoonMessage": "Card payment is coming soon. For now, pay in cash."
 }

@@ -10,8 +10,6 @@ import '../../../core/utils/price_format.dart';
 import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/gen/app_localizations.dart';
-import '../../auth/presentation/auth_providers.dart';
-import '../../auth/presentation/sign_in_prompt.dart';
 import '../domain/order.dart';
 import 'order_status_ui.dart';
 import 'orders_providers.dart';
@@ -23,27 +21,11 @@ class OrdersScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final signedIn = ref.watch(isSignedInProvider);
 
     final title = Padding(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 14),
       child: Text(l10n.myOrders, style: theme.textTheme.displaySmall?.copyWith(fontSize: 30)),
     );
-
-    if (!signedIn) {
-      return SafeArea(
-        bottom: false,
-        child: ListView(
-          children: [
-            title,
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              child: SignInPrompt(body: l10n.signInToSeeOrders, from: AppRoutes.orders),
-            ),
-          ],
-        ),
-      );
-    }
 
     // Keep the realtime channel open while the list is on screen.
     ref.watch(liveOrderStatusesProvider);

@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "appTitle": "العبد",
+  "appTitle": "سكّر",
   "@appTitle": {
     "description": "App name shown in the title bar and launcher"
   },
@@ -454,7 +454,7 @@
   "@signOut": {
     "description": "Sign out button"
   },
-  "authWelcome": "أهلاً بيك في العبد",
+  "authWelcome": "أهلاً بيك في سكّر",
   "@authWelcome": {
     "description": "Auth screen title"
   },
@@ -546,18 +546,6 @@
   "haveAccountSignIn": "أكدت؟ سجّل دخول",
   "@haveAccountSignIn": {
     "description": "Back to sign in after confirming"
-  },
-  "signInToContinue": "سجّل دخولك الأول",
-  "@signInToContinue": {
-    "description": "Signed-out prompt title"
-  },
-  "signInToSeeOrders": "سجّل دخولك عشان تشوف طلباتك وتتابعها لايف.",
-  "@signInToSeeOrders": {
-    "description": "Orders tab signed out"
-  },
-  "signInForProfile": "سجّل دخولك عشان تحفظ بياناتك وعنوانك وتتابع طلباتك.",
-  "@signInForProfile": {
-    "description": "Profile tab signed out"
   },
   "myInfo": "بياناتي",
   "@myInfo": {

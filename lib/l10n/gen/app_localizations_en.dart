@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'El Abd';
+  String get appTitle => 'Sukkar';
 
   @override
   String get navHome => 'Home';
@@ -341,7 +341,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
-  String get authWelcome => 'Welcome to El Abd';
+  String get authWelcome => 'Welcome to Sukkar';
 
   @override
   String get authSubtitle => 'Sign in to order and follow your orders live.';
@@ -411,17 +411,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get haveAccountSignIn => 'Confirmed? Sign in';
-
-  @override
-  String get signInToContinue => 'Sign in first';
-
-  @override
-  String get signInToSeeOrders =>
-      'Sign in to see your orders and track them live.';
-
-  @override
-  String get signInForProfile =>
-      'Sign in to save your details and address and track your orders.';
 
   @override
   String get myInfo => 'My details';

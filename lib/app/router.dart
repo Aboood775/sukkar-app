@@ -35,23 +35,14 @@ abstract final class AppRoutes {
   static String orderPlaced(String id) => '/order/$id/placed';
   static String order(String id) => '/order/$id';
 
-  /// Sign in / sign up; returns to [from] once signed in.
-  static String auth({String? from}) =>
-      from == null ? '/auth' : Uri(path: '/auth', queryParameters: {'from': from}).toString();
-
-  /// Bottom-navigation tabs (they live under the pushed screens).
-  static bool isTab(String location) =>
-      const [home, menu, assistant, orders, profile].contains(Uri.parse(location).path);
-
-  /// Screens that need a real (email) account.
-  static bool requiresAccount(String location) =>
-      location == checkout || location.startsWith('/order/');
+  /// Sign in / sign up: the first screen until there is an account.
+  static const auth = '/auth';
 }
 
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
-  // Re-run redirects whenever the user signs in or out. (Moving on after a
-  // sign-in is the auth screen's job: it knows the stack it was pushed on.)
+  // The whole app sits behind an account, like any shop app: signed out →
+  // the sign-in screen; signed in → Home. Re-run on every sign in / out.
   final signedIn = ValueNotifier(ref.read(isSignedInProvider));
   ref.listen(isSignedInProvider, (_, next) => signedIn.value = next);
   ref.onDispose(signedIn.dispose);
@@ -60,10 +51,11 @@ GoRouter router(Ref ref) {
     initialLocation: AppRoutes.home,
     refreshListenable: signedIn,
     redirect: (context, state) {
-      final location = state.matchedLocation;
-      if (!signedIn.value && AppRoutes.requiresAccount(location)) {
-        return AppRoutes.auth(from: state.uri.toString());
-      }
+      // Read the provider itself: it is always current, the notifier may lag.
+      final isSignedIn = ref.read(isSignedInProvider);
+      final atAuth = state.matchedLocation == AppRoutes.auth;
+      if (!isSignedIn) return atAuth ? null : AppRoutes.auth;
+      if (atAuth) return AppRoutes.home;
       return null;
     },
     routes: [
@@ -93,7 +85,7 @@ GoRouter router(Ref ref) {
       GoRoute(path: AppRoutes.checkout, builder: (context, state) => const CheckoutScreen()),
       GoRoute(
         path: '/auth',
-        builder: (context, state) => AuthScreen(from: state.uri.queryParameters['from']),
+        builder: (context, state) => const AuthScreen(),
       ),
       GoRoute(
         path: '/order/:id',

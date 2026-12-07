@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// App name shown in the title bar and launcher
   ///
   /// In ar, this message translates to:
-  /// **'العبد'**
+  /// **'سكّر'**
   String get appTitle;
 
   /// Bottom nav label: home tab
@@ -713,7 +713,7 @@ abstract class AppLocalizations {
   /// Auth screen title
   ///
   /// In ar, this message translates to:
-  /// **'أهلاً بيك في العبد'**
+  /// **'أهلاً بيك في سكّر'**
   String get authWelcome;
 
   /// Auth screen subtitle
@@ -841,24 +841,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أكدت؟ سجّل دخول'**
   String get haveAccountSignIn;
-
-  /// Signed-out prompt title
-  ///
-  /// In ar, this message translates to:
-  /// **'سجّل دخولك الأول'**
-  String get signInToContinue;
-
-  /// Orders tab signed out
-  ///
-  /// In ar, this message translates to:
-  /// **'سجّل دخولك عشان تشوف طلباتك وتتابعها لايف.'**
-  String get signInToSeeOrders;
-
-  /// Profile tab signed out
-  ///
-  /// In ar, this message translates to:
-  /// **'سجّل دخولك عشان تحفظ بياناتك وعنوانك وتتابع طلباتك.'**
-  String get signInForProfile;
 
   /// Profile info card title
   ///

@@ -5,14 +5,12 @@ import '../../../app/locale_provider.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/pill_button.dart';
-import '../../../app/router.dart';
 import '../../../app/shell_scaffold.dart';
 import '../../../core/errors/error_message.dart';
 import '../../../core/widgets/form_fields.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../auth/presentation/auth_providers.dart';
-import '../../auth/presentation/sign_in_prompt.dart';
 import '../domain/profile.dart';
 import 'profile_providers.dart';
 
@@ -26,7 +24,6 @@ class ProfileScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final locale = ref.watch(appLocaleProvider);
     final themeMode = ref.watch(appThemeModeProvider);
-    final signedIn = ref.watch(isSignedInProvider);
 
     return SafeArea(
       bottom: false,
@@ -35,7 +32,7 @@ class ProfileScreen extends ConsumerWidget {
         children: [
           Text(l10n.navProfile, style: theme.textTheme.displaySmall?.copyWith(fontSize: 30)),
           const SizedBox(height: 18),
-          if (signedIn) const _AccountSection() else SignInPrompt(body: l10n.signInForProfile, from: AppRoutes.profile),
+          const _AccountSection(),
           FieldLabel(text: l10n.settings),
           _SettingCard(
             icon: Icons.dark_mode_outlined,
@@ -73,7 +70,7 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ),
           ),
-          if (signedIn) ...[
+          ...[
             const SizedBox(height: 18),
             PillButton(
               expand: true,

@@ -9,19 +9,14 @@ import 'fakes.dart';
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
-  testWidgets('checkout needs an account: sign in, then land back on checkout', (tester) async {
+  testWidgets('signed out: the app opens on sign in, then lands on Home', (tester) async {
     usePhoneSize(tester);
     final auth = FakeAuthRepository();
     await tester.pumpWidget(await testApp(auth: auth));
     await tester.pumpAndSettle();
 
-    await tapVisible(tester, find.text('بسبوسة').first);
-    await tapVisible(tester, find.text('أضف للسلة'));
-    await tapVisible(tester, find.text('عرض السلة'));
-    await tapVisible(tester, find.text('كمّل الطلب'));
-
-    // Redirected to the auth screen.
-    expect(find.text('أهلاً بيك في العبد'), findsOneWidget);
+    expect(find.text('أهلاً بيك في سكّر'), findsOneWidget);
+    expect(find.byTooltip('الرئيسية'), findsNothing);
 
     // Validation before calling the server.
     await tapVisible(tester, find.widgetWithText(PillButton, 'تسجيل الدخول'));
@@ -35,11 +30,8 @@ void main() {
     await tester.enterText(find.byType(TextField).at(1), 'password');
     await tapVisible(tester, find.widgetWithText(PillButton, 'تسجيل الدخول'));
 
-    // Back where we were going.
-    expect(find.text('راجع الطلب'), findsOneWidget);
-    expect(find.text('أهلاً بيك في العبد'), findsNothing);
-    // Saved address from the profile is prefilled.
-    expect(find.text('شارع الجلاء'), findsWidgets);
+    expect(find.text('أهلاً بيك في سكّر'), findsNothing);
+    expect(find.text('بسبوسة'), findsWidgets);
   });
 
   testWidgets('sign up with email confirmation shows the check-your-email state', (tester) async {
@@ -48,10 +40,7 @@ void main() {
     await tester.pumpWidget(await testApp(auth: auth));
     await tester.pumpAndSettle();
 
-    await openTab(tester, 'حسابي');
-    await tapVisible(tester, find.text('تسجيل الدخول').first);
     await tapVisible(tester, find.text('حساب جديد'));
-
     await tester.enterText(find.byType(TextField).at(0), 'منى أحمد');
     await tester.enterText(find.byType(TextField).at(1), 'mona@example.com');
     await tester.enterText(find.byType(TextField).at(2), 'password');
@@ -87,7 +76,7 @@ void main() {
     expect(find.text('الطيار خرج بطلبك وفي الطريق ليك.'), findsOneWidget);
   });
 
-  testWidgets('signed out: orders tab asks to sign in; profile signs out', (tester) async {
+  testWidgets('profile saves details; signing out goes back to sign in', (tester) async {
     usePhoneSize(tester);
     final profile = FakeProfileRepository();
     await tester.pumpWidget(await testApp(profile: profile));
@@ -102,9 +91,6 @@ void main() {
 
     await tapVisible(tester, find.text('تسجيل الخروج'));
     await tapVisible(tester, find.text('تسجيل الخروج').last);
-    expect(find.text('سجّل دخولك الأول'), findsOneWidget);
-
-    await openTab(tester, 'طلباتي');
-    expect(find.text('سجّل دخولك عشان تشوف طلباتك وتتابعها لايف.'), findsOneWidget);
+    expect(find.text('أهلاً بيك في سكّر'), findsOneWidget);
   });
 }

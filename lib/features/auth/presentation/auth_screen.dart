@@ -1,10 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/router.dart';
 import '../../../app/theme.dart';
 import '../../../core/errors/error_message.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/form_fields.dart';
 import '../../../core/widgets/glass.dart';
 import '../../../core/widgets/pill_button.dart';
@@ -12,13 +11,10 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../domain/auth.dart';
 import 'auth_providers.dart';
 
-/// Email sign in / sign up. The router sends people here from screens that
-/// need an account and takes them back once they're signed in.
+/// Email sign in / sign up: the first screen until there is an account. The
+/// router moves on to Home as soon as a session exists (form or email link).
 class AuthScreen extends ConsumerStatefulWidget {
-  const AuthScreen({super.key, this.from});
-
-  /// Where to continue once signed in (e.g. `/checkout`).
-  final String? from;
+  const AuthScreen({super.key});
 
   @override
   ConsumerState<AuthScreen> createState() => _AuthScreenState();
@@ -87,37 +83,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     }
   }
 
-  /// Signed in (by the form, or by the email link opening the app): carry on
-  /// to where the person was heading.
-  void _continue() {
-    final from = widget.from;
-    if (from == null || !from.startsWith('/') || AppRoutes.isTab(from)) {
-      if (context.canPop()) {
-        context.pop();
-      } else {
-        context.go(from ?? AppRoutes.profile);
-      }
-    } else {
-      context.pushReplacement(from);
-    }
-  }
-
-  void _close() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.home);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final t = context.tokens;
     final theme = Theme.of(context);
-    ref.listen(isSignedInProvider, (was, now) {
-      if (now && !(was ?? false)) _continue();
-    });
     final status = ref.watch(authControllerProvider);
     final busy = status.isLoading;
     final waitingForLink = status.value == SignUpResult.confirmationSent;
@@ -127,14 +97,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
         child: SafeArea(
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 6, 18, 0),
-                child: Row(
-                  children: [
-                    RoundIconButton(icon: Icons.arrow_back_rounded, tooltip: l10n.back, onPressed: _close),
-                  ],
-                ),
-              ),
               Expanded(
                 child: waitingForLink
                     ? _ConfirmationSent(
@@ -145,8 +107,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                       )
                     : AutofillGroup(
                         child: ListView(
-                          padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+                          padding: const EdgeInsets.fromLTRB(18, 24, 18, 24),
                           children: [
+                            const Center(child: AppLogo(size: 120)),
+                            const SizedBox(height: 22),
                             Text(l10n.authWelcome, style: theme.textTheme.displaySmall?.copyWith(fontSize: 30)),
                             const SizedBox(height: 6),
                             Text(l10n.authSubtitle, style: theme.textTheme.bodyLarge?.copyWith(color: t.t2)),

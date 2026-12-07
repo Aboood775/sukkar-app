@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'العبد';
+  String get appTitle => 'سكّر';
 
   @override
   String get navHome => 'الرئيسية';
@@ -341,7 +341,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signOut => 'تسجيل الخروج';
 
   @override
-  String get authWelcome => 'أهلاً بيك في العبد';
+  String get authWelcome => 'أهلاً بيك في سكّر';
 
   @override
   String get authSubtitle => 'سجّل دخولك عشان تطلب وتتابع طلباتك لحظة بلحظة.';
@@ -410,16 +410,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get haveAccountSignIn => 'أكدت؟ سجّل دخول';
-
-  @override
-  String get signInToContinue => 'سجّل دخولك الأول';
-
-  @override
-  String get signInToSeeOrders => 'سجّل دخولك عشان تشوف طلباتك وتتابعها لايف.';
-
-  @override
-  String get signInForProfile =>
-      'سجّل دخولك عشان تحفظ بياناتك وعنوانك وتتابع طلباتك.';
 
   @override
   String get myInfo => 'بياناتي';

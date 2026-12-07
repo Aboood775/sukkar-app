@@ -210,7 +210,7 @@ class _AvatarButton extends StatelessWidget {
             gradient: LinearGradient(colors: [t.brand, t.brand2]),
             border: Border.all(color: t.pop, width: 2),
           ),
-          child: const Icon(Icons.person_rounded, color: Colors.white, size: 22),
+          child: Icon(Icons.person_rounded, color: t.onBrand, size: 22),
         ),
       ),
     );

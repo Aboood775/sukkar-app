@@ -100,7 +100,7 @@ class _NavButton extends StatelessWidget {
     final Decoration? decoration = switch ((orb, selected)) {
       (true, _) => BoxDecoration(
           shape: BoxShape.circle,
-          gradient: RadialGradient(center: const Alignment(-.3, -.4), colors: [const Color(0xFFF6C88A), t.warmGrad2]),
+          gradient: RadialGradient(center: const Alignment(-.3, -.4), colors: [t.accent1, t.accent2]),
           boxShadow: selected
               ? [BoxShadow(color: t.warmGrad2.withValues(alpha: .6), blurRadius: 16, offset: const Offset(0, 6), spreadRadius: -4)]
               : null,
@@ -112,7 +112,7 @@ class _NavButton extends StatelessWidget {
         ),
       _ => null,
     };
-    final color = orb || selected ? Colors.white : t.t2;
+    final color = orb ? t.onAccent : selected ? t.onBrand : t.t2;
 
     return Semantics(
       selected: selected,

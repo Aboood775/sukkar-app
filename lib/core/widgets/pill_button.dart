@@ -33,7 +33,7 @@ class PillButton extends StatelessWidget {
     final t = context.tokens;
     final enabled = onPressed != null;
     final (List<Color>? gradient, Color fg, Color? shadow, Color? fill) = switch (variant) {
-      PillVariant.primary => ([t.brand2, t.brand], Colors.white, t.brand, null),
+      PillVariant.primary => ([t.accent1, t.accent2], t.onAccent, t.accent2, null),
       PillVariant.warm => ([t.warmGrad1, t.warmGrad2], Colors.white, t.warmGrad2, null),
       PillVariant.neutral => (null, t.tx, null, t.s2),
       PillVariant.danger => (null, t.error, null, Colors.transparent),

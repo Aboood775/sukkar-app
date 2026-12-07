@@ -15,7 +15,7 @@ abstract final class AppTheme {
       seedColor: t.brand,
       brightness: brightness,
       primary: t.brand,
-      onPrimary: Colors.white,
+      onPrimary: t.onBrand,
       secondary: t.warm,
       error: t.error,
       surface: t.bg,

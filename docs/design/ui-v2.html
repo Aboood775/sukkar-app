@@ -8,36 +8,41 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">
 <style>
-  /* Tokens mirror Wakel's system; blue -> burgundy, orange -> caramel gold. */
+  /* Wakel's token system with El Abd's own palette (from elabdfoods.com):
+     pink #E5AAB9 / #D9829B, cocoa #683A2A, dark chocolate #24140F,
+     orange #F0853F, peach/blush backgrounds #FDF0E7 / #F8F0ED.
+     --b = brand (cocoa in light, pink in dark), --a = pink button fill. */
   .lt {
-    --bg: #F4EEE7; --bg2: #FAF6F1;
-    --s1: rgba(60,20,25,.03); --s2: rgba(60,20,25,.05); --s3: rgba(60,20,25,.08);
-    --bd: rgba(60,20,25,.08); --bd2: rgba(60,20,25,.14);
-    --tx: #1B1012; --t2: rgba(27,16,18,.62); --t3: rgba(27,16,18,.42); --t4: rgba(27,16,18,.22);
-    --b: #8E1F32; --b2: #B23A4E; --b3: #E9B7BF; --bs: rgba(142,31,50,.09);
+    --bg: #FCF4F0; --bg2: #FFFFFF;
+    --s1: rgba(36,20,15,.03); --s2: rgba(36,20,15,.05); --s3: rgba(36,20,15,.08);
+    --bd: rgba(104,58,42,.1); --bd2: rgba(104,58,42,.18);
+    --tx: #24140F; --t2: rgba(36,20,15,.66); --t3: rgba(36,20,15,.45); --t4: rgba(36,20,15,.22);
+    --b: #683A2A; --b2: #8B5743; --b3: #E5AAB9; --bs: rgba(104,58,42,.09); --onb: #FFFFFF;
+    --a1: #EDBBC8; --a2: #D9829B; --ona: #4A2418;
     --ok: #16A34A; --oks: rgba(22,163,74,.1);
-    --wn: #C77A12; --wns: rgba(199,122,18,.11); --wg1: #F0A93B; --wg2: #D9851A;
+    --wn: #D96A20; --wns: rgba(240,133,66,.14); --wg1: #F59A5B; --wg2: #E0742B;
     --er: #E5484D;
-    --card: rgba(255,255,255,.8);
-    --cardS: inset 0 1px 0 #fff, 0 0 0 1px rgba(60,20,25,.07), 0 24px 50px -30px rgba(110,40,30,.3);
-    --pop: #FFFFFF; --mono: #F7F2EC;
-    --glow1: rgba(233,183,191,.55); --glow2: rgba(240,200,140,.45);
-    --nav: rgba(255,255,255,.78);
+    --card: rgba(255,255,255,.86);
+    --cardS: inset 0 1px 0 #fff, 0 0 0 1px rgba(104,58,42,.08), 0 24px 50px -30px rgba(104,58,42,.32);
+    --pop: #FFFFFF; --mono: #FDF6F2;
+    --glow1: rgba(229,170,185,.6); --glow2: rgba(253,220,196,.75);
+    --nav: rgba(255,255,255,.82);
   }
   .dk {
-    --bg: #080506; --bg2: #0E0A0B;
+    --bg: #110A08; --bg2: #180F0C;
     --s1: rgba(255,255,255,.035); --s2: rgba(255,255,255,.065); --s3: rgba(255,255,255,.1);
-    --bd: rgba(255,255,255,.075); --bd2: rgba(255,255,255,.13);
-    --tx: #FBF4F1; --t2: rgba(250,238,234,.64); --t3: rgba(250,238,234,.4); --t4: rgba(250,238,234,.22);
-    --b: #C9364E; --b2: #E0607A; --b3: #F3B4C0; --bs: rgba(201,54,78,.18);
+    --bd: rgba(255,240,235,.08); --bd2: rgba(255,240,235,.14);
+    --tx: #FBF1EC; --t2: rgba(251,241,236,.66); --t3: rgba(251,241,236,.42); --t4: rgba(251,241,236,.22);
+    --b: #E5AAB9; --b2: #F2C6D1; --b3: #E5AAB9; --bs: rgba(229,170,185,.16); --onb: #2A140F;
+    --a1: #F0C1CD; --a2: #DE8FA6; --ona: #2A140F;
     --ok: #3DDC84; --oks: rgba(61,220,132,.14);
-    --wn: #FFB24D; --wns: rgba(255,178,77,.14); --wg1: #FFB24D; --wg2: #F08A1C;
+    --wn: #F59A5B; --wns: rgba(245,154,91,.15); --wg1: #F7A86E; --wg2: #E9772F;
     --er: #FF5F5A;
-    --card: rgba(255,255,255,.045);
-    --cardS: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(255,255,255,.07), 0 40px 80px -40px rgba(0,0,0,.9);
-    --pop: #161012; --mono: rgba(0,0,0,.35);
-    --glow1: rgba(160,30,55,.55); --glow2: rgba(120,40,20,.35);
-    --nav: rgba(30,22,24,.82);
+    --card: rgba(255,245,240,.05);
+    --cardS: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(255,240,235,.07), 0 40px 80px -40px rgba(0,0,0,.9);
+    --pop: #1C120F; --mono: rgba(0,0,0,.35);
+    --glow1: rgba(160,80,95,.45); --glow2: rgba(130,70,40,.35);
+    --nav: rgba(36,24,20,.85);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'IBM Plex Sans Arabic', -apple-system, sans-serif; background: #EDE7E0; color: #1B1012; }
@@ -46,7 +51,7 @@
 
   .board { padding: 64px 48px 72px; position: relative; overflow: hidden; }
   .board.lt { background: radial-gradient(60% 50% at 80% 100%, var(--glow1), transparent 70%), radial-gradient(50% 40% at 10% 0%, var(--glow2), transparent 70%), var(--bg2); }
-  .board.dk { background: radial-gradient(50% 45% at 70% 100%, var(--glow1), transparent 70%), #050304; color: var(--tx); }
+  .board.dk { background: radial-gradient(50% 45% at 70% 100%, var(--glow1), transparent 70%), #0B0605; color: var(--tx); }
   .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--t3); text-transform: uppercase; }
   .board h1 { font-size: 44px; font-weight: 600; letter-spacing: -.035em; color: var(--tx); margin: 8px 0 8px; }
   .board .lead { font-size: 15px; color: var(--t2); max-width: 560px; line-height: 1.7; }
@@ -83,7 +88,7 @@
   .round { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; position: relative; }
   .round .ms { font-size: 19px; }
   .round .rd { position: absolute; top: 8px; left: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--er); box-shadow: 0 0 0 2px var(--card); }
-  .avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--b), var(--b2)); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 15px; box-shadow: 0 0 0 2px var(--pop); }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--b), var(--b2)); color: var(--onb); display: grid; place-items: center; font-weight: 600; font-size: 15px; box-shadow: 0 0 0 2px var(--pop); }
   .greet { font-size: 32px; font-weight: 500; letter-spacing: -.04em; line-height: 1.15; margin-bottom: 14px; }
 
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
@@ -118,7 +123,7 @@
   .btn .ms { font-size: 18px; }
   .btn.neutral { background: var(--s2); box-shadow: inset 0 0 0 1px var(--bd); color: var(--tx); }
   .btn.warm { background: linear-gradient(180deg, var(--wg1), var(--wg2)); color: #fff; box-shadow: 0 8px 20px -8px var(--wg2), inset 0 1px 0 rgba(255,255,255,.35); }
-  .btn.prim { background: linear-gradient(180deg, var(--b2), var(--b)); color: #fff; box-shadow: 0 10px 24px -10px var(--b), inset 0 1px 0 rgba(255,255,255,.3); }
+  .btn.prim { background: linear-gradient(180deg, var(--a1), var(--a2)); color: var(--ona); font-weight: 600; box-shadow: 0 10px 24px -10px var(--a2), inset 0 1px 0 rgba(255,255,255,.45); }
   .btn.big { height: 54px; font-size: 17px; border-radius: 99px; }
   .btn.ghost { color: var(--er); font-size: 15px; height: 40px; }
 
@@ -137,9 +142,9 @@
   /* nav pill */
   .nav { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 99px; background: var(--nav); box-shadow: var(--cardS); backdrop-filter: blur(20px); z-index: 8; }
   .nav span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--t2); }
-  .nav span.on { background: var(--b); color: #fff; box-shadow: 0 8px 18px -6px var(--b); }
+  .nav span.on { background: var(--b); color: var(--onb); box-shadow: 0 8px 18px -6px var(--b); }
   .nav span.on .ms, .nav span.orb .ms { font-variation-settings: 'FILL' 1; }
-  .nav span.orb { background: radial-gradient(circle at 35% 30%, #F6C88A, var(--wg2) 70%); color: #fff; }
+  .nav span.orb { background: radial-gradient(circle at 35% 30%, var(--a1), var(--a2) 70%); color: var(--ona); }
 
   /* products */
   .chips { display: flex; gap: 6px; margin-bottom: 12px; overflow: hidden; }
@@ -241,8 +246,8 @@
   .tl.done:not(:last-child)::before { background: var(--b); }
   .tl .dt { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--s2); box-shadow: inset 0 0 0 1px var(--bd); color: var(--t3); flex: none; }
   .tl .dt .ms { font-size: 16px; }
-  .tl.done .dt { background: var(--b); color: #fff; box-shadow: none; }
-  .tl.now .dt { background: var(--b); color: #fff; box-shadow: 0 0 0 6px var(--bs); }
+  .tl.done .dt { background: var(--b); color: var(--onb); box-shadow: none; }
+  .tl.now .dt { background: var(--b); color: var(--onb); box-shadow: 0 0 0 6px var(--bs); }
   .tl b { font-size: 14.5px; font-weight: 600; display: block; }
   .tl small { font-size: 12.5px; color: var(--t3); }
   .eta-big { font-size: 44px; font-weight: 500; letter-spacing: -.045em; font-variant-numeric: tabular-nums; line-height: 1; }
@@ -564,7 +569,7 @@
     dk.querySelector('h1').textContent = 'ونفس الإحساس في الدارك.';
     dk.querySelector('.lead').textContent = 'نفس الشاشات بالظبط، والتطبيق بيمشي مع وضع الموبايل أو تختار بنفسك.';
     document.querySelectorAll('.cap').forEach(c => { c.textContent = c.textContent.replace(/\s*\(.*\)\s*/, ''); });
-    document.body.style.background = '#050304';
+    document.body.style.background = '#0B0605';
   }
 
   fetch('catalog_images.json').then(r => r.json()).then(m => {

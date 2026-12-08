@@ -1373,7 +1373,7 @@ abstract class AppLocalizations {
   /// Credit
   ///
   /// In ar, this message translates to:
-  /// **'الخرائط © OpenStreetMap و CARTO'**
+  /// **'الخرائط © OpenStreetMap'**
   String get creditMaps;
 
   /// Credit

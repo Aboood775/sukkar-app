@@ -31,7 +31,7 @@ Real screenshots from an Android phone (system bars removed). The framed showcas
   (`elabdconcept://auth-callback`), profile (name, phone, default address).
 - **Orders** — history and a live status timeline over Supabase Realtime
   (received → preparing → on the way / ready → delivered).
-- **Branches map** — OpenStreetMap (CARTO light/dark tiles), nearest branch from the phone's
+- **Branches map** — OpenStreetMap tiles (inverted in dark mode), nearest branch from the phone's
   location, open-now, call and directions.
 - **AI assistant** — chat in Egyptian Arabic; it searches the real menu, recommends with product
   cards, and adds to the cart as undoable chips. **Hold-to-talk** voice input.
@@ -98,7 +98,7 @@ supabase/
 | Models | freezed + json_serializable |
 | Backend | Supabase — Postgres + RLS, Auth, Realtime, Storage, Edge Functions (Deno) |
 | AI | Google Gemini via Edge Functions (key only in Supabase secrets) |
-| Maps & location | flutter_map, OpenStreetMap / CARTO tiles, geolocator |
+| Maps & location | flutter_map, OpenStreetMap tiles, geolocator |
 | Voice | speech_to_text (Arabic, Egypt when available) |
 | i18n | flutter_localizations + ARB, RTL everywhere |
 
@@ -183,5 +183,4 @@ recommendations).
 
 ## Credits
 
-Food photos from [Unsplash](https://unsplash.com/license) · map data © OpenStreetMap contributors,
-tiles © CARTO · assistant by Google Gemini.
+Food photos from [Unsplash](https://unsplash.com/license) · map data and tiles © OpenStreetMap contributors · assistant by Google Gemini.

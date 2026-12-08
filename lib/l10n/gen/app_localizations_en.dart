@@ -708,7 +708,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditPhotos => 'Photos from Unsplash';
 
   @override
-  String get creditMaps => 'Maps © OpenStreetMap and CARTO';
+  String get creditMaps => 'Maps © OpenStreetMap contributors';
 
   @override
   String get creditAi => 'Assistant powered by Google Gemini';

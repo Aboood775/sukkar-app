@@ -18,7 +18,7 @@ import '../domain/geo.dart';
 import 'branch_details_sheet.dart';
 import 'branches_providers.dart';
 
-/// All branches on a map (OpenStreetMap via CARTO tiles), nearest first.
+/// All branches on a map (OpenStreetMap tiles), nearest first.
 /// With [pickMode] (opened from checkout) choosing a branch returns it.
 class BranchesScreen extends ConsumerStatefulWidget {
   const BranchesScreen({super.key, this.pickMode = false});
@@ -153,12 +153,12 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
               ),
               children: [
                 if (tiles)
+                  // OpenStreetMap's own tiles (CARTO now needs an API key and
+                  // watermarks keyless requests). Dark mode inverts them.
                   TileLayer(
-                    urlTemplate:
-                        'https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png',
-                    subdomains: const ['a', 'b', 'c', 'd'],
-                    retinaMode: RetinaMode.isHighDensity(context),
+                    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                     userAgentPackageName: 'com.concept.elabd.elabd_concept',
+                    tileBuilder: dark ? darkModeTileBuilder : null,
                   ),
                 MarkerLayer(
                   markers: [
@@ -241,7 +241,7 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
                   Padding(
                     padding: const EdgeInsetsDirectional.only(start: 18, bottom: 6),
                     child: Text(
-                      '© OpenStreetMap · © CARTO',
+                      '© OpenStreetMap contributors',
                       textDirection: TextDirection.ltr,
                       style: theme.textTheme.labelSmall?.copyWith(color: t.t3, fontSize: 10),
                     ),

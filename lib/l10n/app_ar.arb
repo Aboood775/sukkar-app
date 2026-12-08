@@ -939,7 +939,7 @@
   "@creditPhotos": {
     "description": "Credit"
   },
-  "creditMaps": "الخرائط © OpenStreetMap و CARTO",
+  "creditMaps": "الخرائط © OpenStreetMap",
   "@creditMaps": {
     "description": "Credit"
   },

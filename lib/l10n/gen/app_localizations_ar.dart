@@ -697,7 +697,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get creditPhotos => 'الصور من Unsplash';
 
   @override
-  String get creditMaps => 'الخرائط © OpenStreetMap و CARTO';
+  String get creditMaps => 'الخرائط © OpenStreetMap';
 
   @override
   String get creditAi => 'المساعد شغال بـ Google Gemini';

@@ -19,9 +19,9 @@ language; English is fully supported. Light and dark themes.
 
 **Light**
 
-| Home | Cakes | Product | Cart | Checkout | Confirm |
-|---|---|---|---|---|---|
-| <img src="docs/screenshots/iphone/light-01-home.jpg" width="130"> | <img src="docs/screenshots/iphone/light-02-cakes.jpg" width="130"> | <img src="docs/screenshots/iphone/light-03-product.jpg" width="130"> | <img src="docs/screenshots/iphone/light-04-cart.jpg" width="130"> | <img src="docs/screenshots/iphone/light-05-checkout.jpg" width="130"> | <img src="docs/screenshots/iphone/light-06-confirm.jpg" width="130"> |
+| Sign up / Sign in | Home | Cakes | Product | Cart | Checkout | Confirm |
+|---|---|---|---|---|---|---|
+| <img src="docs/screenshots/iphone/light-00-auth.jpg" width="130"> | <img src="docs/screenshots/iphone/light-01-home.jpg" width="130"> | <img src="docs/screenshots/iphone/light-02-cakes.jpg" width="130"> | <img src="docs/screenshots/iphone/light-03-product.jpg" width="130"> | <img src="docs/screenshots/iphone/light-04-cart.jpg" width="130"> | <img src="docs/screenshots/iphone/light-05-checkout.jpg" width="130"> | <img src="docs/screenshots/iphone/light-06-confirm.jpg" width="130"> |
 
 | Order placed | Live tracking | My orders | Branches map | Assistant | Follow-up |
 |---|---|---|---|---|---|
@@ -29,9 +29,9 @@ language; English is fully supported. Light and dark themes.
 
 **Dark**
 
-| Home | Cakes | Product | Cart | Checkout | Confirm |
-|---|---|---|---|---|---|
-| <img src="docs/screenshots/iphone/dark-01-home.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-02-cakes.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-03-product.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-04-cart.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-05-checkout.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-06-confirm.jpg" width="130"> |
+| Sign up / Sign in | Home | Cakes | Product | Cart | Checkout | Confirm |
+|---|---|---|---|---|---|---|
+| <img src="docs/screenshots/iphone/dark-00-auth.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-01-home.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-02-cakes.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-03-product.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-04-cart.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-05-checkout.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-06-confirm.jpg" width="130"> |
 
 | Order placed | Live tracking | My orders | Branches map | Assistant | Follow-up |
 |---|---|---|---|---|---|

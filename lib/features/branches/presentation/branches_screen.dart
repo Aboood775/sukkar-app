@@ -198,15 +198,12 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: _Solid(
+                      child: GlassCard(
                         radius: 99,
-                        child: GlassCard(
-                          radius: 99,
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                          child: Text(
-                            l10n.branchesTitle,
-                            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-                          ),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        child: Text(
+                          l10n.branchesTitle,
+                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                         ),
                       ),
                     ),
@@ -300,71 +297,67 @@ class _BranchCard extends StatelessWidget {
     final branch = nearby.branch;
     final open = branch.isOpenAt(DateTime.now());
 
-    // Over the map the glass needs a solid surface, or streets show through.
-    return _Solid(
+    return GlassCard(
       radius: 24,
-      child: GlassCard(
-        radius: 24,
-        borderColor: selected ? t.brand : null,
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    context.pick(branch.nameAr, branch.nameEn),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+      borderColor: selected ? t.brand : null,
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.pick(branch.nameAr, branch.nameEn),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+              ),
+              if (nearest) BranchBadge(label: l10n.nearestToYou, color: t.ok, background: t.okSoft),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${context.pick(branch.cityAr, branch.cityEn)} · ${branch.address}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: t.t2),
+          ),
+          const Spacer(),
+          Row(
+            children: [
+              if (open != null)
+                BranchBadge(
+                  label: open ? l10n.openNow : l10n.closedNow,
+                  color: open ? t.ok : t.error,
+                  background: open ? t.okSoft : t.error.withValues(alpha: .1),
+                ),
+              const SizedBox(width: 8),
+              const Spacer(),
+              if (nearby.km case final km?)
+                Flexible(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.near_me_outlined, size: 16, color: t.brand),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          l10n.distanceKm(formatKm(km)),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(color: t.brand, fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                if (nearest) BranchBadge(label: l10n.nearestToYou, color: t.ok, background: t.okSoft),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '${context.pick(branch.cityAr, branch.cityEn)} · ${branch.address}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(color: t.t2),
-            ),
-            const Spacer(),
-            Row(
-              children: [
-                if (open != null)
-                  BranchBadge(
-                    label: open ? l10n.openNow : l10n.closedNow,
-                    color: open ? t.ok : t.error,
-                    background: open ? t.okSoft : t.error.withValues(alpha: .1),
-                  ),
-                const SizedBox(width: 8),
-                const Spacer(),
-                if (nearby.km case final km?)
-                  Flexible(
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.near_me_outlined, size: 16, color: t.brand),
-                        const SizedBox(width: 4),
-                        Flexible(
-                          child: Text(
-                            l10n.distanceKm(formatKm(km)),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall?.copyWith(color: t.brand, fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                const SizedBox(width: 8),
-                Icon(Icons.chevron_right_rounded, color: t.t3),
-              ],
-            ),
-          ],
-        ),
+              const SizedBox(width: 8),
+              Icon(Icons.chevron_right_rounded, color: t.t3),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -439,19 +432,5 @@ class _MeDot extends StatelessWidget {
       border: Border.all(color: Colors.white, width: 3),
       boxShadow: [BoxShadow(color: const Color(0xFF2F80ED).withValues(alpha: .3), spreadRadius: 8)],
     ),
-  );
-}
-
-/// Opaque page-coloured backing for glass cards that float over the map.
-class _Solid extends StatelessWidget {
-  const _Solid({required this.radius, required this.child});
-
-  final double radius;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(color: context.tokens.pop, borderRadius: BorderRadius.circular(radius)),
-    child: child,
   );
 }

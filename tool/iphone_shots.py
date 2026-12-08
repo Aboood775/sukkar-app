@@ -20,6 +20,8 @@ def band(row: Image.Image, height: int) -> Image.Image:
 
 def convert(src: Path) -> tuple[Image.Image, tuple[int, int, int]]:
     im = Image.open(src).convert('RGB')
+    if im.size != (W, 2340):  # e.g. a phone screenshot shared at a smaller size
+        im = im.resize((W, 2340), Image.LANCZOS)
     content = im.crop((0, STATUS, W, im.height - NAV))
     h = content.height
     out = Image.new('RGB', (W, TOP + h + BOTTOM))

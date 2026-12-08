@@ -94,5 +94,13 @@
  "dark-12-assistant-follow-up": {
   "top": "#482624",
   "ink": "light"
+ },
+ "dark-00-auth": {
+  "top": "#472524",
+  "ink": "light"
+ },
+ "light-00-auth": {
+  "top": "#f5d5d1",
+  "ink": "dark"
  }
 }

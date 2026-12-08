@@ -7,6 +7,8 @@ usage: python tool/showcase.py
 import json
 from pathlib import Path
 
+# First screen differs per theme: sign-up in light, sign-in in dark.
+AUTH = {'light': 'حساب جديد', 'dark': 'تسجيل الدخول'}
 SCREENS = [
     ('01-home', 'الرئيسية'), ('02-cakes', 'التورت'), ('03-product', 'تفاصيل المنتج'),
     ('04-cart', 'السلة'), ('05-checkout', 'الدفع'), ('06-confirm', 'تأكيد الطلب'),
@@ -40,8 +42,9 @@ def phone(mode: str, key: str, caption: str, meta: dict) -> str:
 
 def section(mode: str, meta: dict) -> str:
     eyebrow, title, sub = COPY[mode]
-    phones = [phone(mode, k, c, meta) for k, c in SCREENS]
-    rows = '\n'.join(f'    <div class="row">\n' + '\n'.join(phones[i:i + 6]) + '\n    </div>' for i in (0, 6))
+    screens = [('00-auth', AUTH[mode]), *SCREENS]
+    phones = [phone(mode, k, c, meta) for k, c in screens]
+    rows = '\n'.join('    <div class="row">\n' + '\n'.join(part) + '\n    </div>' for part in (phones[:7], phones[7:]))
     return f'''  <section class="{mode}" id="{mode}">
     <div class="eyebrow">{eyebrow}</div>
     <h1>{title}</h1>
@@ -51,7 +54,7 @@ def section(mode: str, meta: dict) -> str:
 
 CSS = '''
   * { box-sizing: border-box; margin: 0; }
-  body { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; width: 2160px; }
+  body { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; width: 2420px; }
   body.only-light .dark, body.only-dark .light { display: none; }
   section { padding: 70px 80px 40px; }
   .light { background: radial-gradient(90% 60% at 85% 0%, #fbe3e6 0%, rgba(251,227,230,0) 60%), linear-gradient(180deg, #fdf6f2 0%, #f6e4df 100%); color: #24140f; }
@@ -77,14 +80,14 @@ CSS = '''
   .btn.vol-down { left: -3px; top: 220px; height: 48px; }
   .btn.power { right: -3px; top: 176px; height: 76px; }
   .status { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; align-items: center;
-    justify-content: space-between; padding: 6px 26px 0 34px; direction: ltr; }
+    justify-content: space-between; padding: 5px 24px 0 36px; direction: ltr; }
   .status.ink-dark { color: #000; fill: #000; stroke: #000; }
   .status.ink-light { color: #fff; fill: #fff; stroke: #fff; }
-  .time { font: 600 15px/1 -apple-system, "SF Pro Text", "Segoe UI", sans-serif; letter-spacing: -.2px; }
+  .time { font: 600 13.5px/1 -apple-system, "SF Pro Text", "Segoe UI", sans-serif; letter-spacing: -.2px; }
   .island { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 92px; height: 27px; border-radius: 16px; background: #000; }
-  .icons { display: flex; gap: 5px; align-items: center; }
-  .icons svg { height: 11px; width: auto; }
-  .icons svg:last-child { height: 12px; }
+  .icons { display: flex; gap: 3.5px; align-items: center; }
+  .icons svg { height: 8.5px; width: auto; }
+  .icons svg:last-child { height: 9.5px; }
   .home-bar { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); width: 108px; height: 5px; border-radius: 3px; }
   .home-bar.ink-dark { background: rgba(0,0,0,.82); }
   .home-bar.ink-light { background: rgba(255,255,255,.85); }

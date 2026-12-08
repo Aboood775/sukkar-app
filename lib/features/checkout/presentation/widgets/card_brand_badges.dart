@@ -28,13 +28,13 @@ class _Chip extends StatelessWidget {
         height: 26,
         constraints: const BoxConstraints(minWidth: 44),
         padding: const EdgeInsets.symmetric(horizontal: 7),
-        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(6),
           border: Border.all(color: const Color(0x1F000000)),
         ),
-        child: child,
+        // Center with widthFactor keeps the chip as narrow as its mark.
+        child: Center(widthFactor: 1, child: child),
       );
 }
 

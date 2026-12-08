@@ -11,9 +11,15 @@ language; English is fully supported. Light and dark themes.
 
 ## Screenshots
 
-| Home | Product | Assistant | Order tracking | Branches |
-|---|---|---|---|---|
-| _add `docs/screenshots/home.png`_ | _add `product.png`_ | _add `assistant.png`_ | _add `tracking.png`_ | _add `branches.png`_ |
+![Sukkar in light and dark](docs/screenshots/sukkar-light-dark.jpg)
+
+| | Home | Menu | Product | Checkout | Confirm | Assistant |
+|---|---|---|---|---|---|---|
+| Light | <img src="docs/screenshots/light/1-home.png" width="120"> | <img src="docs/screenshots/light/2-menu.png" width="120"> | <img src="docs/screenshots/light/3-product.png" width="120"> | <img src="docs/screenshots/light/4-checkout.png" width="120"> | <img src="docs/screenshots/light/5-confirm.png" width="120"> | <img src="docs/screenshots/light/6-assistant.png" width="120"> |
+| Dark | <img src="docs/screenshots/dark/1-home.png" width="120"> | <img src="docs/screenshots/dark/2-menu.png" width="120"> | <img src="docs/screenshots/dark/3-product.png" width="120"> | <img src="docs/screenshots/dark/4-checkout.png" width="120"> | <img src="docs/screenshots/dark/5-confirm.png" width="120"> | <img src="docs/screenshots/dark/6-assistant.png" width="120"> |
+
+Real screenshots from an Android phone (system bars removed). The framed showcase is
+`docs/design/showcase.html`, rendered with headless Chrome.
 
 ## Features
 

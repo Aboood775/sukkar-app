@@ -88,6 +88,8 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
+        persist: false,
+        duration: const Duration(seconds: 6),
         action: failure == LocationFailure.unavailable || failure == LocationFailure.denied
             ? null
             : SnackBarAction(

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سكّر — Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Real app screenshots (system bars removed) in iPhone-style frames. */
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; width: 2000px; }
+  section { padding: 64px 72px 56px; }
+  .light { background: linear-gradient(180deg, #fcf4f0 0%, #f6e3df 100%); color: #24140f; }
+  .dark  { background: radial-gradient(120% 90% at 50% 110%, #4a1f24 0%, #110a08 55%); color: #fbf1ec; }
+  .eyebrow { font: 600 13px/1 "IBM Plex Sans Arabic"; letter-spacing: .22em; opacity: .55; direction: ltr; text-align: left; }
+  h1 { font-size: 56px; font-weight: 700; letter-spacing: -1px; margin-top: 10px; }
+  .sub { font-size: 19px; opacity: .7; margin-top: 6px; }
+  .row { display: flex; gap: 34px; justify-content: center; margin-top: 44px; }
+  .phone { width: 280px; text-align: center; }
+  .frame { background: #0b0b0c; border-radius: 52px; padding: 11px; box-shadow: 0 0 0 2px #2a2a2e, 0 30px 60px rgba(60,20,10,.28); }
+  .dark .frame { box-shadow: 0 0 0 2px #3a2a2c, 0 30px 70px rgba(0,0,0,.6); }
+  .screen { position: relative; border-radius: 42px; overflow: hidden; background: #000; }
+  .screen img { display: block; width: 100%; }
+  .status { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 26px; position: relative; direction: ltr; }
+  .status.dark { color: #111; fill: #111; stroke: #111; }
+  .status.light { color: #fff; fill: #fff; stroke: #fff; }
+  .time { font: 600 14px/1 -apple-system, "Segoe UI", sans-serif; }
+  .island { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); width: 86px; height: 24px; border-radius: 14px; background: #000; }
+  .icons { display: flex; gap: 5px; align-items: center; }
+  .icons svg { height: 11px; width: auto; }
+  .home-bar { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); width: 104px; height: 4.5px; border-radius: 3px; }
+  .home-bar.dark { background: rgba(0,0,0,.75); }
+  .home-bar.light { background: rgba(255,255,255,.8); }
+  figcaption { margin-top: 14px; font-size: 15px; opacity: .55; }
+</style>
+</head>
+<body>
+  <section class="light">
+    <div class="eyebrow">SUKKAR · ORDERING APP · LIGHT</div>
+    <h1>حلويات، بلمسة واحدة.</h1>
+    <p class="sub">منيو بصور حقيقية، مساعد ذكي بيفهم مصري، وتتبع للطلب لايف.</p>
+    <div class="row">
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status dark" style="background:linear-gradient(90deg,#f3d6da,#fce0cf)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/light/1-home.png" alt="الرئيسية">
+            <span class="home-bar dark"></span>
+          </div>
+        </div>
+        <figcaption>الرئيسية</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status dark" style="background:linear-gradient(90deg,#f3d6da,#fce0cf)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/light/2-menu.png" alt="المنيو">
+            <span class="home-bar dark"></span>
+          </div>
+        </div>
+        <figcaption>المنيو</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status light" style="background:linear-gradient(90deg,#48281b,#5c2e17)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/light/3-product.png" alt="تفاصيل المنتج">
+            <span class="home-bar light"></span>
+          </div>
+        </div>
+        <figcaption>تفاصيل المنتج</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status dark" style="background:linear-gradient(90deg,#f7e2e3,#fce8dc)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/light/4-checkout.png" alt="إتمام الطلب">
+            <span class="home-bar dark"></span>
+          </div>
+        </div>
+        <figcaption>إتمام الطلب</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status dark" style="background:linear-gradient(90deg,#a8999a,#ab9d95)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/light/5-confirm.png" alt="تأكيد الطلب">
+            <span class="home-bar dark"></span>
+          </div>
+        </div>
+        <figcaption>تأكيد الطلب</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status dark" style="background:linear-gradient(90deg,#f3d6da,#fce0cf)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/light/6-assistant.png" alt="المساعد">
+            <span class="home-bar dark"></span>
+          </div>
+        </div>
+        <figcaption>المساعد</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="dark">
+    <div class="eyebrow">SUKKAR · ORDERING APP · DARK</div>
+    <h1>ونفس الإحساس في الدارك.</h1>
+    <p class="sub">نفس الشاشات بألوان الليل، وبتتبع الموبايل لوحده أو تختارها بنفسك.</p>
+    <div class="row">
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status light" style="background:linear-gradient(90deg,#3d2023,#402319)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/dark/1-home.png" alt="الرئيسية">
+            <span class="home-bar light"></span>
+          </div>
+        </div>
+        <figcaption>الرئيسية</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status light" style="background:linear-gradient(90deg,#3d2023,#412319)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/dark/2-menu.png" alt="المنيو">
+            <span class="home-bar light"></span>
+          </div>
+        </div>
+        <figcaption>المنيو</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status light" style="background:linear-gradient(90deg,#48281b,#5c2e17)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/dark/3-product.png" alt="تفاصيل المنتج">
+            <span class="home-bar light"></span>
+          </div>
+        </div>
+        <figcaption>تفاصيل المنتج</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status light" style="background:linear-gradient(90deg,#2b1718,#2e1913)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/dark/4-checkout.png" alt="إتمام الطلب">
+            <span class="home-bar light"></span>
+          </div>
+        </div>
+        <figcaption>إتمام الطلب</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status light" style="background:linear-gradient(90deg,#1d1010,#1f110d)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/dark/5-confirm.png" alt="تأكيد الطلب">
+            <span class="home-bar light"></span>
+          </div>
+        </div>
+        <figcaption>تأكيد الطلب</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame">
+          <div class="screen">
+            <div class="status light" style="background:linear-gradient(90deg,#3d2023,#412319)">
+              <span class="time">9:41</span><span class="island"></span>
+              <span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.4 1.4a4.8 4.8 0 0 0-6.8 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.4 1.4a8.2 8.2 0 0 0-11.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke-width="1"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg></span>
+            </div>
+            <img src="../screenshots/dark/6-assistant.png" alt="المساعد">
+            <span class="home-bar light"></span>
+          </div>
+        </div>
+        <figcaption>المساعد</figcaption>
+      </figure>
+    </div>
+  </section>
+</body>
+</html>

@@ -250,6 +250,10 @@ class _ProductBody extends ConsumerWidget {
                                 ..showSnackBar(
                                   SnackBar(
                                     content: Text(l10n.addedToCart),
+                                    // With an action, snackbars stay until dismissed by default
+                                    // and would cover the bottom buttons.
+                                    persist: false,
+                                    duration: const Duration(seconds: 3),
                                     action: SnackBarAction(
                                       label: l10n.viewCart,
                                       onPressed: () => context.push(AppRoutes.cart),

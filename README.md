@@ -39,6 +39,9 @@ language; English is fully supported. Light and dark themes.
 
 </details>
 
+All screens in one file, full quality, tap any phone to enlarge:
+[`docs/showcase/sukkar-screens.html`](docs/showcase/sukkar-screens.html) (download and open it in a browser).
+
 Real screenshots from the app on an Android phone, resized to iPhone proportions
 (`tool/iphone_shots.py`) and framed in `docs/design/showcase.html` (`python tool/showcase.py`,
 then render with headless Chrome).

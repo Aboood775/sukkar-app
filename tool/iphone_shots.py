@@ -14,6 +14,7 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 STATUS, NAV, TOP, BOTTOM, W = 77, 135, 150, 61, 1080
+QUALITY = 95 if '--hq' in sys.argv else 90
 
 def band(row: Image.Image, height: int) -> Image.Image:
     return row.resize((W, height), Image.BILINEAR).filter(ImageFilter.GaussianBlur(10))
@@ -40,10 +41,10 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     meta_path = out_dir / 'meta.json'
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
-    for pair in sys.argv[3:]:
+    for pair in [a for a in sys.argv[3:] if a != '--hq']:
         name, out_name = pair.split('=')
         img, top = convert(src_dir / f'{name}.png')
-        img.save(out_dir / f'{out_name}.jpg', quality=90, optimize=True, progressive=True)
+        img.save(out_dir / f'{out_name}.jpg', quality=QUALITY, optimize=True, progressive=True)
         lum = 0.299 * top[0] + 0.587 * top[1] + 0.114 * top[2]
         meta[out_name] = {'top': '#%02x%02x%02x' % top, 'ink': 'dark' if lum > 150 else 'light'}
     meta_path.write_text(json.dumps(meta, indent=1))

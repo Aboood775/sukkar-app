@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>سكّر — Showcase</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكّر — شاشات الأبلكيشن</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; }
@@ -48,11 +49,11 @@
 <script>
   // #light or #dark renders one section only (used for the separate images).
   const mode = location.hash.slice(1);
-  if (mode === 'light' || mode === 'dark') document.documentElement.className = 'x';
   addEventListener('DOMContentLoaded', () => { if (mode) document.body.classList.add('only-' + mode); });
 </script>
 </head>
 <body>
+
   <section class="light" id="light">
     <div class="eyebrow">SUKKAR · ORDERING APP · LIGHT</div>
     <h1>حلويات، بلمسة واحدة.</h1>
@@ -357,5 +358,6 @@
       </figure>
     </div>
   </section>
+
 </body>
 </html>

@@ -1,0 +1,98 @@
+{
+ "light-01-home": {
+  "top": "#f5d5d1",
+  "ink": "dark"
+ },
+ "light-02-cakes": {
+  "top": "#f6d6d2",
+  "ink": "dark"
+ },
+ "light-03-product": {
+  "top": "#848683",
+  "ink": "light"
+ },
+ "light-04-cart": {
+  "top": "#f8e2de",
+  "ink": "dark"
+ },
+ "light-05-checkout": {
+  "top": "#f8e2de",
+  "ink": "dark"
+ },
+ "light-06-confirm": {
+  "top": "#a89997",
+  "ink": "dark"
+ },
+ "light-07-success": {
+  "top": "#f6d6d2",
+  "ink": "dark"
+ },
+ "light-08-tracking": {
+  "top": "#f8e2de",
+  "ink": "dark"
+ },
+ "light-09-orders": {
+  "top": "#f6d6d2",
+  "ink": "dark"
+ },
+ "light-10-map": {
+  "top": "#efeee9",
+  "ink": "dark"
+ },
+ "light-11-assistant": {
+  "top": "#f5d6d1",
+  "ink": "dark"
+ },
+ "light-12-assistant-follow-up": {
+  "top": "#f5d6d1",
+  "ink": "dark"
+ },
+ "dark-01-home": {
+  "top": "#462523",
+  "ink": "light"
+ },
+ "dark-02-cakes": {
+  "top": "#482624",
+  "ink": "light"
+ },
+ "dark-03-product": {
+  "top": "#848683",
+  "ink": "light"
+ },
+ "dark-04-cart": {
+  "top": "#321a19",
+  "ink": "light"
+ },
+ "dark-05-checkout": {
+  "top": "#321a19",
+  "ink": "light"
+ },
+ "dark-06-confirm": {
+  "top": "#221211",
+  "ink": "light"
+ },
+ "dark-07-success": {
+  "top": "#482624",
+  "ink": "light"
+ },
+ "dark-08-tracking": {
+  "top": "#321a19",
+  "ink": "light"
+ },
+ "dark-09-orders": {
+  "top": "#482624",
+  "ink": "light"
+ },
+ "dark-10-map": {
+  "top": "#11100d",
+  "ink": "light"
+ },
+ "dark-11-assistant": {
+  "top": "#482624",
+  "ink": "light"
+ },
+ "dark-12-assistant-follow-up": {
+  "top": "#482624",
+  "ink": "light"
+ }
+}

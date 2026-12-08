@@ -217,5 +217,8 @@
   "madeInEgypt": "Made with love in Egypt",
   "payByCard": "Bank card",
   "cardSoon": "Soon",
-  "cardSoonMessage": "Card payment is coming soon. For now, pay in cash."
+  "cardSoonMessage": "Card payment is coming soon. For now, pay in cash.",
+  "quickOffers": "Any offers today?",
+  "quickCheaper": "Anything cheaper?",
+  "quickNearestBranch": "Where's my nearest branch?"
 }

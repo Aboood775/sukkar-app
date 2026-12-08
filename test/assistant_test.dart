@@ -57,12 +57,17 @@ void main() {
     expect(find.text('اتشال: بسبوسة - نص كيلو × 1'), findsOneWidget);
     expect(containerOf(tester).read(cartProvider), isEmpty);
 
+    // A follow-up is one tap away.
+    await tapVisible(tester, find.text('إيه العروض النهارده؟'));
+    expect(assistant.sent.last.last.text, 'إيه العروض النهارده؟');
+
     // The next question carries what happened to the cart.
     await tester.enterText(find.byType(TextField), 'شكراً');
     await tester.pump();
     await tester.tap(find.byTooltip('ابعت'));
     await tester.pumpAndSettle();
     expect(assistant.sent.last[1].text, contains('removed by customer'));
+    expect(assistant.sent, hasLength(3));
   });
 
   testWidgets('busy assistant shows a friendly error and retries', (tester) async {

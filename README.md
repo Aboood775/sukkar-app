@@ -11,15 +11,37 @@ language; English is fully supported. Light and dark themes.
 
 ## Screenshots
 
-![Sukkar in light and dark](docs/screenshots/sukkar-light-dark.jpg)
+![Sukkar — light](docs/screenshots/sukkar-light.jpg)
+![Sukkar — dark](docs/screenshots/sukkar-dark.jpg)
 
-| | Home | Menu | Product | Checkout | Confirm | Assistant |
-|---|---|---|---|---|---|---|
-| Light | <img src="docs/screenshots/light/1-home.png" width="120"> | <img src="docs/screenshots/light/2-menu.png" width="120"> | <img src="docs/screenshots/light/3-product.png" width="120"> | <img src="docs/screenshots/light/4-checkout.png" width="120"> | <img src="docs/screenshots/light/5-confirm.png" width="120"> | <img src="docs/screenshots/light/6-assistant.png" width="120"> |
-| Dark | <img src="docs/screenshots/dark/1-home.png" width="120"> | <img src="docs/screenshots/dark/2-menu.png" width="120"> | <img src="docs/screenshots/dark/3-product.png" width="120"> | <img src="docs/screenshots/dark/4-checkout.png" width="120"> | <img src="docs/screenshots/dark/5-confirm.png" width="120"> | <img src="docs/screenshots/dark/6-assistant.png" width="120"> |
+<details>
+<summary>All screens, one by one</summary>
 
-Real screenshots from an Android phone (system bars removed). The framed showcase is
-`docs/design/showcase.html`, rendered with headless Chrome.
+**Light**
+
+| Home | Cakes | Product | Cart | Checkout | Confirm |
+|---|---|---|---|---|---|
+| <img src="docs/screenshots/iphone/light-01-home.jpg" width="130"> | <img src="docs/screenshots/iphone/light-02-cakes.jpg" width="130"> | <img src="docs/screenshots/iphone/light-03-product.jpg" width="130"> | <img src="docs/screenshots/iphone/light-04-cart.jpg" width="130"> | <img src="docs/screenshots/iphone/light-05-checkout.jpg" width="130"> | <img src="docs/screenshots/iphone/light-06-confirm.jpg" width="130"> |
+
+| Order placed | Live tracking | My orders | Branches map | Assistant | Follow-up |
+|---|---|---|---|---|---|
+| <img src="docs/screenshots/iphone/light-07-success.jpg" width="130"> | <img src="docs/screenshots/iphone/light-08-tracking.jpg" width="130"> | <img src="docs/screenshots/iphone/light-09-orders.jpg" width="130"> | <img src="docs/screenshots/iphone/light-10-map.jpg" width="130"> | <img src="docs/screenshots/iphone/light-11-assistant.jpg" width="130"> | <img src="docs/screenshots/iphone/light-12-assistant-follow-up.jpg" width="130"> |
+
+**Dark**
+
+| Home | Cakes | Product | Cart | Checkout | Confirm |
+|---|---|---|---|---|---|
+| <img src="docs/screenshots/iphone/dark-01-home.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-02-cakes.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-03-product.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-04-cart.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-05-checkout.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-06-confirm.jpg" width="130"> |
+
+| Order placed | Live tracking | My orders | Branches map | Assistant | Follow-up |
+|---|---|---|---|---|---|
+| <img src="docs/screenshots/iphone/dark-07-success.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-08-tracking.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-09-orders.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-10-map.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-11-assistant.jpg" width="130"> | <img src="docs/screenshots/iphone/dark-12-assistant-follow-up.jpg" width="130"> |
+
+</details>
+
+Real screenshots from the app on an Android phone, resized to iPhone proportions
+(`tool/iphone_shots.py`) and framed in `docs/design/showcase.html` (`python tool/showcase.py`,
+then render with headless Chrome).
 
 ## Features
 

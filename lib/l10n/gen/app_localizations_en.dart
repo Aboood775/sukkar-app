@@ -725,4 +725,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cardSoonMessage =>
       'Card payment is coming soon. For now, pay in cash.';
+
+  @override
+  String get quickOffers => 'Any offers today?';
+
+  @override
+  String get quickCheaper => 'Anything cheaper?';
+
+  @override
+  String get quickNearestBranch => 'Where\'s my nearest branch?';
 }

@@ -45,6 +45,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     await ref.read(assistantChatProvider.notifier).send(message);
   }
 
+  static bool _canFollowUp(ChatState chat) =>
+      chat.messages.isNotEmpty && !chat.messages.last.fromUser && !chat.messages.last.isError;
+
   void _toast(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -141,9 +144,13 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                 : ListView.builder(
                     controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                    itemCount: chat.messages.length + (chat.sending ? 1 : 0),
+                    // After the last reply: one-tap follow-ups.
+                    itemCount:
+                        chat.messages.length + (chat.sending || !_canFollowUp(chat) ? 0 : 1) + (chat.sending ? 1 : 0),
                     itemBuilder: (context, i) {
-                      if (i == chat.messages.length) return const _TypingBubble();
+                      if (i == chat.messages.length) {
+                        return chat.sending ? const _TypingBubble() : _QuickReplies(onTap: _send);
+                      }
                       return _MessageView(index: i, message: chat.messages[i]);
                     },
                   ),
@@ -675,5 +682,38 @@ class _RoundAction extends StatelessWidget {
     return withTooltip
         ? Tooltip(message: tooltip, child: button)
         : Semantics(button: true, label: tooltip, child: button);
+  }
+}
+
+/// Follow-up questions under the latest reply, sent with one tap.
+class _QuickReplies extends StatelessWidget {
+  const _QuickReplies({required this.onTap});
+
+  final ValueChanged<String> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final t = context.tokens;
+    final replies = [l10n.quickOffers, l10n.quickCheaper, l10n.quickNearestBranch];
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final reply in replies)
+            ActionChip(
+              label: Text(reply),
+              avatar: Icon(Icons.north_west_rounded, size: 14, color: t.brand),
+              onPressed: () => onTap(reply),
+              backgroundColor: t.pop,
+              side: BorderSide(color: t.bd2),
+              shape: const StadiumBorder(),
+              labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(color: t.tx),
+            ),
+        ],
+      ),
+    );
   }
 }

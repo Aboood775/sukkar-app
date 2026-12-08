@@ -713,4 +713,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cardSoonMessage => 'الدفع بالبطاقة جاي قريب. دلوقتي الدفع كاش.';
+
+  @override
+  String get quickOffers => 'إيه العروض النهارده؟';
+
+  @override
+  String get quickCheaper => 'عندك حاجة أرخص؟';
+
+  @override
+  String get quickNearestBranch => 'فين أقرب فرع ليا؟';
 }

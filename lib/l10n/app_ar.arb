@@ -962,5 +962,17 @@
   "cardSoonMessage": "الدفع بالبطاقة جاي قريب. دلوقتي الدفع كاش.",
   "@cardSoonMessage": {
     "description": "Tapped the card option"
+  },
+  "quickOffers": "إيه العروض النهارده؟",
+  "@quickOffers": {
+    "description": "Quick reply"
+  },
+  "quickCheaper": "عندك حاجة أرخص؟",
+  "@quickCheaper": {
+    "description": "Quick reply"
+  },
+  "quickNearestBranch": "فين أقرب فرع ليا؟",
+  "@quickNearestBranch": {
+    "description": "Quick reply"
   }
 }

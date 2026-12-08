@@ -1405,6 +1405,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الدفع بالبطاقة جاي قريب. دلوقتي الدفع كاش.'**
   String get cardSoonMessage;
+
+  /// Quick reply
+  ///
+  /// In ar, this message translates to:
+  /// **'إيه العروض النهارده؟'**
+  String get quickOffers;
+
+  /// Quick reply
+  ///
+  /// In ar, this message translates to:
+  /// **'عندك حاجة أرخص؟'**
+  String get quickCheaper;
+
+  /// Quick reply
+  ///
+  /// In ar, this message translates to:
+  /// **'فين أقرب فرع ليا؟'**
+  String get quickNearestBranch;
 }
 
 class _AppLocalizationsDelegate

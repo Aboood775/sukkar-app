@@ -6,7 +6,7 @@ by chatting (or talking) to an AI assistant in Egyptian Arabic. Arabic (RTL) is 
 language; English is fully supported. Light and dark themes.
 
 <p align="center">
-  <img src="docs/brand/sukkar_logo.png" width="160" alt="Sukkar logo">
+  <img src="assets/images/sukkar_mark.png" width="160" alt="Sukkar logo">
 </p>
 
 ## Screenshots
